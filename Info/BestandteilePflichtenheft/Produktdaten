@@ -15,7 +15,7 @@ Meldeformular
 • Titel, Beschreibung
 • Zugeh¨origes Objekt (z. B. Hund, Veranstaltung)
 • Liste von Attributen (Name, Datentyp, Pflichtfeld)
-• Export-/Importformat
+
 Trigger-Bedingung
 • Trigger-ID
 • Zugeh¨origes Meldeformular
@@ -24,10 +24,10 @@ Trigger-Bedingung
 
 Objekt
 • Objekt-ID
-• Typ (z. B. Hund, Veranstaltung, . . . )
+• Meldeformulartyp (z. B. Hund, Veranstaltung, . . . )
 • Attribute (Name, Datentyp, Wert)
 • Erstellungsdatum
 • Revisionen (Referenz auf Vorg¨angerversion)
 • Status (gemeldet, freigegeben, abgelehnt)
-• Ersteller (User-ID
+• Ersteller (User-ID)
 
