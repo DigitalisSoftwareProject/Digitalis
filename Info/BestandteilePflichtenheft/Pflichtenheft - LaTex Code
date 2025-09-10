@@ -1,0 +1,535 @@
+\documentclass{report}
+
+\usepackage[utf8]{inputenc} % Zeichenkodierung
+\usepackage[german]{babel} % Sprache
+
+\usepackage[table,xcdraw]{xcolor} % Tabellen Farben
+\usepackage{tabularx} % Dynamische Tabellenbreite
+\usepackage{tcolorbox} % Graue Boxen
+\usepackage{hyperref} % URL Umgebung
+\usepackage{todonotes} % Notizen
+\usepackage{natbib} % Bibliographie
+\usepackage{array}
+\usepackage{fancyhdr} % Header und Footer
+\usepackage{multirow} % Mehrzeilige Zellen
+\usepackage{geometry} % Seitenlayout
+\usepackage{color} % Textfarben
+\usepackage{graphicx} % Für \includegraphics
+\usepackage{mwe} % Für \missingfigure (Platzhaltergrafiken)
+\usepackage{svg} %Für svg datein (vektorgrafik)
+
+% Page layout
+\geometry{
+  bottom=3.5cm,
+  headheight=180pt
+}
+
+% Nummerierung der ersten Seiten verhindern
+\pagenumbering{gobble}
+
+% Bibstyle
+\bibliographystyle{plain}
+
+% Header / Footer
+\fancypagestyle{plain}{
+  \fancyhf{}% Clear header/footer
+  \fancyhead[R]{\includegraphics[width=4cm]{cau-logo-2017.pdf}} % CAU-LOGO
+  \fancyhead[L]{\leftmark} % Linker header
+  \fancyfoot[R]{\thepage} % Rechter footer
+  \fancyfoot[L]{\includegraphics[width=1cm]{se-logo.png}} % START-UP-LOGO
+}
+\pagestyle{plain}
+
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0.2pt}
+\renewcommand{\chaptermark}[1]{\markboth{{#1}}{}}
+
+% Zahlen für Fußnoten
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\renewcommand{\thempfootnote}{\arabic{mpfootnote}}
+
+%%%%% Ausfüllen %%%%%
+\newcommand{\gruppenname}{Gruppe LMS8 - EG.16 }
+\newcommand{\projektname}{Digitalis}
+\newcommand{\semester}{Sommersemester 2025}
+
+% Titelseite
+\title{
+  \vspace*{-3cm}
+  Pflichtenheft\\
+  \projektname\\
+  -\\
+  \color{gray}
+  Softwareprojekt \semester\\
+  \gruppenname\\
+  \vspace*{5mm}
+  \includegraphics[width=\textwidth]{example-image}
+}
+
+\author{
+  \begin{tabular}{r l@{\hspace{8\tabcolsep}} r}
+    Alexander & Grunwald & \multirow{8}{*}{ \includegraphics{se-logo.png} } \\
+    Daniel & Büchner \\
+    Jan & Hansen \\
+    Katharina & Kaurkin \\
+    Lennart & Klose \\
+    Neele & Rübenhagen \\
+    Mark & Sabellek \\
+    Shaham & Saliov \\
+  \end{tabular}
+}
+
+\date{\today}
+
+% Dokument
+\begin{document}
+\maketitle
+
+%%%%%%%%% Dient nur als Hilfe %%%%%%%%%%
+
+\chapter*{Tipps und Hilfen}\label{chp:tipps}
+\vspace*{-1cm}
+\begin{tcolorbox}
+  \textbf{Information:} Dieses Kapitel und alle folgenden grauen Boxen dienen als Hilfestellungen und sollen im fertigen Dokument nicht enthalten sein. 
+
+  \\\\
+
+  Zur Versionsverwaltung während des Softwareprojekts muss \textit{Git} genutzt werden.
+  Git führt Textdokumente mit unterschiedlichen Zeilenbearbeitungen automatisch zusammen.
+  Wir empfehlen den Einsatz von \LaTeX~für alle Textdokumente.
+  Um das Auto-Merging zu unterstützen, sollte nach jedem Satzende eine neue Zeile im Quelltext begonnen werden.
+  Die .tex-Datei dieser PDF verdeutlicht dies.
+  Erkennt Git, dass eine gleiche Zeile bearbeitet wurde, wird ein Konflikt auftreten.
+  Dieser kann in der entsprechenden Datei von Hand mittels eines Texteditors behoben werden.
+
+  \\\\
+
+  Fußnoten\footnote{\url{https://www.se.informatik.uni-kiel.de/en}} werden für Homepages genutzt.
+  Zitierungen können mittels eines \textit{cite}-Befehls gesetzt, z.B. \textit{citep}~\citep{Shaw2003WritingGoodSoftwareEngineeringesearchPapersMinitutorial}.
+
+  \\\\
+
+  Tipps zur UML-Modellierung können im SE-Wiki\footnote{\url{https://cau-git.rz.uni-kiel.de/ifi-ag-se/public/teaching/-/wikis/home}} nachgelesen werden.
+  Achtet darauf, dass eure Diagramme stets lesbar (Vektor-Grafiken!) und gut strukturiert sind.
+  Oftmals ist es sinnvoll ein bis zwei Sätze zusätzlich für Diagrammelemente zu formulieren.
+  So können Missverständnisse ausgeschlossen werden, was einen Einfluss auf die Korrektur haben kann.
+  Diagramme für unwichtige Tätigkeiten (z.B. Login / Logout, User erstellen / löschen, Passwort ändern etc.) sind nicht erforderlich.  
+\end{tcolorbox}
+
+\todo[inline]{So kann eine TODO-Notiz erzeugt werden}
+
+\begin{figure}[h]
+  \centering
+  \missingfigure{So kann eine Placeholder-Grafik beispielsweise in den Text eingefügt werden.}
+  \caption{Beschreibung}
+  \label{fig:x}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\tableofcontents
+
+\chapter{Lizenz}\label{chp:lizenz}
+\pagenumbering{arabic} % Nummerierung starten
+\begin{tcolorbox}
+Copyright 2025 Alexander Grunwald, Daniel Büchner, Jan Hansen, Katharina Kaurkin, Lennart Klose , Neele Rübenhagen , Mark Sabellek and Shaham Saliov
+
+Licensed under the Apache License, Version 2.0 (the ``License'');
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an ``AS IS'' BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+\end{tcolorbox}
+
+\begin {tcolorbox}
+Digitales © 2025 by Alexander Grunwald, Daniel Büchner, Jan Hansen, Katharina Kaurkin, Lennart Klose , Neele Rübenhagen , Mark Sabellek and Shaham Saliov is licensed under CC BY-SA 4.0 .
+You are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially.
+\end{tcolorbox}
+
+
+\chapter{Produkteinsatz}\label{chp:produkteinsatz}
+
+
+\section*{Anwendungsgebiete}
+Die Ämter sollen digitaler werden, deshalb entwickeln wir für diese ein System in dem es ermöglicht wird, Melde Angelegenheiten Online zu beantragen. Das System soll die analoge Verwaltung von Schleswig Holstein ersetzen. Durch die Software soll ein Standardisierter Datenaustausch zwischen unterschiedlichen Ämtern ermöglichen.  
+%
+\\\\
+%
+Das System soll sowohl als Webanwendung erstellt werden als auch als Android-App. Die App soll für die Bürger*innen das Melden und Verwalten von Meldeangelegenheiten ermöglichen. Es ermöglicht das Melden und Verwalten von Objekten, die sowohl physisch (z. B. Hunde) als auch immateriell (z.B. Veranstaltungen wie Biikebrennen) sein können. 
+
+
+\section*{Zielgruppen}
+\begin{itemize}
+  \item \textbf{User (Bürgerinnen und Bürger)}: 
+  Melden Objekte wie Hunde oder Veranstaltungen, können ihre eigenen Meldungen einsehen und revidieren. 
+  Es sind keine speziellen IT-Kenntnisse erforderlich.
+  
+  \item \textbf{Admins (Verwaltungsmitarbeitende)}: 
+  Konfigurieren Meldeformulare, geben gemeldete Objekte frei und definieren Trigger-Bedingungen. 
+  Sie benötigen Kenntnisse der Verwaltungsprozesse und der eingesetzten Software.
+
+  \item \textbf{Reporter (z. B. übergeordnete Stellen)}:
+  Haben Lesezugriff auf alle Objekte und Meldungen. 
+  Sie benötigen keine besonderen Kenntnisse über die Software, aber Erfahrung im Auswerten von Verwaltungsdaten.
+\end{itemize}
+
+\section*{Betriebsbedingungen}
+Die Software soll auf den Webserver der Ämter laufen daher sind Grundkenntnisse zum Betreiben
+eines Webservers und Einrichten eines Docker Containers notwendig. Eine Detaillierte Erklärung zum Einrichten der Software wird aber durch die mitgelieferte Dokumentation erklärt.
+
+
+\chapter{Zielbestimmungen}\label{chp:zielbestimmungen}
+
+\section{Musskriterien}
+\begin{itemize}
+ \item Es wird sowohl eine Webanwendung als auch eine Android-App (funktionsfähig ab Android 11) bereitgestellt.
+ \item Über die Anwendung können bereits erstellte Meldeformulare ausgewählt werden. Diese basieren auf vorgegebenen Standards nach XÖV.
+ \item Meldeformulare können von Admins basierend auf dem Standardaustauschformat exportiert werden zum Datenaustausch zwischen verschiedenen Systemen. Außerdem können Admins Meldeformulare aus anderen Systemen importieren, wenn diese als XML-Datei nach dem Standard vorliegen.
+ \item Admins können Meldeformulare über die Webpage konfigurieren. Attribute können dabei frei gewählt werden.
+ \item User können Meldeformulare über App und Webpage auswählen, das Formular mit Objektdaten befüllen und diese abschicken. Außerdem ist es Usern möglich, bereits gemeldete Objekte zu ändern (Revision). Die Revision verweist dabei auf den Vorgänger.
+  \item User können selbst angelegte und freigegebene Objekte der Kommune einsehen.
+  \item Reporter können alle gemeldeten Objekte aller Arten einer Instanz einsehen.
+  \item Das Gesamtsystem muss auf beliebigen geeigneten Systemen lauffähig sein. Dafür muss auf dem System Docker lauffähig sein.
+ \item Admins können den Formularen Trigger hinzufügen. Die Trigger sorgen dafür, dass der Admin benachrichtigt oder die Meldung abgelehnt wird.
+ \item Anmeldung und Registrierung ist über die Webanwendung und App möglich.
+\end{itemize}
+
+\begin{itemize}
+  
+
+\end{itemize}
+
+\section{Sollkriterien}
+
+
+\begin{itemize}
+  \item User werden vom System in Echtzeit benachrichtigt, wenn eine Meldung abgelehnt wurde.
+\item Benutzeroberflächen erlaubt die Filterung/Suche von Objekten und Formulare.
+\item Der eigene User braucht seine persönlichen Daten (Name, Geburtsdatum, Anschrift) bei einer Meldung nicht nochmal angeben. Diese werden vom System automatisch übernommen.
+ 
+\end{itemize}
+
+\section{Kannkriterien}
+\begin{itemize}
+\item Reporter können Statistiken anhand gemeldeter Objekte visualisieren.
+\item Datenschutz wird berücksichtigt; nur berechtigte Anwender können bestimmte Daten einsehen.
+\item Es erfolgen Push-Benachrichtigungen über die App.
+\item Sicherer interner Transfer von Daten.
+
+\end{itemize}
+
+\section{Abgrenzungskriterien}
+\begin{itemize}
+\item App soll nicht für die spezifischen Rollen der Admins und der Reporter implementiert werden, sondern nur für die Rolle der User.
+\item Kein Austausch von Objektdaten zwischen Kommunen. Nur der Austausch von Formularen nach dem definierten Standard wird implementiert über Export/Import.
+\item Keine direkte Vermittlung von Formulardaten zwischen den Ämtern. Dies müssen die Kommunen selbst veranlassen.
+
+  
+\end{itemize}
+
+
+\chapter{Produktfunktionen}\label{chp:produktfunktionen}
+
+\begin{tcolorbox}
+Die Produktfunktionen beschreiben jede einzelne Funktion des Produkts mittels Anwendungsfalldiagrammen und Anwendungsfalltabellen.
+Diese sollen möglichst ausschlaggebend für das zu entwickelnde System sein und nicht simple Produktfunktionen wie z.B. Login, Account erstellen, Gruppe beitreten, Passwort ändern oder ähnliches zeigen.
+\autoref{fig:anwendungsfall-app-tabelle-xx-1} stellt eine exemplarische Tabelle für die Beschreibung eines Anwendungsfalls dar. Stil und Formatierung sind variabel. Nicht jede Zelle muss immer gefüllt sein.
+\\\\
+In  Tabelle~\autoref{fig:akteur-tabelle} werden alle auftretenden Akteure beschrieben.
+
+
+\end{tcolorbox}
+
+\begin{figure}[h]
+	\centering
+	
+	\begin{tabularx}{\textwidth}{ p{.2\textwidth} | p{.2\textwidth} | X }
+		\textbf{Akteur} & \textbf{Beschreibung} & \textbf{Verwendet in Anwendungsfall} \\ \hline
+		Informatiker & Programmiert tolle Sachen & Programmieren, Kaffee trinken, Schlafen
+	\end{tabularx}
+	
+	\caption{Beschreibung der Akteure}
+	\label{fig:akteur-tabelle}
+\end{figure}
+
+\begin{tcolorbox}
+Die Angabe \glqq Verwendet in Anwendungsfall\grqq\ ist optional, wenn die entsprechenden Informationen im Anwendungsfalldiagramm dargestellt sind. 
+\end{tcolorbox}
+
+
+%%%%%%%%%%%%%%%
+%% Anwendungsfall 1 %%
+%%%%%%%%%%%%%%%
+\clearpage
+
+\section{Anwendungsfalldiagramm - App} 
+\begin{figure}[h]
+  \centering
+  \vspace{-0.4cm}
+  \hspace{-0.8cm}
+  \includegraphics[width=1\textwidth]{App USECASE.pdf}
+  \caption{Anwendungsfalldiagramm - App}
+  \label{fig:anwendungsfalldiagramm-app}
+\end{figure}
+
+\newpage
+
+\begin{figure}[h]
+	\centering
+	\begin{tabularx}{\textwidth}{ X | X }
+		\textbf{Anwendungsfall ID} & XX-1 \\ \hline
+		\textbf{Anwendungsfallname} & Hier steht ein Name. \\ \hline
+		\textbf{Initiierender Akteur} & Informatiker \\ \hline
+		\textbf{Weitere Akteure} & Designer, Technikerin  \\ \hline
+		\textbf{Kurzbeschreibung} & Hier steht eine Kurzbeschreibung.  \\ \hline
+		\textbf{Vorbedingungen} & -  \\ \hline
+		\textbf{Nachbedingungen} & Y trifft zu.  \\ \hline
+		\textbf{Ablauf} &
+			\begin{enumerate}
+				\item Erster ganzer Satz.
+				\item Zweiter ganzer Satz.
+			\end{enumerate} \\ \hline
+		\textbf{Alternative} &
+				\begin{enumerate}
+					\item Erster ganzer Satz.
+					\item Zweiter ganzer Satz.
+				\end{enumerate}  \\ \hline
+		\textbf{Ausnahme} &
+				\begin{enumerate}
+					\item Erster ganzer Satz.
+					\item Zweiter ganzer Satz.
+				\end{enumerate}  \\ \hline
+        \textbf{Benutzte Anwendungsfälle} & YY-1 (oder Name) \\ \hline				
+		\textbf{Spezielle Anforderungen} & - \\ \hline
+		\textbf{Annahmen} & -
+	\end{tabularx}
+	\caption{Anwendungsfall XX-1}
+	\label{fig:anwendungsfall-app-tabelle-xx-1}
+\end{figure}
+
+\begin{tcolorbox}
+Die Angabe \glqq benutzte Anwendungsfälle\grqq\ in Abbildung~\ref{fig:anwendungsfall-app-tabelle-xx-1} ist optional, wenn die entsprechenden Informationen im Anwendungsfalldiagramm dargestellt sind. 
+\end{tcolorbox}
+
+\begin{tcolorbox}
+Zu den Anwendungsfällen sollen Testfälle definiert werden, die später verwendet werden können, um die Korrektheit der Implementierung zu überprüfen. Diese sollen später als \textbf{reale Tests} implementiert werden.
+\end{tcolorbox}
+
+
+\begin{figure}[!h]
+	\begin{description}
+	  \item[Szenario] Der Informatiker und die Technikerin \dots
+	  \item[Erwartetes Verhalten] Das System \dots
+	\end{description}
+	\caption{Test zum Anwendungsfall aus \autoref{fig:anwendungsfall-app-tabelle-xx-1}}
+\end{figure}
+
+\begin{tcolorbox}
+Viele Anwendungsfälle lassen sich zusätzlich zu der Anwendungsfalltablle anhand von Skizzen (Mockups) der Benutzeroberflächen noch besser beschreiben.
+Diese Skizzen sollen in erster Linie dazu dienen, dem Kunden einen Überblick über die zu erstellenden UIs zu geben und ggf. Änderungen frühzeitig durchführen zu können.
+Dafür eignen sich spezielle Tools, wie z.B. Balsamiq Mockups\footnote{\url{https://balsamiq.com/products/mockups}}.
+\end{tcolorbox}
+
+\begin{figure}[h]
+	\centering
+	\missingfigure{Anwendungsfall XX-1}		
+	\caption{Entwurf der Schnittstelle zu Anwendungsfall XX-1}
+	\label{fig:mock-start}
+\end{figure}
+
+
+
+\newpage
+
+
+%%%%%%%%%%%%%%%
+%% Anwendungsfall 2 %%
+%%%%%%%%%%%%%%%
+
+\section{Anwendungsfalldiagramm - Server}
+
+\begin{figure}[h]
+  \centering
+   \hspace*{-2cm}
+  \includegraphics[width=1.25\textwidth]{Web USECASE.pdf}
+  \caption{Anwendungsfalldiagramm - Server}
+  \label{fig:anwendungsfalldiagramm-server}
+\end{figure}
+
+\newpage
+
+\begin{figure}[h]
+	\centering
+	\begin{tabularx}{\textwidth}{ X | X }
+		\textbf{Anwendungsfall ID} & XX-1 \\ \hline
+		\textbf{Anwendungsfallname} & Hier steht ein Name. \\ \hline
+		\textbf{Initiierender Akteur} & Informatiker \\ \hline
+		\textbf{Weitere Akteure} & Designer, Techniker  \\ \hline
+		\textbf{Kurzbeschreibung} & Hier steht eine Kurzbeschreibung.  \\ \hline
+		\textbf{Vorbedingungen} & -  \\ \hline
+		\textbf{Nachbedingungen} & Y trifft zu.  \\ \hline
+		\textbf{Ablauf} &
+		\begin{enumerate}
+			\item Erster ganzer Satz.
+			\item Zweiter ganzer Satz.
+		\end{enumerate} \\ \hline
+		\textbf{Alternative} &
+		\begin{enumerate}
+			\item Erster ganzer Satz.
+			\item Zweiter ganzer Satz.
+		\end{enumerate}  \\ \hline
+		\textbf{Ausnahme} &
+		\begin{enumerate}
+			\item Erster ganzer Satz.
+			\item Zweiter ganzer Satz.
+		\end{enumerate}  \\ \hline
+		\textbf{Benutzte Anwendungsfälle} & YY-1 (oder Name) \\ \hline
+		\textbf{Spezielle Anforderungen} & - \\ \hline
+		\textbf{Annahmen} & -
+	\end{tabularx}
+	\caption{Anwendungsfall XX-1}
+	\label{fig:anwendungsfall-server-tabelle-xx-1}
+\end{figure}
+
+
+
+\chapter{Testfälle}\label{chp:Testfälle}
+
+\newpage
+
+\hspace*{-2.8cm}
+\begin{tabular}[h]{l|c|p{8cm}|p{9cm}}
+\textbf{Nr.} & \textbf{ID} & \textbf{Szenario} & \textbf{Erwartetes Verhalten} \\
+\hline
+1 & & Nutzer meldet sich mit gültigen Daten an. & Anmeldung erfolgreich, System zeigt Startbereich/Funktionalitäten des Nutzers. \\
+\hline
+2 & & Nutzer meldet sich mit ungültigen Daten an. & Fehlermeldung wird angezeigt (Extension points : Fehlermeldung), keine Anmeldung.\\
+\hline
+3 & & Nicht eingeloggter Nutzer ruft einen geschützten Anwendungsfall auf. & System fordert zur Anmeldung auf bzw. verweigert Zugriff.\\
+\hline
+4 & & Nutzer registriert sich neu. & Registrierung erfolgreich, anschließende Anmeldung möglich. \\
+\hline
+5 & & Nutzer lässt sich die Liste der Meldeformulare anzeigen. & Liste wird angezeigt; auswählbare Formulare.\\
+\hline
+6 & & Nutzer wählt ein Meldeformular aus. & Ausgewähltes Formular wird geöffnet.\\
+\hline
+7 & & Nutzer meldet ein Objekt mit vorgegeben Feldern & Meldung wird angelegt; nachgelagerte Schritte (z.B. Trigger-Prüfung) werden angestoßen.\\
+\hline
+8 & & Für Meldungen ist ein Benachrichtigungs-Trigger konfiguriert; Nutzer sendet Meldung ab. & Admin wird benachrichtigt.\\
+\hline
+9 & & Für Meldungen ist ein Trigger "automatisch ablehnen" konfiguriert; Nutzer sendet Meldung ab. & Meldung wird automatisch abgelehnt; Nutzer erhält entsprechende Rückmeldung.\\
+\hline
+10 & & Es ist kein Trigger konfiguriert; Nutzer sendet Meldung ab. & Es folgt keine automatische Benachrichtigung.\\
+\hline
+11 & & Nutzer legt zu einem bestehenden Objekt eine Revision an. & Neue Revision wird angelegt; Bezug zur vorherigen Version ist vorhanden.\\
+\hline
+12 & & Nutzer legt eine Revision an, ohne vorhandene eigene Objekte. & Aktion nicht verfügbar bzw. Hinweis, dass kein Vorgänger existiert.\\
+\hline
+13 & & Nutzer ruft "Eigene Objekte einsehen" auf. & Liste zeigt ausschließlich die eigenen Objekte.\\
+\hline
+14 & & Nutzer ruft "Freigegebene Objekte einsehen" auf. & Liste zeigt nur freigegebene Objekte.\\
+\hline
+15 & & Admin gibt ein Objekt frei. & Objekt erscheint im Bereich "Freigegebene Objekte" für berechtigte Akteure.\\
+\hline
+16 & & Admin konfiguriert ein Meldeformular. & Meldeformular wird zugänglich für Nutzer.\\
+\hline
+17 & & Admin definiert eine Trigger-Bedingung. & Bedingung wird gespeichert und bei zukünftigen Meldungen angewandt.\\
+\hline
+18 & & Admin exportiert ein Meldeformular. & Export wird erstellt (z.B. XML-Datei), Download möglich.\\
+\hline
+19 & & Admin importiert ein Meldeformular. & Formular wird aus der Datei importiert und steht in der Liste der Meldeformulare bereit.\\
+\hline
+20 & & Admin importiert ein Meldeformular, was nicht dem Standard entspricht oder ungültig ist. & Formular wird nicht importiert, Fehlermeldung wird geworfen.\\
+\hline
+21 & & Admin öffnet nach Benachrichtigung die zugehörige Meldung. & Meldung ist auffindbar/markiert; Details können geprüft werden.\\
+
+\end{tabular}
+
+\newpage
+\chapter{Produktdaten}\label{chp:produktdaten}
+
+\section*{Datenobjekte}
+
+\subsection*{User (Login)}
+\begin{itemize} 
+  \item User-ID
+  \item Vor- und Nachname
+  \item Geburtstagsdatum
+  \item E-Mail
+  \item Passwort (verschlüsselt)
+  \item Rolle (z.B. Admin)
+  \item Wohnsitz (Kommune)
+  \
+\end{itemize}
+
+\subsection*{Meldeformular}
+\begin{itemize}
+  \item Formular-ID
+  \item Titel, Beschreibung
+  \item Zugehöriges Objekt (z. B. Hund, Veranstaltung)
+  \item Liste von Attributen (Name, Datentyp, Pflichtfeld)
+\end{itemize}
+
+\subsection*{Trigger-Bedingung}
+\begin{itemize}
+  \item Trigger-ID
+  \item Zugehöriges Meldeformular
+  \item Bedingung (z. B. Gewicht > 50 kg, Datum ungleich 21. Februar)
+  \item Aktion (Benachrichtigung, Ablehnung)
+  \end{itemize}
+
+\subsection*{Objekt}
+\begin{itemize}
+    \item Objekt-ID
+    \item Meldeformulartyp (z. B. Hund, Veranstaltung, …)
+    \item Attribute (Name, Datentyp, Wert)
+    \item Erstellungsdatum
+    \item Revisionen (Referenz auf Vorgängerversion)
+    \item Status (gemeldet, freigegeben, abgelehnt)
+    \item Ersteller (User-ID)
+\end{itemize}
+
+\chapter{Mockups}\label{chp:Mockups}
+
+\chapter{Glossar}\label{chp:glossar}
+
+\begin{tcolorbox}
+	In diesem Glossar können Akronyme und abkürzende Schreibweisen aufgelistet werden. 
+	Alle verwendeten Abkürzungen innerhalb des Projekts müssen hier erläutert werden.
+\end{tcolorbox}
+
+\begin{table}[h]
+	\centering
+	\begin{tabularx}{\textwidth}{X X}
+		\rowcolor[HTML]{C0C0C0} 
+		\textbf{Abkürzung} & \textbf{Beschreibung} \\
+		Abk. A & Beschreibung A \\
+		\rowcolor[HTML]{E7E7E7} 
+		Abk. B & Beschreibung B \\
+		Abk. C & Beschreibung C \\
+		\rowcolor[HTML]{E7E7E7} 
+		Abk. D & Beschreibung D \\
+		Abk. E & Beschreibung E \\
+		\rowcolor[HTML]{E7E7E7} 
+		Abk. F & Beschreibung F \\
+		Abk. G & Beschreibung G
+	\end{tabularx}
+	\caption{Glossar}
+	\label{table:glossar}
+\end{table}
+
+
+
+
+% Falls keine Bib-Datei vorhanden ist, bitte nächste Zeile auskommentieren
+%\bibliography{references}
+
+\pagenumbering{gobble} % Nummerierung deaktivieren
+
+\end{document}
