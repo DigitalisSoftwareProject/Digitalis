@@ -63,7 +63,7 @@
   Softwareprojekt \semester\\
   \gruppenname\\
   \vspace*{5mm}
-  \includegraphics[width=\textwidth]{example-image}
+  \includegraphics[width=0.7\textwidth]{DigitalisLogo.pdf}
 }
 
 \author{
@@ -72,7 +72,6 @@
     Daniel & Büchner \\
     Jan & Hansen \\
     Katharina & Kaurkin \\
-    Lennart & Klose \\
     Neele & Rübenhagen \\
     Mark & Sabellek \\
     Shaham & Saliov \\
@@ -84,49 +83,6 @@
 % Dokument
 \begin{document}
 \maketitle
-
-%%%%%%%%% Dient nur als Hilfe %%%%%%%%%%
-
-\chapter*{Tipps und Hilfen}\label{chp:tipps}
-\vspace*{-1cm}
-\begin{tcolorbox}
-  \textbf{Information:} Dieses Kapitel und alle folgenden grauen Boxen dienen als Hilfestellungen und sollen im fertigen Dokument nicht enthalten sein. 
-
-  \\\\
-
-  Zur Versionsverwaltung während des Softwareprojekts muss \textit{Git} genutzt werden.
-  Git führt Textdokumente mit unterschiedlichen Zeilenbearbeitungen automatisch zusammen.
-  Wir empfehlen den Einsatz von \LaTeX~für alle Textdokumente.
-  Um das Auto-Merging zu unterstützen, sollte nach jedem Satzende eine neue Zeile im Quelltext begonnen werden.
-  Die .tex-Datei dieser PDF verdeutlicht dies.
-  Erkennt Git, dass eine gleiche Zeile bearbeitet wurde, wird ein Konflikt auftreten.
-  Dieser kann in der entsprechenden Datei von Hand mittels eines Texteditors behoben werden.
-
-  \\\\
-
-  Fußnoten\footnote{\url{https://www.se.informatik.uni-kiel.de/en}} werden für Homepages genutzt.
-  Zitierungen können mittels eines \textit{cite}-Befehls gesetzt, z.B. \textit{citep}~\citep{Shaw2003WritingGoodSoftwareEngineeringesearchPapersMinitutorial}.
-
-  \\\\
-
-  Tipps zur UML-Modellierung können im SE-Wiki\footnote{\url{https://cau-git.rz.uni-kiel.de/ifi-ag-se/public/teaching/-/wikis/home}} nachgelesen werden.
-  Achtet darauf, dass eure Diagramme stets lesbar (Vektor-Grafiken!) und gut strukturiert sind.
-  Oftmals ist es sinnvoll ein bis zwei Sätze zusätzlich für Diagrammelemente zu formulieren.
-  So können Missverständnisse ausgeschlossen werden, was einen Einfluss auf die Korrektur haben kann.
-  Diagramme für unwichtige Tätigkeiten (z.B. Login / Logout, User erstellen / löschen, Passwort ändern etc.) sind nicht erforderlich.  
-\end{tcolorbox}
-
-\todo[inline]{So kann eine TODO-Notiz erzeugt werden}
-
-\begin{figure}[h]
-  \centering
-  \missingfigure{So kann eine Placeholder-Grafik beispielsweise in den Text eingefügt werden.}
-  \caption{Beschreibung}
-  \label{fig:x}
-\end{figure}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
 \tableofcontents
 
 \chapter{Lizenz}\label{chp:lizenz}
@@ -148,7 +104,13 @@ limitations under the License.
 \end{tcolorbox}
 
 \begin {tcolorbox}
-Digitales © 2025 by Alexander Grunwald, Daniel Büchner, Jan Hansen, Katharina Kaurkin, Lennart Klose , Neele Rübenhagen , Mark Sabellek and Shaham Saliov is licensed under CC BY-SA 4.0 .
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{DigitalisLogo.pdf}
+    \caption{Enter Caption}
+    \label{fig:placeholder}
+\end{figure}
+Digitalis © 2025 by Alexander Grunwald, Daniel Büchner, Jan Hansen, Katharina Kaurkin, Lennart Klose , Neele Rübenhagen , Mark Sabellek and Shaham Saliov is licensed under CC BY-SA 4.0 .
 You are free to share (copy and redistribute the material in any medium or format) and adapt (remix, transform, and build upon the material) for any purpose, even commercially.
 \end{tcolorbox}
 
@@ -209,7 +171,7 @@ eines Webservers und Einrichten eines Docker Containers notwendig. Eine Detailli
 
 
 \begin{itemize}
-  \item User werden vom System in Echtzeit benachrichtigt, wenn eine Meldung abgelehnt wurde.
+  \item User bekommt in der App vom System in Echtzeit eine Push-Benachrichtigung, wenn eine Meldung akzeptiert/abgelehnt wird. Auf der Webanwendung erfolgt die Benachrichtigung über die Glocke.
 \item Benutzeroberflächen erlaubt die Filterung/Suche von Objekten und Formulare.
 \item Der eigene User braucht seine persönlichen Daten (Name, Geburtsdatum, Anschrift) bei einer Meldung nicht nochmal angeben. Diese werden vom System automatisch übernommen.
  
@@ -236,31 +198,56 @@ eines Webservers und Einrichten eines Docker Containers notwendig. Eine Detailli
 
 \chapter{Produktfunktionen}\label{chp:produktfunktionen}
 
-\begin{tcolorbox}
-Die Produktfunktionen beschreiben jede einzelne Funktion des Produkts mittels Anwendungsfalldiagrammen und Anwendungsfalltabellen.
-Diese sollen möglichst ausschlaggebend für das zu entwickelnde System sein und nicht simple Produktfunktionen wie z.B. Login, Account erstellen, Gruppe beitreten, Passwort ändern oder ähnliches zeigen.
-\autoref{fig:anwendungsfall-app-tabelle-xx-1} stellt eine exemplarische Tabelle für die Beschreibung eines Anwendungsfalls dar. Stil und Formatierung sind variabel. Nicht jede Zelle muss immer gefüllt sein.
-\\\\
-In  Tabelle~\autoref{fig:akteur-tabelle} werden alle auftretenden Akteure beschrieben.
-
-
-\end{tcolorbox}
+\section{Akteur-Beziehungstabelle}
 
 \begin{figure}[h]
 	\centering
 	
-	\begin{tabularx}{\textwidth}{ p{.2\textwidth} | p{.2\textwidth} | X }
+	\begin{tabularx}{\textwidth}{ p{.2\textwidth} | p{.3\textwidth} | X }
 		\textbf{Akteur} & \textbf{Beschreibung} & \textbf{Verwendet in Anwendungsfall} \\ \hline
-		Informatiker & Programmiert tolle Sachen & Programmieren, Kaffee trinken, Schlafen
+		User (Bürger) & Der Bürger kann Objekte
+melden und kann seine
+eigenen Objekte einsehen und
+löschen. Nachdem ein Objekt
+erfolgreich gemeldet wurde,
+kann er dazu Revisionen
+anlegen. & Objekt melden,
+Meldeformular auswählen,
+User wird benachrichtigt,
+Revision anlegen, Eigene
+Objekte einsehen,
+Freigegebene Objekte
+einsehen, Anmeldung,
+Registrierung. \\
+\hline Admin (Kommune) & Kommunen können
+Meldeformulare mit den
+dazugehörigen TriggerBedingungen erstellen.
+Nachdem ein User mit dem
+jeweiligen Meldeformular ein
+Objekt erstellt hat, können die
+Admins dieses einsehen,
+genehmigen oder ablehnen
+und freigeben. & Meldeformular exportieren,
+Meldeformular importieren,
+Objekt genehmigen/ablehnen,
+Trigger prüfen, Meldeformular
+konfigurieren, TriggerBedingung definieren, Objekt
+freigeben, Objekt einsehen,
+Anmeldung, Registrierung
+. \\
+\hline Reporter (Kommune) & Reporter können alle Objekte
+aus allen Meldeformularen
+einsehen. Außerdem können
+Sie Statistiken über Objekte
+betrachten. & Objekte einsehen, Statistik
+über Objekte einsehen,
+Anmeldung, Registrierung
 	\end{tabularx}
 	
 	\caption{Beschreibung der Akteure}
 	\label{fig:akteur-tabelle}
 \end{figure}
 
-\begin{tcolorbox}
-Die Angabe \glqq Verwendet in Anwendungsfall\grqq\ ist optional, wenn die entsprechenden Informationen im Anwendungsfalldiagramm dargestellt sind. 
-\end{tcolorbox}
 
 
 %%%%%%%%%%%%%%%
@@ -268,42 +255,582 @@ Die Angabe \glqq Verwendet in Anwendungsfall\grqq\ ist optional, wenn die entspr
 %%%%%%%%%%%%%%%
 \clearpage
 
-\section{Anwendungsfalldiagramm - App} 
-\begin{figure}[h]
+
+\section{Anwendungsfalldiagramm und -Tabellen (Web)}
+
+\begin{figure}[!hbtp]
   \centering
-  \vspace{-0.4cm}
+   \hspace*{-2.6cm}
+  \includegraphics[width=1.32\textwidth]{Web_USECASE.pdf}
+  \caption{Anwendungsfalldiagramm - Web}
+  \label{fig:anwendungsfalldiagramm-server}
+\end{figure}
+
+\newpage
+
+\begin{figure}[!Hbtp]
+	\centering
+    \small
+	\begin{tabularx}{\textwidth}{ p{.22\textwidth}| p{.8\textwidth} }
+		\textbf{Anwendungsfall ID} & MU-01 \\ \hline
+		\textbf{Anwendungsfallname} & Objekt melden\\ \hline
+		\textbf{Initiierender Akteur} & User \\ \hline
+		\textbf{Weitere Akteure} & Admin  \\ \hline
+		\textbf{Kurzbeschreibung} & Der User sucht sich aus einer Liste von Meldeformularen,
+das passende raus,
+\newline um ein Objekt zu melden und füllt es
+anschließend aus.  \\ \hline
+		\textbf{Vorbedingungen} & Der User ist registriert und angemeldet. \\ \hline
+		\textbf{Nachbedingungen} & Die Meldung wird geprüft.  \\ \hline
+		\textbf{Ablauf} &
+		\begin{enumerate}
+			\item  Objekt melden wird ausgewählt.
+			\item  Meldeformular ausfüllen wird ausgewählt.
+                \item  Eine Liste von Meldeformularen wird angezeigt.
+                \item  Aus der Liste wird das passende Formular
+rausgesucht.
+                \item  Das jeweilige Meldeformular wird vom User
+ausgefüllt.
+                \item  Das ausgefüllte Meldeformular wird gespeichert.
+                \item  Das ausgefüllte Meldeformular mit Triggern wird
+geprüft.
+                \item  Keine Trigger greifen und Objekt wurde erfolgreich
+gemeldet.
+
+                \item  User wird benachrichtigt.
+		\end{enumerate} \\ \hline
+		\textbf{Alternative} &
+		\begin{enumerate}
+			\item Objekt melden wird ausgewählt.
+			\item Meldeformular ausfüllen wird ausgewählt.
+                \item Eine Liste von Meldeformularen wird angezeigt.
+                \item Abbruch.
+                \item Zurück zur Kontoübersicht.
+		\end{enumerate}  \\ \hline
+		\textbf{Ausnahme} &
+		\begin{enumerate}
+			\item Objekt melden wird ausgewählt.
+			\item Meldeformular ausfüllen wird ausgewählt.
+
+                \item Eine Liste von Meldeformularen wird angezeigt.
+                \item Aus der Liste wird das passende Formular
+rausgesucht.
+                \item Das jeweilige Meldeformular wird vom User
+ausgefüllt.
+                \item Das ausgefüllte Meldeformular wird gespeichert.
+                \item Das ausgefüllte Meldeformular mit Triggern wird
+geprüft.
+                \item Trigger greifen und Admin wird benachrichtigt
+oder Meldung wird \newline automatisch abgelehnt. 
+                \item User wird benachrichtigt.
+		\end{enumerate}  \\ \hline
+		\textbf{Benutzte Anwendungsfälle} & Meldeformular auswählen, Trigger prüfen, Admin
+benachrichtigen, Meldung \newline automatisch ablehnen, User
+wird benachrichtigt \\ \hline
+		\textbf{Spezielle Anforderungen} & Für Ausnahmefall: Admin müsste Trigger eingestellt haben.\\ \hline
+		\textbf{Annahmen} & -
+	\end{tabularx}
+	\caption{Anwendungsfall MU-01}
+	\label{fig:anwendungsfall-server-tabelle-MU-01}
+\end{figure}
+
+\begin{figure}[!Hbtp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{ p{.22\textwidth}| p{.8\textwidth} }
+        \textbf{Anwendungsfall ID} & MU-02 \\ \hline
+        \textbf{Anwendungsfallname} & Revision anlegen \\ \hline
+        \textbf{Initiierender Akteur} & User \\ \hline
+        \textbf{Weitere Akteure} & Admin \\ \hline
+        \textbf{Kurzbeschreibung} & Der User kann zu selbst gemeldeten Objekten Revisionen anlegen und somit \newline die ursprüngliche Version ihres Objektes ersetzen. \\ \hline
+        \textbf{Vorbedingungen} & Der User sollte erfolgreich ein Objekt gemeldet haben. \\ \hline
+        \textbf{Nachbedingungen} & Neue Version des Objekts wurde gemeldet. \\ \hline
+        \textbf{Ablauf} &
+        \begin{enumerate}
+            \item Revision anlegen wird ausgewählt.
+            \item Alle gemeldeten Objekte werden angezeigt.
+            \item Ein Objekt wird ausgewählt.
+            \item „Revision erstellen“ wird ausgewählt.
+            \item Die Daten vom Meldeformular können verändert werden.
+            \item Die Revision wird gespeichert.
+            \item Das ausgefüllte Meldeformular mit Triggern wird geprüft.
+            \item Keine Trigger greifen und Übermittlung wird bestätigt.
+        \end{enumerate} \\ \hline
+        \textbf{Alternative} &
+        \begin{enumerate}
+            \item Revision anlegen wird ausgewählt.
+            \item Alle gemeldeten Meldeformulare werden angezeigt.
+            \item „Revision erstellen“ wird ausgewählt.
+            \item Abbruch.
+            \item Zurück zur Kontoübersicht.
+        \end{enumerate} \\ \hline
+        \textbf{Ausnahme} &
+        \begin{enumerate}
+            \item Revision anlegen wird ausgewählt.
+            \item Alle gemeldeten Objekte werden angezeigt.
+            \item Ein Objekt wird ausgewählt.
+            \item „Revision erstellen“ wird ausgewählt.
+            \item Die Daten vom Meldeformular können verändert werden.
+            \item Die Revision wird gespeichert.
+            \item Das ausgefüllte Meldeformular mit Triggern wird geprüft.
+            \item Trigger greifen und Admin wird benachrichtigt oder Meldung wird \newline automatisch abgelehnt.
+        \end{enumerate} \\ \hline
+        \textbf{Benutzte Anwendungsfälle} & Eigene Objekte einsehen, Trigger prüfen, Admin benachrichtigen, Meldung \newline automatisch ablehnen, User wird benachrichtigt \\ \hline
+        \textbf{Spezielle Anforderungen} & - \\ \hline
+        \textbf{Annahmen} & Wir gehen davon aus, dass Daten geändert wurden.
+    \end{tabularx}
+    \caption{Anwendungsfall MU-02}
+    \label{fig:anwendungsfall-server-tabelle-MU-02}
+\end{figure}
+
+\begin{figure}[hbt]
+    \centering
+    \vspace{-4cm}
+    \small
+    \begin{tabularx}{\textwidth}{ p{.22\textwidth}| p{.8\textwidth} }
+        \textbf{Anwendungsfall ID} & MU-03 \\ \hline
+        \textbf{Anwendungsfallname} & Eigene Objekte einsehen \\ \hline
+        \textbf{Initiierender Akteur} & User \\ \hline
+        \textbf{Weitere Akteure} & - \\ \hline
+        \textbf{Kurzbeschreibung} & Ein User kann seine eigenen Objekte einsehen. \\ \hline
+        \textbf{Vorbedingungen} & Der User hat Objekte gemeldet. \\ \hline
+        \textbf{Nachbedingungen} & - \\ \hline
+        \textbf{Ablauf} &
+        \begin{enumerate}
+            \item Eigene Objekte ansehen wird ausgewählt.
+            \item Es wird eine Liste aller gemeldeten Objekte angezeigt.
+            \item Es wird ein Objekt ausgewählt.
+            \item Das dazugehörige Meldeformular wird geöffnet.
+            \item Das Meldeformular wird geschlossen.
+            \item Die Liste aller gemeldeten Objekte wird angezeigt.
+        \end{enumerate} \\ \hline
+        \textbf{Alternative} &
+        \begin{enumerate}
+            \item Eigene Objekte ansehen wird ausgewählt.
+            \item Es wird eine Liste aller gemeldeten Objekte angezeigt.
+            \item Abbruch.
+            \item Zurück zur Kontoübersicht.
+        \end{enumerate} \\ \hline
+        \textbf{Ausnahme} & - \\ \hline
+        \textbf{Benutzte Anwendungsfälle} & - \\ \hline
+        \textbf{Spezielle Anforderungen} & - \\ \hline
+        \textbf{Annahmen} & -
+    \end{tabularx}
+    \caption{Anwendungsfall MU-03}
+    \label{fig:anwendungsfall-server-tabelle-MU-03}
+\end{figure}
+\newpage
+
+\begin{figure}[h]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{ p{.22\textwidth}| p{.8\textwidth} }
+        \textbf{Anwendungsfall ID} & MU-04 \\ \hline
+        \textbf{Anwendungsfallname} & Freigegebene Objekte einsehen \\ \hline
+        \textbf{Initiierender Akteur} & User \\ \hline
+        \textbf{Weitere Akteure} & - \\ \hline
+        \textbf{Kurzbeschreibung} & Der User hat die Möglichkeit, andere Objekte, die global freigegeben wurden, \newline einzusehen. \\ \hline
+        \textbf{Vorbedingungen} & Der User ist angemeldet und der Admin hat Objekte freigegeben. \\ \hline
+        \textbf{Nachbedingungen} & - \\ \hline
+        \textbf{Ablauf} &
+        \begin{enumerate}
+            \item Freigegebene Objekte ansehen wird ausgewählt.
+            \item Es wird eine Liste aller gemeldeten Objekte angezeigt.
+            \item Es wird ein Objekt ausgewählt.
+            \item Das dazugehörige Meldeformular wird geöffnet.
+            \item Das Meldeformular wird geschlossen.
+            \item Die Liste aller gemeldeten Objekte wird angezeigt.
+        \end{enumerate} \\ \hline
+        \textbf{Alternative} &
+        \begin{enumerate}
+            \item Freigegebene Objekte ansehen wird ausgewählt.
+            \item Es wird eine Liste aller gemeldeten Objekte angezeigt.
+            \item Abbruch.
+            \item Zurück zur Kontoübersicht.
+        \end{enumerate} \\ \hline
+        \textbf{Ausnahme} & - \\ \hline
+        \textbf{Benutzte Anwendungsfälle} & - \\ \hline
+        \textbf{Spezielle Anforderungen} & - \\ \hline
+        \textbf{Annahmen} & -
+    \end{tabularx}
+    \caption{Anwendungsfall MU-04}
+    \label{fig:anwendungsfall-server-tabelle-MU-04}
+\end{figure}
+
+\begin{figure}[!Hbtp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{ p{.22\textwidth}| p{.8\textwidth} }
+        \textbf{Anwendungsfall ID} & MURA-01 \\ \hline
+        \textbf{Anwendungsfallname} & Registrierung \\ \hline
+        \textbf{Initiierender Akteur} & User, Reporter, Admin \\ \hline
+        \textbf{Weitere Akteure} & - \\ \hline
+        \textbf{Kurzbeschreibung} & Der Anwender will sich registrieren. \\ \hline
+        \textbf{Vorbedingungen} & - \\ \hline
+        \textbf{Nachbedingungen} & Der Anwender hat jetzt ein Konto und kann sich anmelden. \\ \hline
+        \textbf{Ablauf} &
+        \begin{enumerate}
+            \item „Registrieren“ wird ausgewählt.
+            \item Formular mit allen benötigten Daten wird geöffnet.
+            \item Alle benötigten Daten werden eingetragen.
+            \item Daten werden geprüft.
+            \item Anwender bekommt eine Benachrichtigung, dass die Registrierung \newline erfolgreich war.
+            \item Bestätigung wird per E-Mail verschickt.
+        \end{enumerate} \\ \hline
+        \textbf{Alternative} &
+        \begin{enumerate}
+            \item „Registrieren“ wird ausgewählt.
+            \item Formular mit allen benötigten Daten wird geöffnet.
+            \item Abbruch.
+            \item Zurück zur Homepage.
+        \end{enumerate} \\ \hline
+        \textbf{Ausnahme} &
+        \begin{enumerate}
+            \item „Registrieren“ wird ausgewählt.
+            \item Formular mit allen benötigten Daten wird geöffnet.
+            \item Alle Daten werden eingetragen.
+            \item Daten werden geprüft.
+            \item Daten sind invalide.
+            \item Anwender hat die Möglichkeit, seine Daten zu ändern.
+        \end{enumerate} \\ \hline
+        \textbf{Benutzte Anwendungsfälle} & - \\ \hline
+        \textbf{Spezielle Anforderungen} & - \\ \hline
+        \textbf{Annahmen} & Wir gehen davon aus, dass der Anwender sich mit seiner E-Mail anmeldet \newline  und sich nicht schon einmal mit dieser E-Mail registriert hat.
+    \end{tabularx}
+    \caption{Anwendungsfall MURA-01}
+    \label{fig:anwendungsfall-server-tabelle-MURA-01}
+\end{figure}
+
+\begin{figure}[!Hbtp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{ p{.22\textwidth}| p{.8\textwidth} }
+        \textbf{Anwendungsfall ID} & MURA-02 \\ \hline
+        \textbf{Anwendungsfallname} & Anmeldung \\ \hline
+        \textbf{Initiierender Akteur} & User, Reporter, Admin \\ \hline
+        \textbf{Weitere Akteure} & - \\ \hline
+        \textbf{Kurzbeschreibung} & Der Anwender will sich anmelden bei der Website/App. \\ \hline
+        \textbf{Vorbedingungen} & Es wurde sich schon registriert. \\ \hline
+        \textbf{Nachbedingungen} & Der Anwender hat Zugriff auf sein Konto. \\ \hline
+        \textbf{Ablauf} &
+        \begin{enumerate}
+            \item „Anmelden“ wird ausgewählt.
+            \item Email und Passwort werden eingegeben.
+            \item Daten werden authentifiziert.
+            \item Daten sind korrekt.
+            \item Anwender kann auf sein Konto zugreifen.
+        \end{enumerate} \\ \hline
+        \textbf{Alternative} &
+        \begin{enumerate}
+            \item Nutzer ruft geschützten Anwendungsfall auf.
+            \item Anmelde-Maske wird aufgerufen.
+            \item Email und Passwort werden eingegeben.
+            \item Daten werden authentifiziert.
+            \item Daten sind korrekt.
+            \item Anwender kann Anwendungsfall einsehen.
+        \end{enumerate} \\ \hline
+        \textbf{Ausnahme} &
+        \begin{enumerate}
+            \item „Anmelden“ wird ausgewählt.
+            \item Benutzername und Passwort werden eingegeben.
+            \item Daten werden authentifiziert.
+            \item Daten sind nicht korrekt.
+            \item Anwender bekommt eine Fehlermeldung.
+        \end{enumerate} \\ \hline
+        \textbf{Benutzte Anwendungsfälle} & Authentifizierung, Fehlermeldung \\ \hline
+        \textbf{Spezielle Anforderungen} & - \\ \hline
+        \textbf{Annahmen} & -
+    \end{tabularx}
+    \caption{Anwendungsfall MURA-02}
+    \label{fig:anwendungsfall-server-tabelle-MURA-02}
+\end{figure}
+
+\begin{figure}[!Hbtp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{ p{.22\textwidth}| p{.8\textwidth} }
+        \textbf{Anwendungsfall ID} & MRA-01 \\ \hline
+        \textbf{Anwendungsfallname} & Objekte einsehen \\ \hline
+        \textbf{Initiierender Akteur} & Reporter, Admin \\ \hline
+        \textbf{Weitere Akteure} & - \\ \hline
+        \textbf{Kurzbeschreibung} & Das Verwaltungspersonal hat die Möglichkeit, alle Objekte aus allen \newline Meldeformularen einzusehen. \\ \hline
+        \textbf{Vorbedingungen} & Das Verwaltungspersonal ist angemeldet. \\ \hline
+        \textbf{Nachbedingungen} & - \\ \hline
+        \textbf{Ablauf} &
+        \begin{enumerate}
+            \item „Objekte einsehen“ wird ausgewählt.
+            \item Es wird eine Liste aller Meldeformulare angezeigt.
+            \item Es wird ein Meldeformular ausgewählt.
+            \item Es wird eine Liste aller gemeldeten Objekte angezeigt.
+            \item Es wird ein Objekt ausgewählt.
+            \item Die Daten des Objekts werden angezeigt.
+        \end{enumerate} \\ \hline
+        \textbf{Alternative} &
+        \begin{enumerate}
+            \item „Objekte einsehen“ wird ausgewählt.
+            \item Es wird eine Liste aller Meldeformulare angezeigt.
+            \item Es wird ein Meldeformular ausgewählt.
+            \item Es wird eine Liste aller gemeldeten Objekte angezeigt.
+            \item Es wird ein Objekt ausgewählt.
+            \item Die Daten des Objekts werden angezeigt.
+            \item „Revisionen“ wird ausgewählt.
+            \item Es werden alle Revisionen dieses Objekts angezeigt.
+            \item Es wird eine Revision ausgewählt.
+            \item Die Daten der Revision werden angezeigt.
+        \end{enumerate} \\ \hline
+        \textbf{Ausnahme} & - \\ \hline
+        \textbf{Benutzte Anwendungsfälle} & Vorgänger ansehen \\ \hline
+        \textbf{Spezielle Anforderungen} & - \\ \hline
+        \textbf{Annahmen} & -
+    \end{tabularx}
+    \caption{Anwendungsfall MRA-01}
+    \label{fig:anwendungsfall-server-tabelle-MRA-01}
+\end{figure}
+
+\begin{figure}[!Hbtp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{ p{.22\textwidth}| p{.8\textwidth} }
+        \textbf{Anwendungsfall ID} & MA-01 \\ \hline
+        \textbf{Anwendungsfallname} & Objekte freigeben \\ \hline
+        \textbf{Initiierender Akteur} & Admin \\ \hline
+        \textbf{Weitere Akteure} & - \\ \hline
+        \textbf{Kurzbeschreibung} & Der Admin kann gemeldete Objekte freigeben, damit sie dann andere User  \newline einsehen können. \\ \hline
+        \textbf{Vorbedingungen} & User hat erfolgreich ein Objekt gemeldet. \\ \hline
+        \textbf{Nachbedingungen} & Objekt ist nun global einsehbar. \\ \hline
+        \textbf{Ablauf} &
+        \begin{enumerate}
+            \item Objekte freigeben wird ausgewählt.
+            \item Eine Liste der vom Admin erstellten Meldeformulare wird angezeigt.
+            \item Ein Meldeformular wird ausgewählt.
+            \item Alle gemeldeten Objekte werden angezeigt.
+            \item Ein Objekt wird ausgewählt.
+            \item Alle Daten werden angezeigt.
+            \item „Dieses Objekt freigeben“ wird ausgewählt.
+        \end{enumerate} \\ \hline
+        \textbf{Alternative} &
+        \begin{enumerate}
+            \item Objekte freigeben wird ausgewählt.
+            \item Eine Liste der vom Admin erstellten Meldeformulare wird angezeigt.
+            \item Abbruch.
+            \item Kontoübersicht wird angezeigt.
+        \end{enumerate} \\ \hline
+        \textbf{Ausnahme} & - \\ \hline
+        \textbf{Benutzte Anwendungsfälle} & - \\ \hline
+        \textbf{Spezielle Anforderungen} & - \\ \hline
+        \textbf{Annahmen} & Wir gehen davon aus, dass mit „andere User“ nicht der User gemeint ist, \newline der das Objekt gemeldet hat.
+    \end{tabularx}
+    \caption{Anwendungsfall MA-01}
+    \label{fig:anwendungsfall-server-tabelle-MA-01}
+\end{figure}
+ \begin{figure}[!Hbtp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{ p{.22\textwidth}| p{.8\textwidth} }
+        \textbf{Anwendungsfall ID} & MA-02 \\ \hline
+        \textbf{Anwendungsfallname} & Meldeformular konfigurieren \\ \hline
+        \textbf{Initiierender Akteur} & Admin \\ \hline
+        \textbf{Weitere Akteure} & - \\ \hline
+        \textbf{Kurzbeschreibung} & Der Admin kann Meldeformulare erstellen, wobei er den richtigen Standard \newline wählt. Zusätzlich kann er Trigger-Bedingungen für das Meldeformular \newline definieren. \\ \hline
+        \textbf{Vorbedingungen} & Admin soll angemeldet sein. \\ \hline
+        \textbf{Nachbedingungen} & Ein neues Meldeformular existiert. \\ \hline
+        \textbf{Ablauf} &
+        \begin{enumerate}
+            \item Meldeformular konfigurieren wurde ausgewählt.
+            \item Attribute und Datentypen werden dem Formular hinzugefügt.
+            \item Meldeformular wird gespeichert.
+        \end{enumerate} \\ \hline
+        \textbf{Alternative} &
+        \begin{enumerate}
+            \item Meldeformular konfigurieren wurde ausgewählt.
+            \item Attribute und Datentypen werden dem Formular hinzugefügt.
+            \item Trigger wurde ausgewählt.
+            \item Trigger-Bedingungen werden definiert.
+            \item Meldeformular wird gespeichert.
+        \end{enumerate} \\ \hline
+        \textbf{Ausnahme} & - \\ \hline
+        \textbf{Benutzte Anwendungsfälle} & Trigger-Bedingung definieren \\ \hline
+        \textbf{Spezielle Anforderungen} & Für ein Attribut kann entweder die automatische Ablehnung oder die Admin \newline -Benachrichtigung gewählt werden. \\ \hline
+        \textbf{Annahmen} & -
+    \end{tabularx}
+    \caption{Anwendungsfall MA-02}
+    \label{fig:anwendungsfall-server-tabelle-MA-02}
+\end{figure}
+
+\begin{figure}[!Hbtp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{ p{.22\textwidth}| p{.8\textwidth} }
+        \textbf{Anwendungsfall ID} & MA-03 \\ \hline
+        \textbf{Anwendungsfallname} & Meldeformular importieren \\ \hline
+        \textbf{Initiierender Akteur} & Admin \\ \hline
+        \textbf{Weitere Akteure} & - \\ \hline
+        \textbf{Kurzbeschreibung} & Ein externes Meldeformular wird in den eigenen Datenbestand importiert. \\ \hline
+        \textbf{Vorbedingungen} & Angemeldet sein und XML-Datei ist verfügbar auf dem lokalen Rechner. \\ \hline
+        \textbf{Nachbedingungen} & Neues Meldeformular verfügbar. \\ \hline
+        \textbf{Ablauf} &
+        \begin{enumerate}
+            \item Meldeformular importieren wird ausgewählt.
+            \item XML-Datei wird ausgewählt.
+            \item Meldeformular wird aus XML-Datei generiert.
+            \item Meldeformular speichern wird ausgewählt.
+        \end{enumerate} \\ \hline
+        \textbf{Alternative} & - \\ \hline
+        \textbf{Ausnahme} & - \\ \hline
+        \textbf{Benutzte Anwendungsfälle} & - \\ \hline
+        \textbf{Spezielle Anforderungen} & - \\ \hline
+        \textbf{Annahmen} & -
+    \end{tabularx}
+    \caption{Anwendungsfall MA-03}
+    \label{fig:anwendungsfall-server-tabelle-MA-03}
+\end{figure}
+
+\begin{figure}[!Hbtp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{ p{.22\textwidth}| p{.8\textwidth} }
+        \textbf{Anwendungsfall ID} & MA-04 \\ \hline
+        \textbf{Anwendungsfallname} & Meldeformular exportieren \\ \hline
+        \textbf{Initiierender Akteur} & Admin \\ \hline
+        \textbf{Weitere Akteure} & - \\ \hline
+        \textbf{Kurzbeschreibung} & Der Admin kann ein Meldeformular exportieren und somit für andere \newline Systeme zur Verfügung stellen. \\ \hline
+        \textbf{Vorbedingungen} & Meldeformular existiert. \\ \hline
+        \textbf{Nachbedingungen} & - \\ \hline
+        \textbf{Ablauf} &
+        \begin{enumerate}
+            \item Meldeformular exportieren wird ausgewählt.
+            \item Meldeformular wird ausgewählt.
+            \item XML-Datei wird generiert.
+            \item XML-Datei ist für den Austausch bereit.
+        \end{enumerate} \\ \hline
+        \textbf{Alternative} &
+        \begin{enumerate}
+            \item Meldeformular exportieren wird ausgewählt.
+            \item Abbruch.
+            \item Zurück zur Kontoübersicht.
+        \end{enumerate} \\ \hline
+        \textbf{Ausnahme} & - \\ \hline
+        \textbf{Benutzte Anwendungsfälle} & Meldeformular auswählen \\ \hline
+        \textbf{Spezielle Anforderungen} & - \\ \hline
+        \textbf{Annahmen} & Wir gehen davon aus, dass das Verschicken intern geregelt wird.
+    \end{tabularx}
+    \caption{Anwendungsfall MA-04}
+    \label{fig:anwendungsfall-server-tabelle-MA-04}
+\end{figure}
+
+\begin{figure}[!Hbtp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{ p{.22\textwidth}| p{.8\textwidth} }
+        \textbf{Anwendungsfall ID} & MA-05 \\ \hline
+        \textbf{Anwendungsfallname} & Objekt genehmigen/ablehnen \\ \hline
+        \textbf{Initiierender Akteur} & Admin \\ \hline
+        \textbf{Weitere Akteure} & - \\ \hline
+        \textbf{Kurzbeschreibung} & Der Admin kann ein gemeldetes Objekt genehmigen oder ablehnen. \\ \hline
+        \textbf{Vorbedingungen} & Admin muss durch den Trigger benachrichtigt werden. \\ \hline
+        \textbf{Nachbedingungen} & Objekt wurde genehmigt/abgelehnt. \\ \hline
+        \textbf{Ablauf} &
+        \begin{enumerate}
+            \item Admin klickt auf Benachrichtigungen.
+            \item Es wird eine Liste an Objekten angezeigt, welche genehmigt/abgelehnt \newline werden müssen.
+            \item Admin wählt ein Objekt aus.
+            \item Daten des Objekts werden angezeigt.
+            \item Daten werden vom Admin kontrolliert.
+            \item Objekt wird genehmigt.
+            \item User wird darüber benachrichtigt.
+        \end{enumerate} \\ \hline
+        \textbf{Alternative} &
+        \begin{enumerate}
+            \item Admin klickt auf Benachrichtigungen.
+            \item Es wird eine Liste an Objekten angezeigt, welche genehmigt/abgelehnt \newline werden müssen.
+            \item Admin wählt ein Objekt aus.
+            \item Daten des Objekts werden angezeigt.
+            \item Daten werden vom Admin kontrolliert.
+            \item Objekt wird abgelehnt.
+            \item User wird darüber benachrichtigt.
+        \end{enumerate} \\ \hline
+        \textbf{Ausnahme} & - \\ \hline
+        \textbf{Benutzte Anwendungsfälle} & User wird benachrichtigt \\ \hline
+        \textbf{Spezielle Anforderungen} & - \\ \hline
+        \textbf{Annahmen} & -
+    \end{tabularx}
+    \caption{Anwendungsfall MA-05}
+    \label{fig:anwendungsfall-server-tabelle-MA-05}
+\end{figure}
+
+\begin{figure}[!Hbtp]
+    \centering
+    \small
+    \begin{tabularx}{\textwidth}{ p{.22\textwidth}| p{.8\textwidth} }
+        \textbf{Anwendungsfall ID} & MR-01 \\ \hline
+        \textbf{Anwendungsfallname} & Statistik über Objekte einsehen \\ \hline
+        \textbf{Initiierender Akteur} & Reporter \\ \hline
+        \textbf{Weitere Akteure} & - \\ \hline
+        \textbf{Kurzbeschreibung} & Der Reporter kann Statistiken über Objekte ansehen. \\ \hline
+        \textbf{Vorbedingungen} & Es wurden Objekte gemeldet. \\ \hline
+        \textbf{Nachbedingungen} & - \\ \hline
+        \textbf{Ablauf} &
+        \begin{enumerate}
+            \item Statistik einsehen wurde ausgewählt.
+            \item Liste der Objekte wird angezeigt.
+            \item Objekt wird ausgewählt.
+            \item Statistik bezüglich der Daten wird angezeigt.
+        \end{enumerate} \\ \hline
+        \textbf{Alternative} &
+        \begin{enumerate}
+            \item Statistik einsehen wurde ausgewählt.
+            \item Liste der Objekte wird angezeigt.
+            \item Abbruch.
+            \item Kontoübersicht wird angezeigt.
+        \end{enumerate} \\ \hline
+        \textbf{Ausnahme} & - \\ \hline
+        \textbf{Benutzte Anwendungsfälle} & Objekte einsehen \\ \hline
+        \textbf{Spezielle Anforderungen} & - \\ \hline
+        \textbf{Annahmen} & Wir gehen davon aus, dass bei den Daten auch die Daten aus den Vorgängern \newline inkludiert werden.
+    \end{tabularx}
+    \caption{Anwendungsfall MR-01}
+    \label{fig:anwendungsfall-server-tabelle-MR-01}
+\end{figure}
+\clearpage
+\newpage
+
+\section{Anwendungsfalldiagramm und -Tabelle (App)}
+\begin{figure}[!ht]
+  \centering
+  \
   \hspace{-0.8cm}
-  \includegraphics[width=1\textwidth]{App USECASE.pdf}
+  \includegraphics[width=1.1\textwidth]{App USECASE.pdf}
   \caption{Anwendungsfalldiagramm - App}
   \label{fig:anwendungsfalldiagramm-app}
 \end{figure}
+
 
 \newpage
 
 \begin{figure}[h]
 	\centering
 	\begin{tabularx}{\textwidth}{ X | X }
-		\textbf{Anwendungsfall ID} & XX-1 \\ \hline
-		\textbf{Anwendungsfallname} & Hier steht ein Name. \\ \hline
-		\textbf{Initiierender Akteur} & Informatiker \\ \hline
-		\textbf{Weitere Akteure} & Designer, Technikerin  \\ \hline
-		\textbf{Kurzbeschreibung} & Hier steht eine Kurzbeschreibung.  \\ \hline
+		\textbf{Anwendungsfall ID} & ?? \\ \hline
+		\textbf{Anwendungsfallname} & Hier noch besprechen wie wir das genau machen!!! \\ \hline
+		\textbf{Initiierender Akteur} & \\ \hline
+		\textbf{Weitere Akteure} &  \\ \hline
+		\textbf{Kurzbeschreibung} &  \\ \hline
 		\textbf{Vorbedingungen} & -  \\ \hline
-		\textbf{Nachbedingungen} & Y trifft zu.  \\ \hline
+		\textbf{Nachbedingungen} &   \\ \hline
 		\textbf{Ablauf} &
 			\begin{enumerate}
-				\item Erster ganzer Satz.
-				\item Zweiter ganzer Satz.
+				\item 
+				\item
 			\end{enumerate} \\ \hline
 		\textbf{Alternative} &
 				\begin{enumerate}
-					\item Erster ganzer Satz.
-					\item Zweiter ganzer Satz.
+					\item 
+					\item 
 				\end{enumerate}  \\ \hline
 		\textbf{Ausnahme} &
 				\begin{enumerate}
-					\item Erster ganzer Satz.
-					\item Zweiter ganzer Satz.
+					\item 
+					\item
 				\end{enumerate}  \\ \hline
         \textbf{Benutzte Anwendungsfälle} & YY-1 (oder Name) \\ \hline				
 		\textbf{Spezielle Anforderungen} & - \\ \hline
@@ -313,89 +840,9 @@ Die Angabe \glqq Verwendet in Anwendungsfall\grqq\ ist optional, wenn die entspr
 	\label{fig:anwendungsfall-app-tabelle-xx-1}
 \end{figure}
 
-\begin{tcolorbox}
-Die Angabe \glqq benutzte Anwendungsfälle\grqq\ in Abbildung~\ref{fig:anwendungsfall-app-tabelle-xx-1} ist optional, wenn die entsprechenden Informationen im Anwendungsfalldiagramm dargestellt sind. 
-\end{tcolorbox}
-
-\begin{tcolorbox}
-Zu den Anwendungsfällen sollen Testfälle definiert werden, die später verwendet werden können, um die Korrektheit der Implementierung zu überprüfen. Diese sollen später als \textbf{reale Tests} implementiert werden.
-\end{tcolorbox}
-
-
-\begin{figure}[!h]
-	\begin{description}
-	  \item[Szenario] Der Informatiker und die Technikerin \dots
-	  \item[Erwartetes Verhalten] Das System \dots
-	\end{description}
-	\caption{Test zum Anwendungsfall aus \autoref{fig:anwendungsfall-app-tabelle-xx-1}}
-\end{figure}
-
-\begin{tcolorbox}
-Viele Anwendungsfälle lassen sich zusätzlich zu der Anwendungsfalltablle anhand von Skizzen (Mockups) der Benutzeroberflächen noch besser beschreiben.
-Diese Skizzen sollen in erster Linie dazu dienen, dem Kunden einen Überblick über die zu erstellenden UIs zu geben und ggf. Änderungen frühzeitig durchführen zu können.
-Dafür eignen sich spezielle Tools, wie z.B. Balsamiq Mockups\footnote{\url{https://balsamiq.com/products/mockups}}.
-\end{tcolorbox}
-
-\begin{figure}[h]
-	\centering
-	\missingfigure{Anwendungsfall XX-1}		
-	\caption{Entwurf der Schnittstelle zu Anwendungsfall XX-1}
-	\label{fig:mock-start}
-\end{figure}
-
 
 
 \newpage
-
-
-%%%%%%%%%%%%%%%
-%% Anwendungsfall 2 %%
-%%%%%%%%%%%%%%%
-
-\section{Anwendungsfalldiagramm - Server}
-
-\begin{figure}[h]
-  \centering
-   \hspace*{-2cm}
-  \includegraphics[width=1.25\textwidth]{Web USECASE.pdf}
-  \caption{Anwendungsfalldiagramm - Server}
-  \label{fig:anwendungsfalldiagramm-server}
-\end{figure}
-
-\newpage
-
-\begin{figure}[h]
-	\centering
-	\begin{tabularx}{\textwidth}{ X | X }
-		\textbf{Anwendungsfall ID} & XX-1 \\ \hline
-		\textbf{Anwendungsfallname} & Hier steht ein Name. \\ \hline
-		\textbf{Initiierender Akteur} & Informatiker \\ \hline
-		\textbf{Weitere Akteure} & Designer, Techniker  \\ \hline
-		\textbf{Kurzbeschreibung} & Hier steht eine Kurzbeschreibung.  \\ \hline
-		\textbf{Vorbedingungen} & -  \\ \hline
-		\textbf{Nachbedingungen} & Y trifft zu.  \\ \hline
-		\textbf{Ablauf} &
-		\begin{enumerate}
-			\item Erster ganzer Satz.
-			\item Zweiter ganzer Satz.
-		\end{enumerate} \\ \hline
-		\textbf{Alternative} &
-		\begin{enumerate}
-			\item Erster ganzer Satz.
-			\item Zweiter ganzer Satz.
-		\end{enumerate}  \\ \hline
-		\textbf{Ausnahme} &
-		\begin{enumerate}
-			\item Erster ganzer Satz.
-			\item Zweiter ganzer Satz.
-		\end{enumerate}  \\ \hline
-		\textbf{Benutzte Anwendungsfälle} & YY-1 (oder Name) \\ \hline
-		\textbf{Spezielle Anforderungen} & - \\ \hline
-		\textbf{Annahmen} & -
-	\end{tabularx}
-	\caption{Anwendungsfall XX-1}
-	\label{fig:anwendungsfall-server-tabelle-xx-1}
-\end{figure}
 
 
 
@@ -403,51 +850,60 @@ Dafür eignen sich spezielle Tools, wie z.B. Balsamiq Mockups\footnote{\url{http
 
 \newpage
 
-\hspace*{-2.8cm}
-\begin{tabular}[h]{l|c|p{8cm}|p{9cm}}
+\hspace*{-2.6cm}
+\begin{tabular}[h]{l|c|p{6.5cm}|p{8.9cm}}
 \textbf{Nr.} & \textbf{ID} & \textbf{Szenario} & \textbf{Erwartetes Verhalten} \\
 \hline
-1 & & Nutzer meldet sich mit gültigen Daten an. & Anmeldung erfolgreich, System zeigt Startbereich/Funktionalitäten des Nutzers. \\
+1 & MURA-02 & Anwender meldet sich mit gültigen Daten an. & Anmeldung erfolgreich, System zeigt Startbereich/Funktionalitäten des Anwenders. \\
 \hline
-2 & & Nutzer meldet sich mit ungültigen Daten an. & Fehlermeldung wird angezeigt (Extension points : Fehlermeldung), keine Anmeldung.\\
+2 & MURA-02 & Anwender meldet sich mit ungültigen Daten an. & Fehlermeldung wird angezeigt (Extension points : Fehlermeldung), keine Anmeldung.\\
 \hline
-3 & & Nicht eingeloggter Nutzer ruft einen geschützten Anwendungsfall auf. & System fordert zur Anmeldung auf bzw. verweigert Zugriff.\\
+3 & MURA-02 & Nicht eingeloggter Anwender ruft einen geschützten Anwendungsfall auf. & System fordert zur Anmeldung auf bzw. verweigert Zugriff.\\
 \hline
-4 & & Nutzer registriert sich neu. & Registrierung erfolgreich, anschließende Anmeldung möglich. \\
+4 & MURA-01 & Anwender registriert sich neu. & Registrierung erfolgreich, anschließende Anmeldung möglich. \\
 \hline
-5 & & Nutzer lässt sich die Liste der Meldeformulare anzeigen. & Liste wird angezeigt; auswählbare Formulare.\\
+5 & MURA-01 & Anwender registriert sich mit ungültigen Daten & Registrierung schlägt fehl. \\ \hline
+6 & MU-01 & User lässt sich die Liste der Meldeformulare anzeigen. & Liste wird angezeigt; auswählbare Formulare sichtbar.\\
 \hline
-6 & & Nutzer wählt ein Meldeformular aus. & Ausgewähltes Formular wird geöffnet.\\
+7 & & User wählt ein Meldeformular aus. & Ausgewähltes Formular wird geöffnet.\\
 \hline
-7 & & Nutzer meldet ein Objekt mit vorgegeben Feldern & Meldung wird angelegt; nachgelagerte Schritte (z.B. Trigger-Prüfung) werden angestoßen.\\
+8 & MU-01 & User meldet ein Objekt mit vorgegeben Feldern & Meldung wird angelegt; nachgelagerte Schritte (z.B. Trigger-Prüfung) werden angestoßen.\\
 \hline
-8 & & Für Meldungen ist ein Benachrichtigungs-Trigger konfiguriert; Nutzer sendet Meldung ab. & Admin wird benachrichtigt.\\
+9 & MU-01 & Für Meldungen ist ein Benachrichtigungs-Trigger konfiguriert; User sendet Meldung ab. & Admin wird benachrichtigt.\\
 \hline
-9 & & Für Meldungen ist ein Trigger "automatisch ablehnen" konfiguriert; Nutzer sendet Meldung ab. & Meldung wird automatisch abgelehnt; Nutzer erhält entsprechende Rückmeldung.\\
+10 & MU-01 & Für Meldungen ist ein Trigger "automatisch ablehnen" konfiguriert; User sendet Meldung ab. & Meldung wird automatisch abgelehnt; User erhält entsprechende Rückmeldung.\\
 \hline
-10 & & Es ist kein Trigger konfiguriert; Nutzer sendet Meldung ab. & Es folgt keine automatische Benachrichtigung.\\
+11 & MU-01 & Es ist kein Trigger konfiguriert; User sendet Meldung ab. & Es folgt keine automatische Benachrichtigung.\\
 \hline
-11 & & Nutzer legt zu einem bestehenden Objekt eine Revision an. & Neue Revision wird angelegt; Bezug zur vorherigen Version ist vorhanden.\\
+12 & MU-02 & User legt zu einem bestehenden Objekt eine Revision an. & Neue Revision wird angelegt; Bezug zur vorherigen Version ist vorhanden.\\
 \hline
-12 & & Nutzer legt eine Revision an, ohne vorhandene eigene Objekte. & Aktion nicht verfügbar bzw. Hinweis, dass kein Vorgänger existiert.\\
+13 & MU-02 & User legt eine Revision an, ohne vorhandene eigene Objekte. & Aktion nicht verfügbar bzw. Hinweis, dass kein Vorgänger existiert.\\
 \hline
-13 & & Nutzer ruft "Eigene Objekte einsehen" auf. & Liste zeigt ausschließlich die eigenen Objekte.\\
+14 & MU-03 & User ruft Eigene Objekte einsehen auf. & Liste zeigt ausschließlich die eigenen Objekte.\\
 \hline
-14 & & Nutzer ruft "Freigegebene Objekte einsehen" auf. & Liste zeigt nur freigegebene Objekte.\\
+15 & MU-04 & User ruft Freigegebene Objekte einsehen auf. & Liste zeigt nur freigegebene Objekte.\\
 \hline
-15 & & Admin gibt ein Objekt frei. & Objekt erscheint im Bereich "Freigegebene Objekte" für berechtigte Akteure.\\
+16 & MA-01 & Admin gibt ein Objekt frei. & Objekt erscheint im Bereich Freigegebene Objekte für berechtigte Akteure.\\
 \hline
-16 & & Admin konfiguriert ein Meldeformular. & Meldeformular wird zugänglich für Nutzer.\\
+17 & MA-02 & Admin konfiguriert ein Meldeformular. & Meldeformular wird zugänglich für User.\\
 \hline
-17 & & Admin definiert eine Trigger-Bedingung. & Bedingung wird gespeichert und bei zukünftigen Meldungen angewandt.\\
+18 & MA-02 & Admin definiert eine Trigger-Bedingung. & Bedingung wird gespeichert und bei zukünftigen Meldungen angewandt.\\
 \hline
-18 & & Admin exportiert ein Meldeformular. & Export wird erstellt (z.B. XML-Datei), Download möglich.\\
+
+19 & MA-03 & Admin importiert ein Meldeformular. & Formular wird aus der Datei importiert und steht in der Liste der Meldeformulare bereit.\\
 \hline
-19 & & Admin importiert ein Meldeformular. & Formular wird aus der Datei importiert und steht in der Liste der Meldeformulare bereit.\\
+20 & MA-03 & Admin importiert ein Meldeformular, was nicht dem Standard entspricht oder ungültig ist. & Formular wird nicht importiert, Fehlermeldung wird geworfen.\\
 \hline
-20 & & Admin importiert ein Meldeformular, was nicht dem Standard entspricht oder ungültig ist. & Formular wird nicht importiert, Fehlermeldung wird geworfen.\\
+21 & MA-04 & Admin exportiert ein Meldeformular. & Export wird erstellt (z.B. XML-Datei), Download möglich.\\
 \hline
-21 & & Admin öffnet nach Benachrichtigung die zugehörige Meldung. & Meldung ist auffindbar/markiert; Details können geprüft werden.\\
+22 & MRA-01 & Reporter/Admin wählen Objekte einsehen aus. & Die Liste aller Objekte öffnet sich. \\
+\hline
+23 & MA-05 & Admin öffnet nach Benachrichtigung die zugehörige Meldung. & Meldung ist auffindbar/markiert; Details können geprüft werden.\\
+\hline
+
+24 & MA-05 & Admin genehmigt ein Objekt mit Trigger-Bedingung & Objekte wird dem User als genehmigt angezeigt und per Push-Benachrichtigung informiert.\\
+\hline
+25 & MA-05 & Admin lehnt ein Objekt mit Trigger-Bedingug ab. & Objekt wird dem User als abgelehnt gekennzeichnet.\\
 
 \end{tabular}
 
@@ -496,37 +952,85 @@ Dafür eignen sich spezielle Tools, wie z.B. Balsamiq Mockups\footnote{\url{http
 \end{itemize}
 
 \chapter{Mockups}\label{chp:Mockups}
+\section{Webumgebung}
+\subsection*{Admin: Meldeformular konfigurieren}
+
+
+\caption{Startbildschirm für den Admin}
+
+\caption{Attribute für das Meldeformular konfigurieren}
+
+\caption{Trigger-Bedingung für Attribut festlegen}
+
+\newpage
+
+\subsection*{Admin: Meldeformular importieren}
+\caption{XML-Datei hochladen}
+
+\newpage
+\subsection*{Admin/Reporter: Objekte einsehen}
+\caption{Tabelle mit Objekten des Meldeformulares}
+
+\newpage
+\subsection*{Admin: Postfach einsehen}
+\caption{Liste der gemeldeten Objekte}
+
+
+\newpage
+\subsection*{User: Objekte melden}
+\caption{Startbildschirm für User}
+\caption{Auszufüllendes Meldeformular auswählen}
+\caption{Meldeformular ausfüllen}
+
+\subsection*{User: Eigene Objekte einsehen}
+\caption{Liste der selbstgemeldeten Objekte}
+
+\subsection*{User: Postfach einsehen}
+\caption{Liste der gemeldeten Objekte}
+\newpage
+
+\section{App}
+\subsection*{User: Objekt melden mit Fehlermeldung}
+\begin{figure}[!htbp]
+  \centering
+   \hspace*{-2cm}
+  \includegraphics[width=0.53\textwidth]{WirefragmeAppNeuesObjekt.pdf}
+  \caption{\small Objekt melden mit Fehlermeldung - Web}
+  \label{fig:}
+\end{figure}
+\newpage
+
+\subsection*{User: Objekte ansehen und Revision erstellen}
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{WirefragmeObjekteAnsehenRevisionErstellen.pdf}
+    \caption{\small Objekte ansehen und Revision erstellen}
+    \label{fig:placeholder}
+\end{figure}
+
 
 \chapter{Glossar}\label{chp:glossar}
 
-\begin{tcolorbox}
-	In diesem Glossar können Akronyme und abkürzende Schreibweisen aufgelistet werden. 
-	Alle verwendeten Abkürzungen innerhalb des Projekts müssen hier erläutert werden.
-\end{tcolorbox}
 
 \begin{table}[h]
 	\centering
 	\begin{tabularx}{\textwidth}{X X}
 		\rowcolor[HTML]{C0C0C0} 
 		\textbf{Abkürzung} & \textbf{Beschreibung} \\
-		Abk. A & Beschreibung A \\
+		Abk. XML & Die Extensible Markup Language ist ein Sprache zur Darstellung  hierarchisch strukturierter Daten im Format einer Textdatei. \\
 		\rowcolor[HTML]{E7E7E7} 
-		Abk. B & Beschreibung B \\
-		Abk. C & Beschreibung C \\
+		Abk. XÖV & XÖV, auch XML in der öffentlichen Verwaltung genannt, ist das standardisierte Datenformat XML in der öffentlichen Verwaltung.  \\
+		Abk. Revision & Eine veränderte, überarbeitete Version. \\
 		\rowcolor[HTML]{E7E7E7} 
-		Abk. D & Beschreibung D \\
-		Abk. E & Beschreibung E \\
+		Abk. Trigger & Ein Trigger ist ein Mechanismus, der automatisch eine bestimmte Aktion auslöst, sobald eine vordefinierte Bedingung erfüllt ist.\\
+		Abk. Anwender & Damit sind Admins, Reporter und User gemeint.\\
 		\rowcolor[HTML]{E7E7E7} 
-		Abk. F & Beschreibung F \\
-		Abk. G & Beschreibung G
+		Abk. Reporter  & Ein Reporter ist ein Benutzer, der ausschließlich auf bereits vorhandene Daten zugreifen und diese einsehen kann, jedoch keine Änderungen, Löschungen oder Freigaben durchführen darf. \\
+		Abk. Verwaltungspersonal & Damit sind Reporter und Admins gemeint.
 	\end{tabularx}
 	\caption{Glossar}
 	\label{table:glossar}
 \end{table}
-
-
-
-
 % Falls keine Bib-Datei vorhanden ist, bitte nächste Zeile auskommentieren
 %\bibliography{references}
 
