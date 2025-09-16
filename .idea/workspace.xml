@@ -4,7 +4,13 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="2132c384-8d59-4285-97ea-cd8be1369b86" name="Changes" comment="" />
+    <list default="true" id="2132c384-8d59-4285-97ea-cd8be1369b86" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/App/.idea/compiler.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/App/.idea/deploymentTargetSelector.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/.idea/gradle.xml" beforeDir="false" afterPath="$PROJECT_DIR$/App/.idea/gradle.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/App/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/App/app/src/main/java/com/digitalisandroidapp/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/App/app/src/main/java/com/digitalisandroidapp/MainActivity.kt" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -39,25 +45,25 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitLabMergeRequestFiltersHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPENED",
-    "assignee": {
-      "type": "org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue",
-      "username": "stu245489",
-      "fullname": "Jan Hansen"
+  <component name="GitLabMergeRequestFiltersHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPENED&quot;,
+    &quot;assignee&quot;: {
+      &quot;type&quot;: &quot;org.jetbrains.plugins.gitlab.mergerequest.ui.filters.GitLabMergeRequestsFiltersValue.MergeRequestsMemberFilterValue.MergeRequestsAssigneeFilterValue&quot;,
+      &quot;username&quot;: &quot;stu245489&quot;,
+      &quot;fullname&quot;: &quot;Jan Hansen&quot;
     }
   }
-}]]></component>
-  <component name="GitLabMergeRequestsSettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "first": "git@cau-git.rz.uni-kiel.de:ifi-ag-se/softwareprojekt/lms8_eg_016/SoSe_2025_LMS8_EG_016.git",
-    "second": "40238799-a1cf-487e-a610-8e7c3ffcb581"
+}</component>
+  <component name="GitLabMergeRequestsSettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;first&quot;: &quot;git@cau-git.rz.uni-kiel.de:ifi-ag-se/softwareprojekt/lms8_eg_016/SoSe_2025_LMS8_EG_016.git&quot;,
+    &quot;second&quot;: &quot;40238799-a1cf-487e-a610-8e7c3ffcb581&quot;
   }
-}]]></component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 0
-}]]></component>
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
   <component name="ProjectId" id="32j6SjjkYcAqcpDlzlQYmU9ELlS" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -73,6 +79,10 @@
     "cf.first.check.clang-format": "false",
     "cidr.known.project.marker": "true",
     "git-widget-placeholder": "appdev",
+    "last_opened_file_path": "/home/t14/Desktop/SP/AndroidAppDemo/android-11-demo",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.17",
+    "project.structure.side.proportion": "0.2",
     "settings.editor.selected.configurable": "configurable.group.tools"
   }
 }]]></component>
