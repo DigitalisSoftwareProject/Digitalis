@@ -21,5 +21,6 @@
 | GET | /user/postfach | Postfach des Users | inbox.html
 | GET | /user/meldeformular/{name}/objekte/eigene | Die Liste der Objekte für das Formular | overview.html
 | GET | /user/meldeformular/{name}/objekte/öffentlich | Die Liste der Objekte für das Formular | overview.html
-| GET | /user/objekt/{objekt_id}/revision | Der User legt eine Revision an, das Meldeformular ist dafür schon ausgefüllt | user-form.html
+| GET | /user/objekt/{objektID}/revision | Der User legt eine Revision an, das Meldeformular ist dafür schon ausgefüllt | user-form.html
+| PUT | /user/objekt/revision/{objektID} | Die Revision des Objekts wird abgeschickt | -
 | GET | /user/settings | Ansicht der eigenen Informationen und Änderung der Server URL (localstorage) | settings.html
