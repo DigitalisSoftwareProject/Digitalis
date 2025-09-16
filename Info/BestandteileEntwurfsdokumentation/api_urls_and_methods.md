@@ -21,3 +21,4 @@
 | GET | /user/postfach | Postfach des Users | inbox.html
 | GET | /user/meldeformular/{name}/objekte/eigene | Die Liste der Objekte für das Formular | overview.html
 | GET | /user/meldeformular/{name}/objekte/öffentlich | Die Liste der Objekte für das Formular | overview.html
+| GET | /user/objekt/{objekt_id}/revision | user-form.html
