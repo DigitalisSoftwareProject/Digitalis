@@ -19,5 +19,5 @@ public class SoproSpringApplication implements CommandLineRunner {
 	public void run(String... arg0) throws Exception {
 		initService.init();
 	}
-
+	
 }
