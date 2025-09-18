@@ -39,6 +39,7 @@ build-docker:
     - master
 
   script:
+    - cd ./Server
     # For debug purposes: directory listing of the docker configuration.
     # This allows to check whether the configuration files are mounted
     # as intended.
