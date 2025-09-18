@@ -10,7 +10,7 @@ build-gradle:
     - master
 
   variables:
-     GRADLE_USER_HOME: 'Server/.gradle-cache'
+     GRADLE_USER_HOME: '.gradle-cache'
      GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
   cache:
@@ -19,11 +19,11 @@ build-gradle:
       - $GRADLE_USER_HOME
 
   script:
-    - cd ./Server
-    - chmod +x gradlew
-    - ./gradlew assemble
-    - ls build/libs
-    - ls -a
+    #- cd ./Server
+    - chmod +x ./Server/gradlew
+    - ./Server/gradlew assemble
+    - ls Server/build/libs
+    - ls -a Server
 
   artifacts:
     expire_in: 4 hours
