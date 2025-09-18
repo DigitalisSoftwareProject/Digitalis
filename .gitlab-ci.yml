@@ -10,7 +10,7 @@ build-gradle:
     - master
 
   variables:
-     GRADLE_USER_HOME: '.gradle-cache'
+     GRADLE_USER_HOME: '/builds/ifi-ag-se/softwareprojekt/lms8_eg_016/SoSe_2025_LMS8_EG_016/.gradle-cache'
      GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
   cache:
