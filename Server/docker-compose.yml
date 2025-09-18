@@ -3,4 +3,4 @@ services:
   spring-template:
     build: .
     ports:
-      - 8444:8444
+      - 8080:8080
