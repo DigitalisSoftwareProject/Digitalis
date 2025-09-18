@@ -20,7 +20,7 @@ build-gradle:
 
   script:
     - ls
-    - chmod +x gradlew
+    - chmod +x ./Server/gradlew
     - ./Server/gradlew assemble
 
   artifacts:
