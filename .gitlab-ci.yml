@@ -23,6 +23,7 @@ build-gradle:
     - chmod +x gradlew
     - ./gradlew assemble
     - ls build/libs
+    - ls -a
 
   artifacts:
     expire_in: 4 hours
