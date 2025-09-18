@@ -20,7 +20,7 @@ build-gradle:
 
   script:
     - chmod +x gradlew
-    - ./gradlew assemble
+    - ./Server/gradlew assemble
 
   artifacts:
     expire_in: 4 hours
