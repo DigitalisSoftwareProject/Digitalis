@@ -10,7 +10,7 @@ build-gradle:
     - master
 
   variables:
-     GRADLE_USER_HOME: './Server/.gradle-cache'
+     GRADLE_USER_HOME: 'Server/.gradle-cache'
      GRADLE_OPTS: "-Dorg.gradle.daemon=false"
 
   cache:
