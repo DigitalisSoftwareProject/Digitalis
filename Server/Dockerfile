@@ -11,6 +11,6 @@ FROM openjdk:21-slim
 
 COPY build/libs/spring-template-0.0.1-SNAPSHOT.jar /app.jar
 
-EXPOSE 8444
+EXPOSE 8080
 
 ENTRYPOINT ["java","-jar","/app.jar"]
