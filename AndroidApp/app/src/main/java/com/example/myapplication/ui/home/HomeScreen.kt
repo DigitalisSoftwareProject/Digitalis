@@ -15,7 +15,8 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController // Import NavHostController
 import androidx.navigation.compose.rememberNavController
-
+import com.example.myapplication.ui.navigation.AppDestination
+import com.example.myapplication.ui.navigation.navigateTopLevel
 
 @Composable
 fun HomeScreen (
@@ -27,15 +28,14 @@ fun HomeScreen (
         horizontalAlignment = Alignment.CenterHorizontally
         ) {
         Text("HomePage")
-    }
-}
 
-@Preview(showBackground = true, name = "HomeScreen Vorschau")
-@Composable
-private fun HomeScreenPreview() {
-    MaterialTheme {
-        HomeScreen(
+        Button(
+            onClick = {
+                navController.navigateTopLevel(AppDestination.ShowObjectsDestination)
+            },
             modifier = Modifier.padding(16.dp)
-        )
+        ) {
+            Text("Show Objects")
+        }
     }
 }

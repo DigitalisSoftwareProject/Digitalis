@@ -14,8 +14,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import androidx.navigation.navigation
 
-import com.example.myapplication.ui.utils.AppNavigationType
-
 //Die Seiten auf die navigiert wird
 import com.example.myapplication.R
 import com.example.myapplication.ui.home.HomeScreen
@@ -23,7 +21,6 @@ import com.example.myapplication.ui.showObjects.ShowObjectsScreen
 
 @Composable
 fun AppNavHost (
-    navigationType: AppNavigationType,
     navController: NavHostController,
     modifier: Modifier = Modifier
 ) {
