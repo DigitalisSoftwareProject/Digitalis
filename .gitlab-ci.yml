@@ -7,7 +7,7 @@ build-gradle:
   image: alpine/java:21-jdk
 
   only:
-    - deploy
+    - master
 
   variables:
      GRADLE_USER_HOME: '.gradle-cache'
@@ -35,7 +35,7 @@ build-docker:
     - build-gradle
 
   only:
-    - deploy
+    - master
 
   script:
     # For debug purposes: directory listing of the docker configuration.
