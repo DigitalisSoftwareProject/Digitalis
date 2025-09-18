@@ -22,7 +22,7 @@ build-gradle:
     - cd ./Server
     - chmod +x gradlew
     - ./gradlew assemble
-    - ls
+    - ls build/libs
 
   artifacts:
     expire_in: 4 hours
