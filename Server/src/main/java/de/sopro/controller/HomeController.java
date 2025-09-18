@@ -19,4 +19,11 @@ public class HomeController {
 		return "home";
 	}
 
+
+	// Show custom login page
+	@GetMapping("/login")
+	public String showLogin(Model model) {
+		return "login";
+	}
 }
+
