@@ -27,7 +27,7 @@ build-gradle:
   artifacts:
     expire_in: 4 hours
     paths:
-      - ./build/libs/spring-template-0.0.1-SNAPSHOT.jar
+      - ./Server/build/libs/spring-template-0.0.1-SNAPSHOT.jar
 
 build-docker:
   stage: build-docker
