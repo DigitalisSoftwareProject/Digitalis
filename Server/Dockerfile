@@ -9,7 +9,7 @@ FROM openjdk:21-slim
 # - or, as we're doing here, by letting the CI/CD pipeline
 #   build the jar before.
 
-COPY Server/build/libs/spring-template-0.0.1-SNAPSHOT.jar /app.jar
+COPY build/libs/spring-template-0.0.1-SNAPSHOT.jar /app.jar
 
 EXPOSE 8080
 
