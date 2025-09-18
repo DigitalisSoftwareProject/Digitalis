@@ -19,6 +19,7 @@ build-gradle:
       - $GRADLE_USER_HOME
 
   script:
+    - ls
     - chmod +x gradlew
     - ./Server/gradlew assemble
 
