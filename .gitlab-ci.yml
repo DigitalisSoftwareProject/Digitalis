@@ -19,11 +19,11 @@ build-gradle:
       - $GRADLE_USER_HOME
 
   script:
-    #- cd ./Server
-    - chmod +x ./Server/gradlew
-    - ./Server/gradlew assemble
-    - ls Server/build/libs
-    - ls -a Server
+    - cd ./Server
+    - chmod +x gradlew
+    - ./gradlew assemble
+    #- ls Server/build/libs
+    #- ls -a Server
 
   artifacts:
     expire_in: 4 hours
