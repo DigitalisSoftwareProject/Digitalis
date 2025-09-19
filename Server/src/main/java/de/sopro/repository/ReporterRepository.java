@@ -1,0 +1,9 @@
+package de.sopro.repository;
+
+import org.springframework.data.repository.CrudRepository;
+
+import java.util.List;
+
+public interface ReporterRepository extends CrudRepository<Reporter, Long> {
+    List<Reporter> findByUsername(String username);
+}
