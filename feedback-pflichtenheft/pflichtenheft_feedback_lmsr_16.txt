@@ -1,0 +1,41 @@
+# Feedback Pflichtenheft LMS8 R16
+
+## Legende
+
+(+) Positiv
+
+(o) Neutral
+
+(-) Negativ
+
+## Zielbestimmungen
+
+(+) ausführlich und sinnvoll eingeteilt
+
+## Produktfunktionen und Akteure
+
+(+) UseCase-Diagramm ausführlich und im Wesentlichen korrekt (die Modellierung der Navigation auf
+    der Webseite durch extend-Bedingungen ist etwas ungewöhnlich aber OK).
+(o) Kommentare zum ersten Diagramm beziehen sich zT analog auf die App.
+
+(+) Testfälle sehr gut und ausführlich (kleinere Anmerkungen siehe pdf).
+
+## Testfälle
+
+(+) gut
+
+## Benutzeroberfläche
+
+(+) gut, kleinere Inkonsistenzen
+
+## Produktdaten
+
+(+) gut
+
+## Glossar
+
+(+) gut
+
+## Bewertung und Note
+
+Ein sehr gutes Pflichtenheft mit nur wenigen punktuellen Kritikpunkten. Wir bewerten euer Pflichtenheft mit 1,0.
