@@ -14,6 +14,7 @@ import androidx.navigation.NavHostController
 import com.example.myapplication.ui.navigation.AppDestination
 import com.example.myapplication.ui.navigation.RootGraph
 import com.example.myapplication.ui.navigation.navigateTopLevel
+import com.example.myapplication.ui.showObjects.ShowObjectsScreen
 
 @Composable
 fun ShowObjectsScreen (
@@ -25,11 +26,15 @@ fun ShowObjectsScreen (
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text("Show Objects")
+        Button(
+            onClick = {navController.navigateTopLevel(AppDestination.ObjectDetailDestination)},
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Text("Ein Objekt")
+        }
 
         Button(
-            onClick = {
-                navController.navigateTopLevel(AppDestination.HomeDestination)
-            },
+            onClick = {navController.navigateTopLevel(AppDestination.HomeDestination)},
             modifier = Modifier.padding(16.dp)
         ) {
             Text("Back to Home")
