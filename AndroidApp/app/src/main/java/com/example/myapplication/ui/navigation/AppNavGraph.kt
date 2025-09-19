@@ -34,6 +34,13 @@ fun AppNavHost (
         ) {
             composable(AppDestination.HomeDestination.route) {HomeScreen(navController)}
         }
+
+        navigation(
+            route = RootGraph.ShowObjects.route,
+            startDestination = RootGraph.ShowObjects.startingDestination.route
+        ) {
+            composable(AppDestination.ShowObjectsDestination.route) {ShowObjectsScreen(navController)}
+        }
     }
 }
 

@@ -7,15 +7,19 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
+import com.example.myapplication.ui.navigation.AppNavHost
+import com.example.myapplication.ui.navigation.AppDestination
+import com.example.myapplication.ui.navigation.navigateTopLevel
 import com.example.myapplication.ui.theme.MyApplicationTheme
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,19 +29,11 @@ class MainActivity : ComponentActivity() {
                 val navController = rememberNavController()
 
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-
-                    //Layout funktion - Ordnet Kinder-Elemente vertikal untereinander an
-                    Column (modifier = Modifier.padding(4.dp)){
-                        Greeting(
-                            name = "Digitalis",
-                            modifier = Modifier.padding(innerPadding)
-                        )
-                        Greeting(
-                            name = "test",
-                            modifier = Modifier.padding(innerPadding)
-                        )
-                    }
-
+                    // Use your AppNavHost for navigation
+                    AppNavHost(
+                        navController = navController,
+                        modifier = Modifier.padding(innerPadding)
+                    )
                 }
             }
         }

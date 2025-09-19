@@ -20,7 +20,7 @@ import com.example.myapplication.ui.navigation.navigateTopLevel
 
 @Composable
 fun HomeScreen (
-    navController: NavController,
+    navController: NavHostController,
     modifier: Modifier = Modifier) {
     Column(
         modifier = Modifier.fillMaxSize(),
