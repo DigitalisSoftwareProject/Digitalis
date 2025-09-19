@@ -18,26 +18,15 @@ import com.example.myapplication.network.api.ObjectService
 import com.example.myapplication.persistence.dao.ObjectDao
 import com.example.myapplication.persistence.ObjectDatabase
 import com.example.myapplication.data.ObjectRepository
+import com.example.myapplication.data.DefaultObjectRepository
 
-@Serializable
-//data class -Klasse zum halten von Datan. es werden auto. methoden generiert
-data class Attribute (
-    @PrimaryKey
-    //val - fester wert
-    //var - veränderbar
-    val name: String,
-    val required: Boolean
-)
 
 interface AppContainer {
     val objectRepository: ObjectRepository
 }
 
 
-//ToDo
-//DefaultAppContainer
-
-class DefaultAppContainer(private val context: Context) : de.cau.inf.se.sopro.di.AppContainer {
+class DefaultAppContainer(private val context: Context) : com.example.myapplication.di.AppContainer {
 
     // This is the default URL of the web backend running locally on the host.
     private val BASE_URL_LOCALHOST = "http://localhost:8080"
@@ -83,11 +72,7 @@ class DefaultAppContainer(private val context: Context) : de.cau.inf.se.sopro.di
 
     private val objectDao: ObjectDao = ObjectDatabase.getDatabase(context).objectDao()
 
-    override val bookRepository: ObjectRepository by lazy {
-        DefaultObjectRepository(objectDao, retrofitService)
+    override val objectRepository: ObjectRepository by lazy {
+        DefaultObjectRepository(objectDao, retrofitService) //Problem
     }
-
-    //Problem
-
-
 }

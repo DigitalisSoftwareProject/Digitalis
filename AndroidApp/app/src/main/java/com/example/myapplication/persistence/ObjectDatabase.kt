@@ -8,11 +8,14 @@ import androidx.room.TypeConverter
 import androidx.room.TypeConverters
 import kotlinx.serialization.json.Json
 
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.decodeFromString
+
 import com.example.myapplication.persistence.dao.ObjectDao
 import com.example.myapplication.model.Form
 import com.example.myapplication.model.Attribute
 
-@Database(entities = [Object::class], version = 1, exportSchema = false)
+@Database(entities = [Object::class], version = 1, exportSchema = true)
 @TypeConverters(Converters::class)
 abstract class ObjectDatabase : RoomDatabase() {
     abstract fun objectDao(): ObjectDao
@@ -47,5 +50,10 @@ class Converters {
     @TypeConverter
     fun stringToAttribute(s: String): List<Attribute> = json.decodeFromString(s)
 
+    //Converter von valueToString
+    @TypeConverter
+    fun valuesToString(values: List<Pair<String, Any>>): String = json.encodeToString(values)
+    @TypeConverter
+    fun stringToValues(s: String): List<Pair<String, Any>> = json.decodeFromString(s)
 
 }
