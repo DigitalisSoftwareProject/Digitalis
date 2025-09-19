@@ -4,23 +4,21 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NamedNavArgument
-import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.navArgument
 import androidx.navigation.navigation
 
 //Die Seiten auf die navigiert wird
 import com.example.myapplication.R
 import com.example.myapplication.ui.formFillout.FormFilloutScreen
 import com.example.myapplication.ui.home.HomeScreen
-import com.example.myapplication.ui.showObjects.ShowObjectsScreen
+import com.example.myapplication.ui.objects.ShowObjectsScreen
 import com.example.myapplication.ui.loginRegistration.LoginRegistrationScreen
-import com.example.myapplication.ui.objectDetail.ObjectDetailScreen
+import com.example.myapplication.ui.objects.ObjectDetailScreen
 
 @Composable
 fun AppNavHost (

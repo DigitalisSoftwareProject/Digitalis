@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.objectDetail
+package com.example.myapplication.ui.objects
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
