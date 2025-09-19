@@ -8,9 +8,10 @@ div.popup {
     top: 50vh;
     width: 25rem;
     height: 30rem;
-    background-color: cornflowerblue;
+    background-color: rgb(150, 174, 217);
     transform: translate(-50%, -50%);
     border-radius: 1rem;
+    border: 1px solid grey;
 }
 
 div.popup>div.header {
@@ -69,4 +70,12 @@ form>input {
     background-color: white;
     border: 1px solid grey;
     border-radius: 0.3rem;
+}
+
+body {
+    background-image: url("../images/Gemälde_FIngerhutfeld.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+    /* background-position: center; */
 }
