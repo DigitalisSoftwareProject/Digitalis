@@ -1,0 +1,22 @@
+header {
+    width: 100vw;
+    background-color: teal;
+    justify-content: space-evenly;
+    display: flex;
+    height: 3rem;
+    align-items: center;
+}
+
+header>span {
+    /* width: 33.3vw; */
+}
+
+header>span:hover {
+    background-color: lime;
+}
+
+header>span>a {
+    text-decoration: none;
+    color: black;
+
+}
