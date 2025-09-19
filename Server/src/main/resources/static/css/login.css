@@ -79,3 +79,12 @@ body {
     height: 100vh;
     /* background-position: center; */
 }
+
+div.popup>div.register {
+    width: 100%;
+}
+
+div.popup>div>a {
+    color: grey;
+    text-align: center;
+}
