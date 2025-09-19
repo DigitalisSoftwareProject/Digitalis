@@ -1,6 +1,6 @@
 /* Custom CSS rules for web frontend */
 
-div.container {
+/* div.container {
     margin-bottom: 2em;
 }
 
@@ -13,6 +13,14 @@ form.delete-form {
     display: inline;
     line-height: inherit;
     vertical-align: middle;
+} */
+* {
+    font-family: Helvetica, sans-serif;
+}
+
+body {
+    padding: 0;
+    margin: 0;
 }
 
 div.warning,
