@@ -1,7 +1,45 @@
 /* Custom CSS rules for web frontend */
 
-div.container { margin-bottom: 2em; }
+div.container {
+    margin-bottom: 2em;
+}
 
-a.icon-link { margin-right: 1em; text-decoration: none; }
+a.icon-link {
+    margin-right: 1em;
+    text-decoration: none;
+}
 
-form.delete-form { display: inline; line-height: inherit; vertical-align: middle; }
+form.delete-form {
+    display: inline;
+    line-height: inherit;
+    vertical-align: middle;
+}
+
+div.warning,
+div.error,
+div.info,
+div.success {
+    position: fixed;
+    bottom: 1rem;
+    left: 50vw;
+    border: 1px solid black;
+    padding: 1rem;
+    border-radius: 0.3rem;
+    transform: translate(-50%);
+}
+
+div.warning {
+    background-color: #ffff00;
+}
+
+div.error {
+    background-color: #ff0000;
+}
+
+div.info {
+    background-color: #0000ff;
+}
+
+div.success {
+    background-color: #008000;
+}
