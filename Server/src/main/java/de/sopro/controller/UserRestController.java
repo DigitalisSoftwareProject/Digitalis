@@ -3,25 +3,23 @@ package de.sopro.controller;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.*;
 
-@Controller
-public class UserRestController extends HomeController{
+@RestController
+public class UserRestController {
 
 
-    @GetMapping("/user/home")
+    @GetMapping("/api/user/home")
     public String userHomepage(Model model){
         return "homepage";
     }
 
-    @GetMapping("/user/meldeformulare")
+    @GetMapping("/api/user/meldeformulare")
     public String listOfForms(Model model){
         return "list";
     }
 
-    @GetMapping("/user/meldeformulare/{name}")
+    @GetMapping("/api/user/meldeformulare/{name}")
     public String findbyName(Model model){
         return "user-form";
     }
@@ -33,22 +31,22 @@ public class UserRestController extends HomeController{
     }
      */
 
-    @GetMapping("/user/postfach")
+    @GetMapping("/api/user/postfach")
     public String userNotificationBox(Model model){
         return "inbox";
     }
 
-    @GetMapping("/user/meldeformular/{name}/objekte/eigene")
+    @GetMapping("/api/user/meldeformular/{name}/objekte/eigene")
     public String ownObjects(Model model){
         return "overview";
     }
 
-    @GetMapping("/user/meldeformular/{name}/objekte/öffentlich")
+    @GetMapping("/api/user/meldeformular/{name}/objekte/öffentlich")
     public String releasedObjects(Model model){
         return "overview";
     }
 
-    @Override
+
     @GetMapping("/api/login")
     public String loginMask(Model model){
         return "login";
@@ -63,7 +61,7 @@ public class UserRestController extends HomeController{
 
      */
 
-    @Override
+
     @GetMapping("/api/registrieren")
     public String registerMask(Model model){
         return "register";
@@ -77,7 +75,7 @@ public class UserRestController extends HomeController{
     }
      */
 
-    @GetMapping("/user/objekt/{objektID}/revision")
+    @GetMapping("/api/user/objekt/{objektID}/revision")
     public String fillRevision(Model model){
         return "user-form";
     }
@@ -89,7 +87,7 @@ public class UserRestController extends HomeController{
     }
      */
 
-    @GetMapping("/user/settings")
+    @GetMapping("/api/user/settings")
     public String userSettingsGet(Model model){
         return "settings";
     }

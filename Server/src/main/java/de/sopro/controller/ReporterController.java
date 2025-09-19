@@ -7,7 +7,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
 @Controller
-public class ReporterController extends HomeController{
+public class ReporterController {
 
     @GetMapping("/reporter/homepage")
     public String reporterHomepage(Model mode){

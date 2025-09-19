@@ -1,14 +1,29 @@
 package de.sopro.controller;
 
+import de.sopro.repository.AdminRepository;
+import de.sopro.repository.FormRepository;
+import de.sopro.repository.NotificationboxRepository;
+import de.sopro.repository.ObjectRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.*;
 
 @Controller
-public class AdminController extends HomeController{
+public class AdminController {
+
+    @Autowired
+    NotificationboxRepository notificationboxRepository;
+
+    @Autowired
+    AdminRepository adminRepository;
+
+    @Autowired
+    FormRepository formRepository;
+
+    @Autowired
+    ObjectRepository objectRepository;
 
     @GetMapping("/admin/home")
     public String adminHomepage(Model model){
@@ -27,43 +42,51 @@ public class AdminController extends HomeController{
     }
     */
 
-    @GetMapping("/admin/postfach")
-    public String adminNotificationBox(Model model){
+    // Get page with all notifications for the admin
+    @GetMapping("/admin/{userID}/postfach")
+    public String adminNotificationBox(@RequestParam Long userID, Model model){
+        model.addAttribute(notificationboxRepository.findById(userID));
         return "inbox";
     }
 
+    // Get page for importing a form
     @GetMapping("/admin/meldeformulare/import")
     public String formImportGet(Model model){
         return "import-form";
     }
 
-    /*
+
+    // Importing the new form. After that the admin is sent back to the homepage
     @PostMapping("/admin/meldeformulare/import")
-    public String formImportPost(Model model){
-
+    public String formImportPost(@RequestBody XMLFormat xmlFile, Model model){
+        xmlFile.saveInDB();
+        return "homepage";
     }
-     */
 
-    /*
+    // Export existing form into an xml-schema
     @PutMapping("/admin/formular-export/{name}")
-    public String formExport(Model model){
-        return
+    @ResponseBody
+    public String formExport(@RequestParam String name, Model model){
+        List<Form> formList = formRepository.findByName(name);
+        for (Form form : formList){
+            XMLFormat xmlFile = exportToXML(form);
+        }
+        return xmlFile;
     }
-     */
 
-    /*
+    // Changes the status of an object
     @PutMapping("/admin/objekt/status-ändern/{objektID}")
-    public String changeObjectStatus(Model model){
-        return
+    public String changeObjectStatus(@RequestParam Long objektID,@RequestParam String status, Model model){
+        objectRepository.changeStatus(objektID, status);
+        return "homepage";
     }
-     */
 
-    /*
+    // delete Object from Database
     @PutMapping("/admin/objekt/loeschen/{objektID}")
-    public String removeObject(Model model){
-        return
+    public String removeObject(@RequestParam Long objektID, Model model){
+        objectRepository.deleteById(objektID);
+        return "homepage";
     }
-     */
 
 
 

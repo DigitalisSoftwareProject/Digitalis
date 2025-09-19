@@ -15,6 +15,7 @@ import java.util.List;
 @Controller
 public class HomeController {
 	// Dependency Injection for all Repositories that are needed
+	/*
 	@Autowired
 	AdminRepository adminRepository;
 
@@ -32,18 +33,18 @@ public class HomeController {
 
 	@Autowired
 	NotificationboxRepository notificationRepository;
-
+	*/
 	/* BRAUCHEN WIR NICHT
 	// Value is overridden via injection from file application.properties
 	@Value("${home.welcome}")
 	private String message = "dummy";
 	 */
 
-	// Returns the default html page "about-us"
+	// Returns the default welcome html page
 	@GetMapping("/")
 	public String showHome(Model model) {
 		model.addAttribute("message", "Hello World");
-		return "about-us";
+		return "hello";
 	}
 
 	// Show the login page
@@ -52,6 +53,7 @@ public class HomeController {
 		return "login";
 	}
 
+	/* Brauch man anscheinend wegen Security Klassen nicht
 	// Send Login-Data to Backend
 	@PostMapping("/login")
 	public String loginUser(@RequestParam String username,
@@ -115,6 +117,7 @@ public class HomeController {
 		// unnecessary return, but there is an errormessage
         return "login";
     }
+	 */
 
 
 	// Show custom register page

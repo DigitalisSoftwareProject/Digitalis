@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 
 @Controller
-public class UserController extends HomeController {
+public class UserController {
 
     @GetMapping("/user/home")
     public String userHomepage(Model model){
