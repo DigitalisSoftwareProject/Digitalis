@@ -2,6 +2,8 @@ package com.example.myapplication.persistence.dao
 
 import androidx.room.Dao
 import androidx.room.Query
+import androidx.room.Update
+import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 import com.example.myapplication.model.DataObject
 
@@ -14,4 +16,7 @@ interface DataObjectDao {
 
     @Query("Select * FROM objects WHERE objectId = :id")
     fun findDataObjectById(id: Int): Flow<DataObject>
+
+    @Query("SELECT * FROM objects WHERE needsSyncUpdate = 1")
+    suspend fun findPendingUpdates(): List<DataObject>
 }

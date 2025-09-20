@@ -3,6 +3,7 @@ package com.example.myapplication.model
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 
 
@@ -15,7 +16,9 @@ data class DataObject (
     val form: Form,
     //liste an Pairs mit name und wert
     //Any = belibiger Datentyp
-    val values: List<Pair<String, ValueType>>
+    val values: List<Pair<String, ValueType>>,
+    @Transient
+    val needsSyncUpdate: Boolean = false
 )
 
 

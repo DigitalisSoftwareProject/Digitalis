@@ -9,10 +9,14 @@ import com.example.myapplication.model.Form
 import kotlinx.coroutines.flow.flowOf
 import com.example.myapplication.model.ValueType
 import com.example.myapplication.model.toValueType
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 interface DataObjectRepository {
     fun getAllDataObjects(): Flow<List<DataObject>>
     fun getDataObjectById(id: Int): Flow<DataObject?>
+
+    suspend fun syncAll()
 }
 
 
@@ -24,6 +28,22 @@ class DefaultDataObjectRepository(
     override fun getAllDataObjects() = DataObjectDao.findAllDataObjects()
 
     override fun getDataObjectById(id: Int) = DataObjectDao.findDataObjectById(id)
+
+    override suspend fun syncAll() {
+        withContext(Dispatchers.IO) {
+            val pending = DataObjectDao.findPendingUpdates()//wichtig
+            pending.forEach { dataObject ->
+                DataObjectService.updateDataObject(
+                    objectId = dataObject.objectId,
+                    userName = dataObject.userName,
+                    form = dataObject.form,
+                    values = dataObject.values
+                )
+            }
+        }
+    }
+
+
 
     companion object {
         private const val TAG = "DefaultDataObjectRepository"
@@ -79,4 +99,17 @@ class FakeDataObjectRepository : DataObjectRepository {
         // Verpacke das gefundene Objekt (oder null) in einen Flow.
         return flowOf(foundObject)
     }
+
+    override suspend fun syncAll() {}
+}
+
+class EmptyDataObjectRepository : DataObjectRepository {
+    override fun getAllDataObjects() = flowOf(emptyList<DataObject>())
+    override fun getDataObjectById(id: Int) = flowOf(null)
+    override suspend fun syncAll() {
+        //not implemented
+    }
+
+    private fun notImplemented(): Nothing = throw NotImplementedError("Not used in preview")
+
 }
