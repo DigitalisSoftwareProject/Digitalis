@@ -2,8 +2,6 @@ package com.example.myapplication.di
 
 
 import android.content.Context
-import androidx.room.PrimaryKey
-import kotlinx.serialization.Serializable
 
 import kotlinx.serialization.json.Json
 import okhttp3.Credentials
@@ -14,15 +12,15 @@ import okhttp3.Request
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
-import com.example.myapplication.network.api.ObjectService
-import com.example.myapplication.persistence.dao.ObjectDao
-import com.example.myapplication.persistence.ObjectDatabase
-import com.example.myapplication.data.ObjectRepository
-import com.example.myapplication.data.DefaultObjectRepository
+import com.example.myapplication.network.api.DataObjectService
+import com.example.myapplication.persistence.dao.DataObjectDao
+import com.example.myapplication.data.DataObjectRepository
+import com.example.myapplication.data.DefaultDataObjectRepository
+import com.example.myapplication.persistence.DataObjectDatabase
 
 
 interface AppContainer {
-    val objectRepository: ObjectRepository
+    val dataObjectRepository: DataObjectRepository
 }
 
 
@@ -66,13 +64,13 @@ class DefaultAppContainer(private val context: Context) : com.example.myapplicat
     /**
      * Retrofit service object for creating api calls
      */
-    private val retrofitService: ObjectService by lazy {
-        retrofit.create(ObjectService::class.java)
+    private val retrofitService: DataObjectService by lazy {
+        retrofit.create(DataObjectService::class.java)
     }
 
-    private val objectDao: ObjectDao = ObjectDatabase.getDatabase(context).objectDao()
+    private val dataObjectDao: DataObjectDao = DataObjectDatabase.getDatabase(context).dataObjectDao()
 
-    override val objectRepository: ObjectRepository by lazy {
-        DefaultObjectRepository(objectDao, retrofitService) //Problem
+    override val dataObjectRepository: DataObjectRepository by lazy {
+        DefaultDataObjectRepository(dataObjectDao, retrofitService) //Problem
     }
 }

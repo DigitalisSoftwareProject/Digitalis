@@ -1,8 +1,8 @@
 <resources>
     <string name="app_name">My Application</string>
     <string name="home_title">Home</string>
-    <string name="showObjects_title">Objects</string>
+    <string name="showDataObjects_title">Objects</string>
     <string name="formFillout_title">Form Fillout</string>
     <string name="loginRegistration_title">Login Seite</string>
-    <string name="objectDetail_title">Objekt Detail Seite</string>
+    <string name="dataObjectDetail_title">Objekt Detail Seite</string>
 </resources>

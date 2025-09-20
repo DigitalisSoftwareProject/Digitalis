@@ -1,28 +1,30 @@
 package com.example.myapplication.data
 import kotlinx.coroutines.flow.Flow
 
-import com.example.myapplication.persistence.dao.ObjectDao
-import com.example.myapplication.network.api.ObjectService
+import com.example.myapplication.persistence.dao.DataObjectDao
+import com.example.myapplication.network.api.DataObjectService
 import com.example.myapplication.model.Attribute
+import com.example.myapplication.model.DataObject
 import com.example.myapplication.model.Form
-import com.example.myapplication.model.Object
 import kotlinx.coroutines.flow.flowOf
+import com.example.myapplication.model.ValueType
+import com.example.myapplication.model.toValueType
 
-interface ObjectRepository {
-    fun getAllObjects(): Flow<List<Object>>
-    fun getObjectById(id: Int): Flow<Object?>
+interface DataObjectRepository {
+    fun getAllDataObjects(): Flow<List<DataObject>>
+    fun getDataObjectById(id: Int): Flow<DataObject?>
 }
 
-class DefaultObjectRepository(
-    private val ObjectDao: ObjectDao,
-    private val ObjectService: ObjectService
-) : ObjectRepository {
-    override fun getAllObjects() = ObjectDao.findAllObjects()
+class DefaultDataObjectRepository(
+    private val DataObjectDao: DataObjectDao,
+    private val DataObjectService: DataObjectService
+) : DataObjectRepository {
+    override fun getAllDataObjects() = DataObjectDao.findAllDataObjects()
 
-    override fun getObjectById(id: Int) = ObjectDao.findObjectById(id)
+    override fun getDataObjectById(id: Int) = DataObjectDao.findDataObjectById(id)
 
     companion object {
-        private const val TAG = "DefaultObjectRepository"
+        private const val TAG = "DefaultDataObjectRepository"
     }
 }
 
@@ -30,9 +32,9 @@ class DefaultObjectRepository(
 
 //für tests
 
-class FakeObjectRepository : ObjectRepository {
-    private val allObjects = listOf(
-        Object(
+class FakeDataObjectRepository : DataObjectRepository {
+    private val allDataObjects = listOf(
+        DataObject(
             objectId = 1 ,
             userName = "Hans",
             form = Form(
@@ -45,11 +47,11 @@ class FakeObjectRepository : ObjectRepository {
                 )
             ),
             values = listOf(
-                Pair("Name", "Bello"),
-                Pair("Alter", 5)
+                Pair("Name", "Bello".toValueType()),
+                Pair("Alter", 5.toValueType())
             )
         ),
-        Object(
+        DataObject(
             objectId = 2 ,
             userName = "Peter",
             form = Form(
@@ -62,16 +64,16 @@ class FakeObjectRepository : ObjectRepository {
                 )
             ),
             values = listOf(
-                Pair("Name", "Max"),
-                Pair("Alter", 7)
+                Pair("Name", "Max".toValueType()),
+                Pair("Alter", 7.toValueType())
             )
         )
     )
-    override fun getAllObjects(): Flow<List<Object>> = flowOf(allObjects)
-    override fun getObjectById(id: Int): Flow<Object?> {
+    override fun getAllDataObjects(): Flow<List<DataObject>> = flowOf(allDataObjects)
+    override fun getDataObjectById(id: Int): Flow<DataObject?> {
         // Finde das Objekt in der Liste, das die gegebene Id hat.
         // `find` gibt das erste passende Element oder null zurück.
-        val foundObject = allObjects.find { it.objectId == id }
+        val foundObject = allDataObjects.find { it.objectId == id }
         // Verpacke das gefundene Objekt (oder null) in einen Flow.
         return flowOf(foundObject)
     }

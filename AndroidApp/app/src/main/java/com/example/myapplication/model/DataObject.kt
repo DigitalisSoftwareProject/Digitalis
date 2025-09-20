@@ -7,10 +7,9 @@ import kotlinx.serialization.Serializable
 
 
 
-/*
 @Serializable
 @Entity(tableName = "objects")
-data class Object (
+data class DataObject (
     @PrimaryKey val objectId: Int,
     val userName: String,
     val form: Form,
@@ -19,12 +18,4 @@ data class Object (
     val values: List<Pair<String, ValueType>>
 )
 
- */
 
-@Serializable
-@Entity(tableName = "objects")
-data class DataObject (
-    @PrimaryKey val objectId: Int,
-    val userName: String
-    // Temporarily remove form and values to test
-)

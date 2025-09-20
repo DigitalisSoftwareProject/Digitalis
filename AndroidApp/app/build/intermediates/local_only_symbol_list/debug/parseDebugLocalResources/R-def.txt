@@ -12,11 +12,11 @@ drawable ic_launcher_foreground
 mipmap ic_launcher
 mipmap ic_launcher_round
 string app_name
+string dataObjectDetail_title
 string formFillout_title
 string home_title
 string loginRegistration_title
-string objectDetail_title
-string showObjects_title
+string showDataObjects_title
 style Theme.MyApplication
 xml backup_rules
 xml data_extraction_rules

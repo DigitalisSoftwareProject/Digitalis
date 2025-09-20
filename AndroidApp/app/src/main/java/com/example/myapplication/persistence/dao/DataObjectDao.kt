@@ -3,17 +3,15 @@ package com.example.myapplication.persistence.dao
 import androidx.room.Dao
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
-
-import com.example.myapplication.model.Object
-
+import com.example.myapplication.model.DataObject
 
 
 @Dao
-interface ObjectDao {
+interface DataObjectDao {
     //Definieren von Anfragen an eine Datenbank (als Funktionen)
     @Query("SELECT * FROM objects")
-    fun findAllObjects(): Flow<List<Object>>
+    fun findAllDataObjects(): Flow<List<DataObject>>
 
     @Query("Select * FROM objects WHERE objectId = :id")
-    fun findObjectById(id: Int): Flow<Object>
+    fun findDataObjectById(id: Int): Flow<DataObject>
 }
