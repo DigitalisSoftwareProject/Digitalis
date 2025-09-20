@@ -16,6 +16,8 @@ import com.example.myapplication.model.Form
 import com.example.myapplication.model.Attribute
 import com.example.myapplication.model.ValueType
 
+
+//Typeconvertes damit die Daten in die Datenbank geschrieben werden können (benötigt für alle datentypen die genutzt werden)
 class Converters {
     private val json = Json {
         ignoreUnknownKeys = true
@@ -41,11 +43,15 @@ class Converters {
     fun stringToValues(s: String): List<Pair<String, ValueType>> = json.decodeFromString(s)
 }
 
+
+//definition der Datenbank
 @Database(
     entities = [DataObject::class],
     version = 1,
     exportSchema = false
 )
+
+
 @TypeConverters(Converters::class)
 abstract class DataObjectDatabase : RoomDatabase() {
     abstract fun dataObjectDao(): DataObjectDao

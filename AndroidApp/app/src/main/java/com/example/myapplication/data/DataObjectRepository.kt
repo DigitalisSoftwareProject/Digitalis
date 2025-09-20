@@ -15,6 +15,8 @@ interface DataObjectRepository {
     fun getDataObjectById(id: Int): Flow<DataObject?>
 }
 
+
+//Repository in dem die DatenObjecte gespeichert werden
 class DefaultDataObjectRepository(
     private val DataObjectDao: DataObjectDao,
     private val DataObjectService: DataObjectService
@@ -30,8 +32,8 @@ class DefaultDataObjectRepository(
 
 
 
-//für tests
 
+//für tests, hardgecodete Objecte
 class FakeDataObjectRepository : DataObjectRepository {
     private val allDataObjects = listOf(
         DataObject(

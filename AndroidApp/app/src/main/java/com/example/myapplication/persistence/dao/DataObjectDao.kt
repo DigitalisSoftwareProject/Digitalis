@@ -8,7 +8,7 @@ import com.example.myapplication.model.DataObject
 
 @Dao
 interface DataObjectDao {
-    //Definieren von Anfragen an eine Datenbank (als Funktionen)
+    //Definieren von Anfragen an die interne Datenbank (als Funktionen)
     @Query("SELECT * FROM objects")
     fun findAllDataObjects(): Flow<List<DataObject>>
 
