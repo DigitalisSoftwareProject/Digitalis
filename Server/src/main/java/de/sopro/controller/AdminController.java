@@ -1,9 +1,7 @@
 package de.sopro.controller;
 
-import de.sopro.repository.AdminRepository;
-import de.sopro.repository.FormRepository;
-import de.sopro.repository.NotificationboxRepository;
-import de.sopro.repository.ObjectRepository;
+import de.sopro.model.User;
+import de.sopro.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
@@ -24,6 +22,9 @@ public class AdminController {
 
     @Autowired
     ObjectRepository objectRepository;
+
+    @Autowired
+    UserRepository userRepository;
 
     @GetMapping("/admin/home")
     public String adminHomepage(Model model){
@@ -88,22 +89,25 @@ public class AdminController {
         return "homepage";
     }
 
-
-
+    // Returns the structure of an already saved form
     @GetMapping("/admin/meldeformulare/struktur/{name}")
-    public String showForm(Model model){
+    public String showForm(@RequestParam String name,Model model){
+        model.addAttribute("formvalues", formRepository.findByName(name));
         return "overview";
     }
 
+    // Returns the UI to create an user
     @GetMapping("/admin/user-anlegen")
     public String createAccountGet(Model model){
         return "create-user";
     }
 
-    /*
+    // Saves the user in the DB, if user doesn't already exist
     @PostMapping("/admin/user-anlegen")
-    public String createAccountPost(Model model){
-        return
+    public String createAccountPost(@RequestBody User user, Model model){
+        if (userRepository.findById(user.getUserId()).isEmpty()){
+            userRepository.save(user);
+        }
+        return "homepage";
     }
-     */
 }

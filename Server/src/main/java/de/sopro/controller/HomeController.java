@@ -53,7 +53,7 @@ public class HomeController {
 		return "login";
 	}
 
-	/* Brauch man anscheinend wegen Security Klassen nicht
+	/* Braucht man anscheinend wegen Security Klassen nicht
 	// Send Login-Data to Backend
 	@PostMapping("/login")
 	public String loginUser(@RequestParam String username,
@@ -126,7 +126,8 @@ public class HomeController {
 		return "register";
 	}
 
-	/* Send Register-Data to Backend
+	/* Braucht man anscheinend wegen Security Klassen nicht
+	// Send Register-Data to Backend
 	@PostMapping("/registrieren")
 	public String registerUser(Model model){
 	}
