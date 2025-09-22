@@ -1,0 +1,31 @@
+div.content {
+    display: grid;
+    align-content: center;
+    margin: 2rem;
+    gap: 1rem;
+}
+
+h1 {
+    text-align: center;
+}
+
+input#meldeformular-name {
+    padding: 0.5rem;
+    text-align: center;
+}
+
+input#meldeformular-name::placeholder {
+    text-align: center;
+}
+
+/* TABLE */
+
+table#table {
+    border: 1px solid black;
+    padding: 0.5rem;
+}
+
+th {
+    text-align: center;
+    border: 1px solid lime;
+}
