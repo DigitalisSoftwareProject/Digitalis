@@ -11,10 +11,10 @@ import retrofit2.http.Path
 //Definition von Api Calls ans backend, als funktionen
 interface DataObjectService {
     @GET("api/dataObjects")//Todo echte Pfade hinzufügen
-    suspend fun getAllDataObjects(): DataObject
+    suspend fun getAllDataObjects(): List<DataObject>
 
     @GET("api/dataObject/search/{id}")
-    suspend fun getDataObjectsById(@Path("id") id: Int): List<DataObject>
+    suspend fun getDataObjectsById(@Path("id") id: Int): DataObject
 
     @PUT("api/dataObject/{id}")
     suspend fun updateDataObject(

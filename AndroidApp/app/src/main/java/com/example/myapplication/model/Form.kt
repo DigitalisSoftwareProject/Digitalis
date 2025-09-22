@@ -5,7 +5,7 @@ import androidx.room.PrimaryKey
 import kotlinx.serialization.Serializable
 
 @Serializable
-@Entity(tableName = "form")
+@Entity(tableName = "forms")
 data class Form (
     @PrimaryKey val formId: Int,
     val formName: String,
