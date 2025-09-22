@@ -2,8 +2,6 @@ package com.example.myapplication.persistence.dao
 
 import androidx.room.Dao
 import androidx.room.Query
-import androidx.room.Update
-import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 import com.example.myapplication.model.DataObject
 
