@@ -21,7 +21,7 @@ import jakarta.validation.constraints.NotBlank;
 public class Form {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer formId;
+    private Long FormId;
 
     @NotBlank
     private String name;

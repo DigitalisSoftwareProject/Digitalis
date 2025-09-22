@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import de.sopro.model.Reporter;
 
 @Controller
 public class ReporterController {
@@ -21,27 +22,27 @@ public class ReporterController {
 
     // Returns the homepage for the reporter
     @GetMapping("/reporter/homepage")
-    public String reporterHomepage(Model mode){
+    public String reporterHomepage(Model mode) {
         return "homepage";
     }
 
     // Returns the list of all forms
     @GetMapping("/reporter/meldeformulare")
-    public String allForms(Model model){
+    public String allForms(Model model) {
         model.addAttribute("forms", formRepository.findAll());
         return "list";
     }
 
     // Returns all objects of one specific form
     @GetMapping("/reporter/meldeformulare/objekt-liste/{name}")
-    public String allObjects(@RequestParam String name, Model model){
+    public String allObjects(@RequestParam String name, Model model) {
         model.addAttribute("objects", objectRepository.findByForm(name));
         return "overview";
     }
 
     // Returns the statistic page of all objects
     @GetMapping("/reporter/statistik")
-    public String statistics(Model model){
+    public String statistics(Model model) {
         model.addAttribute("objects", objectRepository.findAll());
         return "statistik";
     }

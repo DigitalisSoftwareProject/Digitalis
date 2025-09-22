@@ -25,7 +25,7 @@ public class Notification {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer NotificationId;
+    private Long NotificationId;
 
     @NotBlank
     private String content;

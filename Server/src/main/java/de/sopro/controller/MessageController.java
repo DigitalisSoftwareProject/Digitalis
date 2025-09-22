@@ -5,14 +5,15 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import de.sopro.model.Notification;
 
 @Controller
 public class MessageController {
 
     /*
-    @PostMapping("/sendeNachricht")
-    public String sendMessage(Model model){
-        return
-    }
+     * @PostMapping("/sendeNachricht")
+     * public String sendMessage(Model model){
+     * return
+     * }
      */
 }

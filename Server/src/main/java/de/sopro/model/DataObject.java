@@ -28,7 +28,7 @@ public class DataObject {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer DataObjectObjectID;
+    private Long ObjectID;
 
     @NotNull
     private Date creationDate;

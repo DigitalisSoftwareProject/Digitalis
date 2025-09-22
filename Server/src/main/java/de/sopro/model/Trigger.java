@@ -1,11 +1,14 @@
 package de.sopro.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -22,7 +25,7 @@ public class Trigger {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer triggerID;
+    private Long triggerID;
 
     // An Attribute like age.
     @OneToOne(optional = false)
@@ -45,7 +48,8 @@ public class Trigger {
     @Enumerated(EnumType.STRING)
     private Action action;
 
-    @OneToOne(optional = false)
+    @ManyToOne(optional = false)
+    @JsonIgnore
     private Attribute attribute;
 
     public Trigger() {

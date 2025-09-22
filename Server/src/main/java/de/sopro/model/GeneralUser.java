@@ -29,7 +29,7 @@ public abstract class GeneralUser implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer userId;
+    private Long userId;
 
     /*
      * @NotBlank ->For String; Better then NotEmpty,

@@ -45,7 +45,7 @@ public class User extends GeneralUser {
     }
 
     // for comfort, we dont need it
-    public User(Integer userID, String username, String password, String firststname, String lastname, Date birthdate,
+    public User(Long userID, String username, String password, String firststname, String lastname, Date birthdate,
             String address) {
         setUserId(userID); // through inheritance from GeneralUser
         setUsername(username);

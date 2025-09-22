@@ -1,7 +1,7 @@
 package de.sopro.repository;
 
 import org.springframework.data.repository.CrudRepository;
-
+import de.sopro.model.Admin;
 import java.util.List;
 
 public interface AdminRepository extends CrudRepository<Admin, Long> {
