@@ -35,7 +35,7 @@ public class ReporterController {
     // Returns all objects of one specific form
     @GetMapping("/reporter/meldeformulare/objekt-liste/{name}")
     public String allObjects(@RequestParam String name, Model model) {
-        model.addAttribute("objects", objectRepository.findByForm(name));
+        //model.addAttribute("objects", objectRepository.findByForm(name));
         return "overview";
     }
 
