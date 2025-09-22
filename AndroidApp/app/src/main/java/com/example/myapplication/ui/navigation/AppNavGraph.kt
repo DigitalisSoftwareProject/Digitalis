@@ -16,9 +16,9 @@ import androidx.navigation.navigation
 import com.example.myapplication.R
 import com.example.myapplication.ui.formFillout.FormFilloutScreen
 import com.example.myapplication.ui.home.HomeScreen
-import com.example.myapplication.ui.objects.ShowObjectsScreen
+import com.example.myapplication.ui.dataObjects.ShowDataObjectsScreen
 import com.example.myapplication.ui.loginRegistration.LoginRegistrationScreen
-import com.example.myapplication.ui.objects.ObjectDetailScreen
+import com.example.myapplication.ui.dataObjects.DataObjectDetailScreen
 
 @Composable
 fun AppNavHost (
@@ -37,12 +37,12 @@ fun AppNavHost (
             composable(AppDestination.HomeDestination.route) {HomeScreen(navController)}
         }
 
-        //eine navigation für die ShowObjects Seite
+        //eine navigation für die ShowDataObjects Seite
         navigation(
-            route = RootGraph.ShowObjects.route,
-            startDestination = RootGraph.ShowObjects.startingDestination.route
+            route = RootGraph.ShowDataObjects.route,
+            startDestination = RootGraph.ShowDataObjects.startingDestination.route
         ) {
-            composable(AppDestination.ShowObjectsDestination.route) {ShowObjectsScreen(navController)}
+            composable(AppDestination.ShowDataObjectsDestination.route) {ShowDataObjectsScreen(navController)}
         }
 
         //eine navigation für die FormFillout Seite
@@ -63,10 +63,10 @@ fun AppNavHost (
 
         //eine navigatin für ein Objekt
         navigation(
-            route = RootGraph.ObjectDetail.route,
-            startDestination = RootGraph.ObjectDetail.startingDestination.route
+            route = RootGraph.DataObjectDetail.route,
+            startDestination = RootGraph.DataObjectDetail.startingDestination.route
         ) {
-            composable(AppDestination.ObjectDetailDestination.route) { ObjectDetailScreen(navController)}
+            composable(AppDestination.DataObjectDetailDestination.route) { DataObjectDetailScreen(navController)}
         }
     }
 }
@@ -78,10 +78,10 @@ sealed class RootGraph(
 ) {
     //start Destinatins
     data object Home        : RootGraph("home_graph", AppDestination.HomeDestination)
-    data object ShowObjects : RootGraph("showObjects_graph", AppDestination.ShowObjectsDestination)
+    data object ShowDataObjects : RootGraph("showDataObjects_graph", AppDestination.ShowDataObjectsDestination)
     data object FormFillout : RootGraph("formFillout_graph", AppDestination.FormFilloutDestination)
     data object LoginRegistration : RootGraph("loginRegistration_graph", AppDestination.LoginRegistrationDestination)
-    data object ObjectDetail : RootGraph("objectDetail_graph", AppDestination.ObjectDetailDestination)
+    data object DataObjectDetail : RootGraph("dataObjectDetail_graph", AppDestination.DataObjectDetailDestination)
 }
 
 
@@ -100,10 +100,11 @@ sealed class AppDestination(
 
     //Navigationsziele
     data object HomeDestination : NavMenuDestination("home", R.string.home_title)
-    data object ShowObjectsDestination : NavMenuDestination("showObejcts", R.string.showObjects_title)
+    data object ShowDataObjectsDestination : NavMenuDestination("showDataObejcts", R.string.showDataObjects_title)
     data object FormFilloutDestination : NavMenuDestination("formFillout", R.string.formFillout_title)
     data object LoginRegistrationDestination : NavMenuDestination("loginRegistration", R.string.loginRegistration_title)
-    data object ObjectDetailDestination : NavMenuDestination("objectDetail", R.string.objectDetail_title)
+    data object DataObjectDetailDestination : NavMenuDestination("dataObjectDetail", R.string.dataObjectDetail_title)
+
 }
 
 private fun NavDestination?.isInGraph(graphRoute: String): Boolean =
@@ -112,10 +113,10 @@ private fun NavDestination?.isInGraph(graphRoute: String): Boolean =
 fun AppDestination.NavMenuDestination.toGraphRoute(): String = when (this) {
     //Funktionen die die routen erstellen
     AppDestination.HomeDestination -> RootGraph.Home.route
-    AppDestination.ShowObjectsDestination -> RootGraph.ShowObjects.route
+    AppDestination.ShowDataObjectsDestination -> RootGraph.ShowDataObjects.route
     AppDestination.FormFilloutDestination -> RootGraph.FormFillout.route
     AppDestination.LoginRegistrationDestination -> RootGraph.LoginRegistration.route
-    AppDestination.ObjectDetailDestination -> RootGraph.ObjectDetail.route
+    AppDestination.DataObjectDetailDestination -> RootGraph.DataObjectDetail.route
 }
 
 
