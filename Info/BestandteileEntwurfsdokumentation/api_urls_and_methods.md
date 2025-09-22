@@ -17,7 +17,7 @@
 | PUT | /admin/objekt/status-ändern/{objektID} |  | - |
 | GET | /admin/formular-export/{name} | Die XML Datei für das exportierte Formular | - |
 | GET | /admin/objektfreigabe | Liste aller Meldeformulare, bei denen eines augewählt werden soll | list.html |
-| GET | /admin/objektfreigabe/objekte | Liste der Objekte, die freigegeben werden könnten | overview.html |
+| GET | /admin/objektfreigabe/{name}/objekte | Liste der Objekte, die freigegeben werden könnten | overview.html |
 | - | - | - | - |
 | GET | /reporter/meldeformulare/ | Liste aller Meldeformulare | list.html
 | GET | /reporter/meldeformulare/objekt-liste/{name} | Liste aller Objekte (nicht öffentliche, nichte eigene) | overview.html
