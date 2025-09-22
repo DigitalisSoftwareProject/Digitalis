@@ -9,7 +9,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
@@ -28,7 +27,6 @@ public class Trigger {
     private Long triggerID;
 
     // An Attribute like age.
-    //@OneToOne(optional = false)
     @NotBlank
     private String leftCondition;
 

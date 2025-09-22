@@ -10,12 +10,10 @@ public class Admin extends GeneralUser {
 
     }
 
-    /*
     // for comfort, we dont need it
     public Admin(String username, String password) {
-        setUsername(username);
-        setPassword(password);
+        // userId will be generated automatically from GeneralUser. Access after save
+        super(username, password); // calls the constructor of th GeneralUser to initialize those fields.
     }
 
-     */
 }

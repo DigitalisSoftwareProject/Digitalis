@@ -37,23 +37,23 @@ public class User extends GeneralUser {
     private List<DataObject> dataObjects = new ArrayList<>(); // the list can not be null.
 
     /*
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-
-    private List<Notification> notifications = new ArrayList<>();
-
-
+     * @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+     * 
+     * private List<Notification> notifications = new ArrayList<>();
+     * 
+     * 
      */
     // Default
     public User() {
     }
 
-    /*
+    // Hab das Problem glaub ich behoben, weiß aber nicht ob es funktioniert hat, da
+    // ich keine Fehlermeldung bekomme :( )
     // for comfort, we dont need it
     public User(Long userID, String username, String password, String firststname, String lastname, Date birthdate,
             String address) {
-        setUserId(userID); // through inheritance from GeneralUser
-        setUsername(username);
-        setPassword(password);
+        // userId will be generated automatically from GeneralUser. Access after save
+        super(username, password); // calls the constructor of th GeneralUser to initialize those fields.
         this.firstname = firststname;
         this.lastname = lastname;
         this.birthdate = birthdate;
@@ -61,5 +61,4 @@ public class User extends GeneralUser {
 
     }
 
-     */
 }
