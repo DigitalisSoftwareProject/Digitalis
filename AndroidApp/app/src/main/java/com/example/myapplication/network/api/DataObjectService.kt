@@ -1,0 +1,26 @@
+package com.example.myapplication.network.api
+
+import com.example.myapplication.model.DataObject
+import com.example.myapplication.model.Form
+import com.example.myapplication.model.ValueType
+import retrofit2.http.GET
+import retrofit2.http.PUT
+import retrofit2.http.Path
+
+
+//Definition von Api Calls ans backend, als funktionen
+interface DataObjectService {
+    @GET("api/dataObjects")//Todo echte Pfade hinzufügen
+    suspend fun getAllDataObjects(): DataObject
+
+    @GET("api/dataObject/search/{id}")
+    suspend fun getDataObjectsById(@Path("id") id: Int): List<DataObject>
+
+    @PUT("api/dataObject/{id}")
+    suspend fun updateDataObject(
+        dataObjectId: Int,
+        userName: String,
+        form: Form,
+        values: List<Pair<String, ValueType>>
+    )
+}

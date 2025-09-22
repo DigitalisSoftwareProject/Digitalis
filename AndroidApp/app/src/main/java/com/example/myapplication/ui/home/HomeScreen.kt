@@ -29,11 +29,11 @@ fun HomeScreen (
 
         Button(
             onClick = {
-                navController.navigateTopLevel(AppDestination.ShowObjectsDestination)
+                navController.navigateTopLevel(AppDestination.ShowDataObjectsDestination)
             },
             modifier = Modifier.padding(16.dp)
         ) {
-            Text("Show Objects")
+            Text("Show DataObjects")
         }
         Button(
             onClick = {

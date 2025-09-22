@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.objects
+package com.example.myapplication.ui.dataObjects
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,7 +15,7 @@ import com.example.myapplication.ui.navigation.AppDestination
 import com.example.myapplication.ui.navigation.navigateTopLevel
 
 @Composable
-fun ObjectDetailScreen (
+fun DataObjectDetailScreen (
     navController: NavHostController,
     modifier: Modifier = Modifier
 )
@@ -25,10 +25,10 @@ fun ObjectDetailScreen (
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("Ein Objekt angezeigt")
+        Text("Ein DataObjekt angezeigt")
 
         Button(
-            onClick = {navController.navigateTopLevel(AppDestination.ShowObjectsDestination)},
+            onClick = {navController.navigateTopLevel(AppDestination.ShowDataObjectsDestination)},
             modifier = Modifier.padding(16.dp)
         ) {
             Text("Back to list")

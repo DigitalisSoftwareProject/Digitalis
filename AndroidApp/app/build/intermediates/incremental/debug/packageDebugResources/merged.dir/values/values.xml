@@ -7,8 +7,20 @@
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
     <color name="white">#FFFFFFFF</color>
+    <dimen name="drawer_padding_content">12dp</dimen>
+    <dimen name="drawer_padding_header">16dp</dimen>
+    <dimen name="drawer_width">280dp</dimen>
+    <dimen name="padding_extra_large">32dp</dimen>
+    <dimen name="padding_large">20dp</dimen>
+    <dimen name="padding_medium">16dp</dimen>
+    <dimen name="padding_small">8dp</dimen>
     <string name="app_name">My Application</string>
+    <string name="dataObjectDetail_title">Objekt Detail Seite</string>
+    <string name="dataObjects_empty_message">Aktuell gibt es keine DatenObjekte</string>
+    <string name="dataObjects_overview_title">Alle Freigegebenen DatenObjecte</string>
+    <string name="formFillout_title">Form Fillout</string>
     <string name="home_title">Home</string>
-    <string name="showObjects">Objects</string>
+    <string name="loginRegistration_title">Login Seite</string>
+    <string name="showDataObjects_title">Objects</string>
     <style name="Theme.MyApplication" parent="android:Theme.Material.Light.NoActionBar"/>
 </resources>
