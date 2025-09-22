@@ -45,9 +45,12 @@ public class Attribute {
     @JsonIgnore
     private Form form;
 
+    /*
     @OneToMany(mappedBy = "attribute")
     private List<Trigger> trigger = new ArrayList<>();
 
+
+     */
     public Attribute() {
 
     }

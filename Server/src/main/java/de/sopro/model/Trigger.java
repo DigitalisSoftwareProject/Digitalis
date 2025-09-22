@@ -28,7 +28,7 @@ public class Trigger {
     private Long triggerID;
 
     // An Attribute like age.
-    @OneToOne(optional = false)
+    //@OneToOne(optional = false)
     @NotBlank
     private String leftCondition;
 

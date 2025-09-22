@@ -36,14 +36,18 @@ public class User extends GeneralUser {
 
     private List<DataObject> dataObjects = new ArrayList<>(); // the list can not be null.
 
+    /*
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
 
     private List<Notification> notifications = new ArrayList<>();
 
+
+     */
     // Default
     public User() {
     }
 
+    /*
     // for comfort, we dont need it
     public User(Long userID, String username, String password, String firststname, String lastname, Date birthdate,
             String address) {
@@ -56,4 +60,6 @@ public class User extends GeneralUser {
         this.address = address;
 
     }
+
+     */
 }

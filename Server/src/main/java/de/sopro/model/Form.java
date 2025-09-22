@@ -29,6 +29,7 @@ public class Form {
     @NotBlank
     private String description;
 
+    /*
     // Returns a List of all triggers that belong to the attributes of this form.
     public List<Trigger> getTriggers() {
         List<Trigger> list = new ArrayList<>();
@@ -40,6 +41,8 @@ public class Form {
         return list;
     }
 
+
+     */
     @OneToMany(mappedBy = "form")
     private List<Attribute> attributes = new ArrayList<>();
 

@@ -10,9 +10,12 @@ public class Admin extends GeneralUser {
 
     }
 
+    /*
     // for comfort, we dont need it
     public Admin(String username, String password) {
         setUsername(username);
         setPassword(password);
     }
+
+     */
 }

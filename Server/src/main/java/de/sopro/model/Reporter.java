@@ -18,6 +18,7 @@ public class Reporter extends GeneralUser {
 
     }
 
+    /*
     // for comfort, we dont need it
     public Reporter(String username, String password, Integer serviceNr) {
         setUsername(username);
@@ -25,4 +26,6 @@ public class Reporter extends GeneralUser {
         this.serviceNr = serviceNr;
     }
 
+
+     */
 }
