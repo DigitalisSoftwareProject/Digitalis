@@ -24,11 +24,11 @@ import lombok.Setter;
 @Setter
 
 // Im Klassendiagramm NUR Object !!!
-public class EntityObject {
+public class DataObject {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer entityObjectID;
+    private Integer DataObjectObjectID;
 
     @NotNull
     private Date creationDate;
@@ -42,23 +42,23 @@ public class EntityObject {
     @JsonIgnore
     private Form form;
 
-    @OneToMany(mappedBy = "entityObject", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "dataObject", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ObjectAttribute> objectAttributes = new ArrayList<>();
 
     @Enumerated(EnumType.STRING)
     private Status status;
 
-    public EntityObject() {
+    public DataObject() {
     }
 
     // Self-Refernce
     // Predecessor (=Vorgänger), can be null for the first version
     @ManyToOne
     @JsonIgnore
-    private EntityObject predecessor;
+    private DataObject predecessor;
 
     // successor (=Nachfolger),all direct revisions that reference this object as
     // their predecessor
     @OneToMany(mappedBy = "predecessor")
-    private List<EntityObject> successors = new ArrayList<>();
+    private List<DataObject> successors = new ArrayList<>();
 }

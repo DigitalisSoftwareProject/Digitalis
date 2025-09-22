@@ -34,7 +34,7 @@ public class Form {
         List<Trigger> list = new ArrayList<>();
         for (Attribute a : attributes) {
             if (a.getTrigger() != null) {
-                list.add(a.getTrigger());
+                list.addAll(a.getTrigger());
             }
         }
         return list;
@@ -44,7 +44,7 @@ public class Form {
     private List<Attribute> attributes = new ArrayList<>();
 
     @OneToMany(mappedBy = "form")
-    private List<EntityObject> entityObject = new ArrayList<>();
+    private List<DataObject> dataObject = new ArrayList<>();
 
     public Form() {
 

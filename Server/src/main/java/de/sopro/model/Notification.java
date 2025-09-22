@@ -43,7 +43,7 @@ public class Notification {
 
     @ManyToOne(optional = false)
     @JsonIgnore
-    private EntityObject entityObject;
+    private DataObject dataObject;
 
     // Default
     public Notification() {

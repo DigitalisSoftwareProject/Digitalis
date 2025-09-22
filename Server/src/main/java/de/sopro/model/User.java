@@ -31,10 +31,10 @@ public class User extends GeneralUser {
     @NotBlank
     private String address;
 
-    // relationships: EntityObject & Notification
+    // relationships: DataObject & Notification
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
 
-    private List<EntityObject> entityObjects = new ArrayList<>(); // the list can not be null.
+    private List<DataObject> dataObjects = new ArrayList<>(); // the list can not be null.
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
 

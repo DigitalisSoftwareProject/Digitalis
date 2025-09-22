@@ -1,7 +1,6 @@
 package de.sopro.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -30,7 +29,7 @@ public class ObjectAttribute {
     @ManyToOne
     @NotNull
     @JsonIgnore
-    private EntityObject entityObject; // Object got the attributes
+    private DataObject dataObject; // Object got the attributes
 
     @Enumerated(EnumType.STRING)
     private AttributeType attributeType;

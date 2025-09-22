@@ -1,5 +1,6 @@
 package de.sopro.model;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -8,6 +9,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotNull;
+
+import java.util.ArrayList;
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Getter;
 import lombok.Setter;
@@ -15,6 +20,7 @@ import lombok.Setter;
 //Additional Imports:
 import jakarta.validation.constraints.NotBlank;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 
 @Entity
 @Getter
@@ -41,8 +47,8 @@ public class Attribute {
     @JsonIgnore
     private Form form;
 
-    @OneToOne(mappedBy = "attribute")
-    private Trigger trigger;
+    @OneToMany(mappedBy = "attribute")
+    private List<Trigger> trigger = new ArrayList<>();
 
     public Attribute() {
 
