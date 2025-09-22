@@ -1,0 +1,52 @@
+package de.sopro.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Inheritance;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import lombok.Getter;
+import lombok.Setter;
+
+//Additional Imports:
+import java.io.Serializable; //Allows to temporarily store entities
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size; //specifies the size, (min/max)
+import jakarta.persistence.InheritanceType; //to define how our entities are mapped in the database
+
+@Entity
+@Getter
+@Setter
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+/*
+ * All attributes (including those from the subclasses) are stored in one table.
+ * Distinction is made using a discriminator column, which additionally
+ * specifies the roles
+ */
+
+public abstract class GeneralUser implements Serializable {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private Long userId;
+
+    /*
+     * @NotBlank ->For String; Better then NotEmpty,
+     * because spaces aren't allowed here either.
+     * BUT for Integer/Date/Boolean/User etc. -> @NotNull
+     */
+
+    @NotBlank
+    private String username;
+
+    @NotBlank
+    @JsonIgnore
+    @Size(min = 6) // minimum password length, maximum length has no limit.
+    // INFO = https://agile-coding.blogspot.com/2020/11/validation-with-spring.html
+    private String password;
+
+    protected GeneralUser() {
+    } // Default
+
+}
