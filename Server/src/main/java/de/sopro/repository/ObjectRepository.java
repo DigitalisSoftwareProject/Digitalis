@@ -8,6 +8,6 @@ import de.sopro.model.DataObject;
 //DENK DRAN DAS RICHTIGE OBJECT ZU NUTZEN!! MUSS BEIM IMPORT NOCH GEÄNDERT WERDEN
 //Geändert LG Kathi ps: will keine fremden Kommentare löschen
 public interface ObjectRepository extends CrudRepository<DataObject, Long> {
-    //List<DataObject> findByUserId(Long id);
-    //List<DataObject> findByForm(String name);
+    // List<DataObject> findByUserId(Long id);
+    // List<DataObject> findByForm(String name);
 }

@@ -10,7 +10,8 @@ public class ExampleUser {
     private String address;
     private Date birthDate;
 
-    public ExampleUser(Long userID, String userName, String firstName, String lastName, String address, Date birthDate) {
+    public ExampleUser(Long userID, String userName, String firstName, String lastName, String address,
+            Date birthDate) {
         this.userID = userID;
         this.userName = userName;
         this.firstName = firstName;
