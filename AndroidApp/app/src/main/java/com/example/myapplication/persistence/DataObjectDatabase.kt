@@ -65,7 +65,7 @@ abstract class DataObjectDatabase : RoomDatabase() {
                 Room.databaseBuilder(
                     context.applicationContext,
                     DataObjectDatabase::class.java,
-                    "object_database"
+                    "dataObject_database"
                 )
                     .fallbackToDestructiveMigration()
                     .build()

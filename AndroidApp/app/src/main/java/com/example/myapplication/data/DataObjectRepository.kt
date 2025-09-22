@@ -13,9 +13,10 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 interface DataObjectRepository {
+
+    //funktionen die das Repository hat, wie man daten empfangen schicken kann
     fun getAllDataObjects(): Flow<List<DataObject>>
     fun getDataObjectById(id: Int): Flow<DataObject?>
-
     suspend fun syncAll()
 }
 
@@ -25,16 +26,20 @@ class DefaultDataObjectRepository(
     private val DataObjectDao: DataObjectDao,
     private val DataObjectService: DataObjectService
 ) : DataObjectRepository {
+    //Funktion ruft Dao um alle DatenObjekte aus der lokaler Datenbank aufzurufen
     override fun getAllDataObjects() = DataObjectDao.findAllDataObjects()
-
+    //Funktion ruft Dao um ein DatenObjekt, nach der dataObjectId aus der lokaler Datenbank aufzurufen
     override fun getDataObjectById(id: Int) = DataObjectDao.findDataObjectById(id)
 
+    //
     override suspend fun syncAll() {
         withContext(Dispatchers.IO) {
-            val pending = DataObjectDao.findPendingUpdates()//wichtig
+            //finde alle DatenObjekte die ein Update brauchen
+            val pending = DataObjectDao.findPendingUpdates()
             pending.forEach { dataObject ->
+                //update alle DatenObjekte die ein Update brauchen
                 DataObjectService.updateDataObject(
-                    objectId = dataObject.objectId,
+                    dataObjectId = dataObject.dataObjectId,
                     userName = dataObject.userName,
                     form = dataObject.form,
                     values = dataObject.values
@@ -57,7 +62,7 @@ class DefaultDataObjectRepository(
 class FakeDataObjectRepository : DataObjectRepository {
     private val allDataObjects = listOf(
         DataObject(
-            objectId = 1 ,
+            dataObjectId = 1 ,
             userName = "Hans",
             form = Form(
                 formId = 1,
@@ -74,7 +79,7 @@ class FakeDataObjectRepository : DataObjectRepository {
             )
         ),
         DataObject(
-            objectId = 2 ,
+            dataObjectId = 2 ,
             userName = "Peter",
             form = Form(
                 formId = 1,
@@ -95,7 +100,7 @@ class FakeDataObjectRepository : DataObjectRepository {
     override fun getDataObjectById(id: Int): Flow<DataObject?> {
         // Finde das Objekt in der Liste, das die gegebene Id hat.
         // `find` gibt das erste passende Element oder null zurück.
-        val foundObject = allDataObjects.find { it.objectId == id }
+        val foundObject = allDataObjects.find { it.dataObjectId == id }
         // Verpacke das gefundene Objekt (oder null) in einen Flow.
         return flowOf(foundObject)
     }

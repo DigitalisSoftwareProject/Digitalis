@@ -75,6 +75,9 @@ dimen compat_button_padding_vertical_material
 dimen compat_control_corner_material
 dimen compat_notification_large_icon_max_height
 dimen compat_notification_large_icon_max_width
+dimen drawer_padding_content
+dimen drawer_padding_header
+dimen drawer_width
 dimen notification_action_icon_size
 dimen notification_action_text_size
 dimen notification_big_circle_margin
@@ -90,6 +93,10 @@ dimen notification_small_icon_size_as_large
 dimen notification_subtext_size
 dimen notification_top_pad
 dimen notification_top_pad_large_text
+dimen padding_extra_large
+dimen padding_large
+dimen padding_medium
+dimen padding_small
 drawable ic_call_answer
 drawable ic_call_answer_low
 drawable ic_call_answer_video
@@ -234,6 +241,8 @@ string call_notification_screening_text
 string close_drawer
 string close_sheet
 string dataObjectDetail_title
+string dataObjects_empty_message
+string dataObjects_overview_title
 string default_error_message
 string default_popup_window_title
 string dropdown_menu

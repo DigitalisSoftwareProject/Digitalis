@@ -14,7 +14,7 @@ interface DataObjectDao {
     @Query("SELECT * FROM objects")
     fun findAllDataObjects(): Flow<List<DataObject>>
 
-    @Query("Select * FROM objects WHERE objectId = :id")
+    @Query("Select * FROM objects WHERE dataObjectId = :id")
     fun findDataObjectById(id: Int): Flow<DataObject>
 
     @Query("SELECT * FROM objects WHERE needsSyncUpdate = 1")

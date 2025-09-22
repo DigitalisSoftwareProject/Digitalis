@@ -5,4 +5,6 @@
     <string name="formFillout_title">Form Fillout</string>
     <string name="loginRegistration_title">Login Seite</string>
     <string name="dataObjectDetail_title">Objekt Detail Seite</string>
+    <string name="dataObjects_overview_title">Alle Freigegebenen DatenObjecte</string>
+    <string name="dataObjects_empty_message">Aktuell gibt es keine DatenObjekte</string>
 </resources>

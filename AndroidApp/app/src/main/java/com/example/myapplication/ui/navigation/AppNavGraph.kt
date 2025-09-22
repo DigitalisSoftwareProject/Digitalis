@@ -104,6 +104,7 @@ sealed class AppDestination(
     data object FormFilloutDestination : NavMenuDestination("formFillout", R.string.formFillout_title)
     data object LoginRegistrationDestination : NavMenuDestination("loginRegistration", R.string.loginRegistration_title)
     data object DataObjectDetailDestination : NavMenuDestination("dataObjectDetail", R.string.dataObjectDetail_title)
+
 }
 
 private fun NavDestination?.isInGraph(graphRoute: String): Boolean =
