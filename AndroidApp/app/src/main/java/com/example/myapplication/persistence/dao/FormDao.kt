@@ -11,6 +11,6 @@ interface FormDao {
     fun findAllForms(): Flow<List<Form>>
 
     @Query("SELECT * FROM forms WHERE formId = :id")
-    fun findFormById(id: Int): Flow<Form>
+    fun findFormById(id: Long): Flow<Form>
 
 }

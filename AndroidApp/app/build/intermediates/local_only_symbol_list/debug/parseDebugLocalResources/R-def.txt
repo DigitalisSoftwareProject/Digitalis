@@ -20,6 +20,7 @@ mipmap ic_launcher
 mipmap ic_launcher_round
 string app_name
 string dataObjectDetail_title
+string dataObject_empty_message
 string dataObjects_empty_message
 string dataObjects_overview_title
 string formFillout_title
