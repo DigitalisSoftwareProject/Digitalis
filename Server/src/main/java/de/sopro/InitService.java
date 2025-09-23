@@ -24,8 +24,9 @@ public class InitService {
     UserRepository userRepository;
 
     public void init() throws Exception {
-        
+
         // Prüfe jeden Benutzer einzeln
+        //Initialisiere einen ADMIN und zwei USER accounts
         if (!adminRepository.existsByUsername("admin")) {
             Admin admin = new Admin(
                 "admin",
@@ -37,7 +38,7 @@ public class InitService {
 
         if (!userRepository.existsByUsername("lisa")) {
             Date birthdate1 = new SimpleDateFormat("dd.MM.yyyy").parse("15.08.1998");
-            userRepository.save(new User(
+            userRepository.save(new User(2L,
                 "lisa",
                 passwordEncoder.encode("securePW1"),
                 "Lisa",
@@ -50,7 +51,7 @@ public class InitService {
 
         if (!userRepository.existsByUsername("user")) {
             Date birthdate2 = new SimpleDateFormat("dd.MM.yyyy").parse("30.01.1992");
-            userRepository.save(new User(
+            userRepository.save(new User(3L,
                 "user",
                 passwordEncoder.encode("password"),
                 "Tom",

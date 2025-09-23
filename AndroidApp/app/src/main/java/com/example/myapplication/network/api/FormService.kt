@@ -11,5 +11,5 @@ interface FormService {
     suspend fun getAllForms(): List<Form>
 
     @GET("api/Forms/{id}")
-    suspend fun getFormById(@Path("id") id: Int): Form
+    suspend fun getFormById(@Path("id") id: Long): Form
 }

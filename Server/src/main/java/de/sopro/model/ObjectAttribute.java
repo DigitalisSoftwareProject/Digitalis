@@ -21,7 +21,7 @@ public class ObjectAttribute {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer ObjectAttributeId;
+    private Long ObjectAttributeId;
 
     @NotBlank
     private String name;

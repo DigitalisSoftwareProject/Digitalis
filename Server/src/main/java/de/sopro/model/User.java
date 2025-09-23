@@ -7,10 +7,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.List;
-
-import org.springframework.format.annotation.DateTimeFormat;
-
-import de.sopro.model.*;
+import de.sopro.model.UserNotification;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -29,35 +26,36 @@ public class User extends GeneralUser {
     private String lastname;
 
     @NotNull
-    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date birthdate;
 
     @NotBlank
     private String address;
 
-    // relationships: DataObject & Notification
+    // relationships: DataObject & UserNotification
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
 
     private List<DataObject> dataObjects = new ArrayList<>(); // the list can not be null.
 
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Notification> notifications = new ArrayList<>();
+    private List<UserNotification> userNotifications = new ArrayList<>();
 
     // Default
     public User() {
     }
 
+    // Hab das Problem glaub ich behoben, weiß aber nicht ob es funktioniert hat, da
+    // ich keine Fehlermeldung bekomme :( )
     // for comfort, we dont need it
-    public User(String username, String password, String firstname, String lastname, Date birthdate,
+    public User(Long userID, String username, String password, String firststname, String lastname, Date birthdate,
             String address) {
-    
-        setUsername(username);
-        setPassword(password);
-        this.firstname = firstname;
+        // userId will be generated automatically from GeneralUser. Access after save
+        super(username, password); // calls the constructor of th GeneralUser to initialize those fields.
+        this.firstname = firststname;
         this.lastname = lastname;
         this.birthdate = birthdate;
         this.address = address;
 
     }
+
 }

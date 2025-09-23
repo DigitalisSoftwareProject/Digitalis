@@ -1,6 +1,6 @@
 package de.sopro.controller;
 
-//import de.sopro.model.HomepageObjects;
+import de.sopro.model.HomepageObjects;
 import de.sopro.model.User;
 import de.sopro.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,6 +19,7 @@ import java.util.List;
 @Controller
 public class AdminController {
 
+<<<<<<< HEAD
     
     @Autowired
     NotificationboxRepository notificationboxRepository;
@@ -36,11 +37,31 @@ public class AdminController {
     UserRepository userRepository;
 
 
+=======
+    /*
+     * @Autowired
+     * NotificationboxRepository notificationboxRepository;
+     * 
+     * @Autowired
+     * AdminRepository adminRepository;
+     * 
+     * @Autowired
+     * FormRepository formRepository;
+     * 
+     * @Autowired
+     * ObjectRepository objectRepository;
+     * 
+     * @Autowired
+     * UserRepository userRepository;
+     * 
+     * 
+     */
+>>>>>>> 3e570733b72eda93d4a8e7aed5be2d7f4052022e
 
     
     // Returns the homepage for the admin
     @GetMapping("/admin/home")
-    public String adminHomepage(Model model){
+    public String adminHomepage(Model model) {
         // Three Objects to display the three buttons on the admin homepage
         List<HomepageObjects> homepageObjectsList = new ArrayList<>();
         homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare/konfigurieren",
@@ -53,8 +74,12 @@ public class AdminController {
         return "homepage";
     }
 
+<<<<<<< HEAD
 
         @GetMapping("/admin/meldeformulare/konfigurieren")
+=======
+    @GetMapping("/admin/meldeformulare/konfigurieren")
+>>>>>>> 3e570733b72eda93d4a8e7aed5be2d7f4052022e
     public String configureForm(Model model) {
         return "create-form";
     }
@@ -184,7 +209,10 @@ public class AdminController {
      * return "homepage";
      * }
      */
+<<<<<<< HEAD
 
     
 
+=======
+>>>>>>> 3e570733b72eda93d4a8e7aed5be2d7f4052022e
 }

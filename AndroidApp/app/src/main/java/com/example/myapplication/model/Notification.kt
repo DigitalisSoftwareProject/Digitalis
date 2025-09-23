@@ -3,7 +3,7 @@ package com.example.myapplication.model
 import java.sql.Date
 
 data class Notification (
-   val notificationId: Int,
+   val notificationId: Long,
    val content: String,
    val read: Boolean,
    val creationDate: Date

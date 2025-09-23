@@ -1,33 +1,42 @@
 package de.sopro.controller;
 
+import de.sopro.model.User;
+import de.sopro.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import de.sopro.repository.*;
-import de.sopro.model.*;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import java.util.Optional;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.util.List;
 
 @Controller
 public class HomeController {
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+	@Autowired
+    PasswordEncoder passwordEncoder;
 
-    @Autowired
-    private AdminRepository adminRepository;
-
-    @Autowired
-    private ReporterRepository reporterRepository;
-
-    @Autowired
-    private UserRepository userRepository;
-
+	@Autowired
+	AdminRepository adminRepository;
+	
+	@Autowired
+	UserRepository userRepository;
+	
+	@Autowired
+	ReporterRepository reporterRepository;
+	 
+	@Autowired
+	ObjectRepository objectRepository;
+	
+	@Autowired
+	FormRepository formRepository;
+	
+	@Autowired
+	NotificationboxRepository notificationRepository;
+	
 
     @GetMapping("/")
     public String showHome(Model model) {

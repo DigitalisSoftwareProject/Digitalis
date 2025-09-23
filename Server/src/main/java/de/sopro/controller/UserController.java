@@ -19,6 +19,7 @@ import java.util.List;
 @Controller
 public class UserController {
 
+<<<<<<< HEAD
     
     @Autowired
     FormRepository formRepository;
@@ -45,6 +46,36 @@ public class UserController {
         return "list";
      }
     
+=======
+    /*
+     * @Autowired
+     * FormRepository formRepository;
+     * 
+     * @Autowired
+     * ObjectRepository objectRepository;
+     * 
+     * @Autowired
+     * NotificationboxRepository notificationboxRepository;
+     * 
+     * @Autowired
+     * UserRepository userRepository;
+     * 
+     * // Returns the homepage of the user
+     * 
+     * @GetMapping("/user/home")
+     * public String userHomepage(Model model) {
+     * return "homepage";
+     * }
+     * 
+     * // Returns a list of all forms
+     * 
+     * @GetMapping("/user/meldeformulare")
+     * public String listForm(Model model) {
+     * model.addAttribute("forms", formRepository.findAll());
+     * return "list";
+     * }
+     */
+>>>>>>> 3e570733b72eda93d4a8e7aed5be2d7f4052022e
 
     // Returns the page to fill a specific form
     @GetMapping("/user/meldeformulare/{name}")

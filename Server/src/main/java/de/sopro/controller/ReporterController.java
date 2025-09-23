@@ -32,10 +32,11 @@ public class ReporterController {
         model.addAttribute("forms", formRepository.findAll());
         return "list";
     }
+
     // Returns all objects of one specific form
     @GetMapping("/reporter/meldeformulare/objekt-liste/{name}")
     public String allObjects(@RequestParam String name, Model model) {
-        //model.addAttribute("objects", objectRepository.findByForm(name));
+        // model.addAttribute("objects", objectRepository.findByForm(name));
         return "overview";
     }
 
@@ -45,5 +46,8 @@ public class ReporterController {
         model.addAttribute("objects", objectRepository.findAll());
         return "statistik";
     }
+<<<<<<< HEAD
 
+=======
+>>>>>>> 3e570733b72eda93d4a8e7aed5be2d7f4052022e
 }

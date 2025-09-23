@@ -1,6 +1,14 @@
 #FileLock
+<<<<<<< HEAD
 #Tue Sep 23 17:13:43 CEST 2025
 hostName=HP-Elitebook-850G2
 id=199772325d8c7d46b32326ececcd174a00af27fe574
 method=file
 server=10.5.0.2\:61718
+=======
+#Tue Sep 23 16:12:51 CEST 2025
+hostName=ShahamLaptop
+id=19976eb7f717af8635561199797133d42da47ce4893
+method=file
+server=192.168.56.1\:56226
+>>>>>>> 3e570733b72eda93d4a8e7aed5be2d7f4052022e
