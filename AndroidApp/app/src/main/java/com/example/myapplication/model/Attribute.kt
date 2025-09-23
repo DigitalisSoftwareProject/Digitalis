@@ -10,6 +10,7 @@ data class Attribute (
     //val - fester wert
     //var - veränderbar
     @PrimaryKey val name: String,
+    val dataType: ValueType,
     val required: Boolean
 )
 
