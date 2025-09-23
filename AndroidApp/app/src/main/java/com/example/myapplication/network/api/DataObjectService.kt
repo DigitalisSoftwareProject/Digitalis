@@ -18,7 +18,7 @@ interface DataObjectService {
 
     @PUT("api/dataObject/{id}")
     suspend fun updateDataObject(
-        dataObjectId: Int,
+        dataObjectId: Long,
         userName: String,
         form: Form,
         values: List<Pair<String, ValueType>>
