@@ -7,7 +7,7 @@ import okhttp3.Response
 class JwtInterceptor(private val tokenManager: TokenManager) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val originalRequest = chain.request()
-        if (originalRequest.url.encodedPath.contains("/auth/login")) {
+        if (originalRequest.url.encodedPath.contains("/api/login")) {
             return chain.proceed(originalRequest)
         }
 

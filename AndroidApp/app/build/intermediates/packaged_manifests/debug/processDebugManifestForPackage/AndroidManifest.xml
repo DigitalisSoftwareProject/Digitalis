@@ -8,13 +8,12 @@
         android:minSdkVersion="30"
         android:targetSdkVersion="36" />
 
-    <uses-permission android:name="android.permission.INTERNET" />
-
     <permission
         android:name="com.example.myapplication.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
 
     <uses-permission android:name="com.example.myapplication.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
