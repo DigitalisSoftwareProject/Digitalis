@@ -21,12 +21,11 @@ public class ReporterController {
     ObjectRepository objectRepository;
 
     // Returns the homepage for the reporter
-    @GetMapping("/reporter/homepage")
-    public String reporterHomepage(Model mode) {
+    @GetMapping("/reporter/home")
+    public String reporterHomepage(Model model) {
         return "homepage";
     }
 
-    /* 
     // Returns the list of all forms
     @GetMapping("/reporter/meldeformulare")
     public String allForms(Model model) {
@@ -46,5 +45,5 @@ public class ReporterController {
         model.addAttribute("objects", objectRepository.findAll());
         return "statistik";
     }
-    */
+
 }

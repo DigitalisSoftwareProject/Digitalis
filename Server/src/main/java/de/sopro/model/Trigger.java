@@ -46,9 +46,4 @@ public class Trigger {
 
     @OneToOne(optional = false)
     private Attribute attribute;
-
-    public Trigger() {
-
-    }
-
 }
