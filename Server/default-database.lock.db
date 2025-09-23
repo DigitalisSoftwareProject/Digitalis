@@ -1,6 +1,6 @@
 #FileLock
-#Tue Sep 23 16:05:34 CEST 2025
+#Tue Sep 23 16:12:51 CEST 2025
 hostName=ShahamLaptop
-id=19976e4d3acd0ca646b15edf17ed964e88010b8f1c8
+id=19976eb7f717af8635561199797133d42da47ce4893
 method=file
-server=192.168.56.1\:51998
+server=192.168.56.1\:56226
