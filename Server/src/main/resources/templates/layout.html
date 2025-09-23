@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:fragment="page">
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="page(content)">
 
 <head>
 	<title>Software Project</title>
@@ -11,7 +11,7 @@
 </head>
 
 <body>
-	<th:block th:replace="~{this :: content}"></th:block>
+	<th:block th:replace="${content}"></th:block>
 </body>
 
 </html>

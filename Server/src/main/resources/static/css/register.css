@@ -1,0 +1,99 @@
+* {
+    font-family: Helvetica, sans-serif;
+}
+
+div.popup {
+    position: fixed;
+    left: 50vw;
+    top: 50vh;
+    width: 28rem; /* etwas breiter für 5 Eingabefelder */
+    height: 38rem; /* höher für alle Felder */
+    background-color: rgb(150, 174, 217);
+    transform: translate(-50%, -50%);
+    border-radius: 1rem;
+    border: 1px solid grey;
+}
+
+div.popup>div.header {
+    display: grid;
+    justify-content: center;
+}
+
+div.header>h2 {
+    text-align: center;
+    font-weight: bolder;
+    font-size: 1.8rem;
+    color: whitesmoke;
+    margin-bottom: 0.7rem;
+}
+
+div.line {
+    width: 5rem;
+    border-top: 2px solid #474747;
+    justify-self: center;
+}
+
+div.header>h3 {
+    text-align: center;
+    font-weight: bolder;
+    color: whitesmoke;
+}
+
+form {
+    display: grid;
+}
+
+form>div {
+    display: flex;
+    justify-content: center;
+}
+
+form>div>input {
+    padding: 0.5rem;
+    margin: 0.5rem;
+    width: 60%; /* etwas breiter für längere Eingaben */
+    border-radius: 0.3rem;
+    border: 1px solid blue;
+}
+
+form>div>input::placeholder {
+    text-align: center;
+}
+
+form>input[type="submit"] {
+    margin-top: 2rem;
+    padding: 0.5rem 2rem;
+    justify-self: center;
+    background-color: white;
+    border: 1px solid grey;
+    border-radius: 0.3rem;
+}
+
+body {
+    background-image: url("../images/Gemälde_FIngerhutfeld.png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+}
+
+div.popup>div.register {
+    width: 100%;
+}
+
+div.popup>div>a {
+    color: grey;
+    text-align: center;
+}
+
+/* Optional: Erfolg- und Fehlermeldungen */
+div.error {
+    color: red;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+div.success {
+    color: green;
+    text-align: center;
+    margin-top: 1rem;
+}
