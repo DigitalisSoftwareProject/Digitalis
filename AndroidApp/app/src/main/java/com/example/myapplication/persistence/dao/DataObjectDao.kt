@@ -13,7 +13,7 @@ interface DataObjectDao {
     fun findAllDataObjects(): Flow<List<DataObject>>
 
     @Query("Select * FROM objects WHERE dataObjectId = :id")
-    fun findDataObjectById(id: Int): Flow<DataObject>
+    fun findDataObjectById(id: Long): Flow<DataObject>
 
     @Query("SELECT * FROM objects WHERE needsSyncUpdate = 1")
     suspend fun findPendingUpdates(): List<DataObject>

@@ -7,7 +7,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 @Entity(tableName = "forms")
 data class Form (
-    @PrimaryKey val formId: Int,
+    @PrimaryKey val formId: Long,
     val formName: String,
     val description: String,
     //unveränderbare Liste mit Elementen von typ Attribut
