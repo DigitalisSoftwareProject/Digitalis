@@ -1,13 +1,11 @@
 package de.sopro.model;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotNull;
 
 import java.util.ArrayList;
@@ -30,7 +28,7 @@ public class Attribute {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer attributeId;
+    private Long AttributeId;
 
     @NotBlank
     private String name;
@@ -47,9 +45,12 @@ public class Attribute {
     @JsonIgnore
     private Form form;
 
-    @OneToMany(mappedBy = "attribute")
-    private List<Trigger> trigger = new ArrayList<>();
-
+    /*
+     * @OneToMany(mappedBy = "attribute")
+     * private List<Trigger> trigger = new ArrayList<>();
+     * 
+     * 
+     */
     public Attribute() {
 
     }

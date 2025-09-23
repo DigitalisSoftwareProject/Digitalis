@@ -7,10 +7,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.List;
-
-import org.springframework.format.annotation.DateTimeFormat;
-
-import de.sopro.model.*;
+import de.sopro.model.UserNotification;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -29,19 +26,19 @@ public class User extends GeneralUser {
     private String lastname;
 
     @NotNull
-    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date birthdate;
 
     @NotBlank
     private String address;
 
-    // relationships: DataObject & Notification
+    // relationships: DataObject & UserNotification
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
 
     private List<DataObject> dataObjects = new ArrayList<>(); // the list can not be null.
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Notification> notifications = new ArrayList<>();
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+
+    private List<UserNotification> userNotifications = new ArrayList<>();
 
     // Default
     public User() {

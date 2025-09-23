@@ -21,7 +21,7 @@ import jakarta.validation.constraints.NotBlank;
 public class Form {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer formId;
+    private Long FormId;
 
     @NotBlank
     private String name;
@@ -29,17 +29,20 @@ public class Form {
     @NotBlank
     private String description;
 
-    // Returns a List of all triggers that belong to the attributes of this form.
-    public List<Trigger> getTriggers() {
-        List<Trigger> list = new ArrayList<>();
-        for (Attribute a : attributes) {
-            if (a.getTrigger() != null) {
-                list.addAll(a.getTrigger());
-            }
-        }
-        return list;
-    }
-
+    /*
+     * // Returns a List of all triggers that belong to the attributes of this form.
+     * public List<Trigger> getTriggers() {
+     * List<Trigger> list = new ArrayList<>();
+     * for (Attribute a : attributes) {
+     * if (a.getTrigger() != null) {
+     * list.addAll(a.getTrigger());
+     * }
+     * }
+     * return list;
+     * }
+     * 
+     * 
+     */
     @OneToMany(mappedBy = "form")
     private List<Attribute> attributes = new ArrayList<>();
 

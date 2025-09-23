@@ -26,17 +26,17 @@ public class ReporterController {
         return "homepage";
     }
 
-    /* 
     // Returns the list of all forms
     @GetMapping("/reporter/meldeformulare")
     public String allForms(Model model) {
         model.addAttribute("forms", formRepository.findAll());
         return "list";
     }
+
     // Returns all objects of one specific form
     @GetMapping("/reporter/meldeformulare/objekt-liste/{name}")
     public String allObjects(@RequestParam String name, Model model) {
-        //model.addAttribute("objects", objectRepository.findByForm(name));
+        // model.addAttribute("objects", objectRepository.findByForm(name));
         return "overview";
     }
 
@@ -46,5 +46,4 @@ public class ReporterController {
         model.addAttribute("objects", objectRepository.findAll());
         return "statistik";
     }
-    */
 }

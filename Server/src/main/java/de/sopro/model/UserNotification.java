@@ -25,14 +25,14 @@ public class UserNotification {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer UserNotificationId;
+    private Long UserNotificationId;
 
     @NotBlank
     private String content;
 
     @NotNull
     @JsonIgnore
-    private Date creationDate;
+    private Date creatioDate;
 
     @NotNull
     private Boolean read = false;
