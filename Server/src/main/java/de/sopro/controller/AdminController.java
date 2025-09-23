@@ -19,8 +19,6 @@ import java.util.List;
 @Controller
 public class AdminController {
 
-<<<<<<< HEAD
-    
     @Autowired
     NotificationboxRepository notificationboxRepository;
 
@@ -36,29 +34,6 @@ public class AdminController {
     @Autowired
     UserRepository userRepository;
 
-
-=======
-    /*
-     * @Autowired
-     * NotificationboxRepository notificationboxRepository;
-     * 
-     * @Autowired
-     * AdminRepository adminRepository;
-     * 
-     * @Autowired
-     * FormRepository formRepository;
-     * 
-     * @Autowired
-     * ObjectRepository objectRepository;
-     * 
-     * @Autowired
-     * UserRepository userRepository;
-     * 
-     * 
-     */
->>>>>>> 3e570733b72eda93d4a8e7aed5be2d7f4052022e
-
-    
     // Returns the homepage for the admin
     @GetMapping("/admin/home")
     public String adminHomepage(Model model) {
@@ -73,14 +48,10 @@ public class AdminController {
         model.addAttribute("items", homepageObjectsList);
         return "homepage";
     }
-
-<<<<<<< HEAD
-
-        @GetMapping("/admin/meldeformulare/konfigurieren")
-=======
+    
+    
     @GetMapping("/admin/meldeformulare/konfigurieren")
->>>>>>> 3e570733b72eda93d4a8e7aed5be2d7f4052022e
-    public String configureForm(Model model) {
+        public String configureForm(Model model) {
         return "create-form";
     }
 
@@ -209,10 +180,5 @@ public class AdminController {
      * return "homepage";
      * }
      */
-<<<<<<< HEAD
 
-    
-
-=======
->>>>>>> 3e570733b72eda93d4a8e7aed5be2d7f4052022e
 }

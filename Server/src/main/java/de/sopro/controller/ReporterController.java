@@ -46,8 +46,4 @@ public class ReporterController {
         model.addAttribute("objects", objectRepository.findAll());
         return "statistik";
     }
-<<<<<<< HEAD
-
-=======
->>>>>>> 3e570733b72eda93d4a8e7aed5be2d7f4052022e
 }

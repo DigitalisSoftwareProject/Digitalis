@@ -27,6 +27,7 @@ public class InitService {
 
         // Prüfe jeden Benutzer einzeln
         //Initialisiere einen ADMIN und zwei USER accounts
+        
         if (!adminRepository.existsByUsername("admin")) {
             Admin admin = new Admin(
                 "admin",
