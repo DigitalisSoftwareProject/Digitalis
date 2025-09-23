@@ -8,6 +8,7 @@ div.content {
     gap: 1rem;
     max-width: 60rem;
     width: 80vw;
+    overflow-y: scroll;
 }
 
 h1 {
@@ -113,3 +114,8 @@ div#popup>div.trigger-selection {
     display: flex;
     justify-content: center;
 } */
+
+td.trigger-column>div>div {
+    font-size: 0.8rem;
+    /* color: beige; */
+}

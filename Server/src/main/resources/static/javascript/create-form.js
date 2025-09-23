@@ -1,6 +1,7 @@
 const table = document.getElementById("table")
 const rowIndexes = []
-const triggers = []
+const triggers = {}
+let currentIndexForPopup = null
 
 addRow()
 
@@ -10,15 +11,15 @@ document.getElementById("add-field").addEventListener("click", addRow);
 function addRow(e) {
     // the list "rowIndexes" is always sorted, because the biggest number is always the last one
     // the new number is always the last one + 1
-    index = rowIndexes.length == 0 ? 1 : rowIndexes[rowIndexes.length - 1] + 1
-    console.log(index);
+    index = rowIndexes.length == 0 ? 0 : rowIndexes[rowIndexes.length - 1] + 1
 
     rowIndexes.push(index)
-    triggers.push()
+    triggers[index] = []
+
     table.insertAdjacentHTML("beforeend", `
         <tr id="row${index}">
             <td>
-                <input type="text" id="name${index}" placeholder="Name des Attributs${index}">
+                <input type="text" id="name${index}" placeholder="Name des Attributs">
             </td>
 
             <td>
@@ -34,7 +35,8 @@ function addRow(e) {
                 <input type="checkbox" id="required${index}">
             </td>
 
-            <td>
+            <td class="trigger-column">
+                <div id="trigger-list${index}"></div>
                 <button onclick="openPopup(${index})">Trigger hinzufügen</button>
             </td>
 
@@ -56,7 +58,6 @@ function removeRow(index) {
     } else {
         alert("Aufgrund eines Fehlers konnte die Zeile nicht gelöscht werden")
     }
-    console.log(rowIndexes);
 
 }
 
@@ -65,6 +66,9 @@ function removeRow(index) {
 // ----------
 
 function openPopup(index) {
+    // later needed for the saving process
+    currentIndexForPopup = index
+
     // check if the datatype for that row has been specified
     const rowDataType = document.getElementById(`datatype${index}`)
     if (rowDataType.value == "") return alert("Bitte wählen Sie für diese Zeile erst einen Datentyp aus")
@@ -97,4 +101,52 @@ function openPopup(index) {
 
     // set the comparison value input field
     const comparisonValueInput = document.getElementById("comparison-value-input")
+    switch (rowDataType.value) {
+        case "DATE":
+            comparisonValueInput.innerHTML = `<input type="date" id="comparison-value">`
+            break;
+        case "INT":
+        case "DOUBLE":
+            comparisonValueInput.innerHTML = `<input tpye="text" pattern="\\d*" inputmode="numeric" id="comparison-value">`
+            break;
+        case "STRING":
+            comparisonValueInput.innerHTML = `<input tpye="text" id="comparison-value">`
+    }
 }
+
+// close popup
+function closePopup() {
+    const popup = document.getElementById("popup")
+    popup.classList.remove("active")
+}
+document.getElementById("close-popup").addEventListener("click", closePopup)
+
+
+// save trigger from popup
+document.getElementById("save-trigger").addEventListener("click", (e) => {
+    // get all the values
+    const comparisonType = document.getElementById("comparison-type").value
+    const comparisonValue = document.getElementById("comparison-value").value
+    const action = document.getElementById("action-type").value
+
+    // check if all inputs are correct
+    if (comparisonType == "") return alert("Fehlerhaft ausgefüllt: Bitte wählen Sie eine Vergleichsart aus")
+    if (comparisonValue == "") return alert("Fehlerhaft ausgefüllt: Bitte wählen Sie einen Vergleichswert aus")
+    // TODO: check for correct datatype
+
+    // add to trigger list
+    const trigger = {
+        comparisonType,
+        comparisonValue,
+        action
+    }
+    triggers[index].push(trigger)
+
+    // show trigger in Table
+    const triggerListElement = document.getElementById(`trigger-list${currentIndexForPopup}`)
+    triggerListElement.insertAdjacentHTML("beforeend",
+        `<div>Wenn Feld ${comparisonType} als ${comparisonValue}, dann ${action}</div>`
+    )
+
+    closePopup()
+});
