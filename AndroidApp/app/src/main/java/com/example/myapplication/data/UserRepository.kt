@@ -6,7 +6,7 @@ import com.example.myapplication.network.api.AuthService
 class UserRepository(
     private val apiService: AuthService,
     private val tokenManager: TokenManager
-    ) {
+) {
     suspend fun login(username: String, password: String): Boolean {
         return try {
             val response = apiService.login(LoginRequest(username, password))
@@ -18,7 +18,7 @@ class UserRepository(
     }
 
     fun logout() {
-        tokenManager.clearToken()
+        tokenManager.clearTokens() // Fixed method name
     }
 
     fun isLoggedIn(): Boolean {

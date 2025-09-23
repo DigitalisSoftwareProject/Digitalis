@@ -1,9 +1,10 @@
 package com.example.myapplication.data
 
 import android.content.Context
+import android.content.SharedPreferences
 
-class TokenManager {
-    private val pref: ShardPreferences = context.getSharedPreferences(
+class TokenManager(context: Context) {
+    private val prefs: SharedPreferences = context.getSharedPreferences(
         "auth_prefs",
         Context.MODE_PRIVATE
     )
@@ -29,7 +30,7 @@ class TokenManager {
         return prefs.getString(KEY_REFRESH_TOKEN, null)
     }
 
-    fun clearToken() {
+    fun clearTokens() {
         prefs.edit().remove(KEY_TOKEN).remove(KEY_REFRESH_TOKEN).apply()
     }
 

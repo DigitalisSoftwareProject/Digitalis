@@ -20,7 +20,7 @@ object NetworkModule {
         }
 
         return OkHttpClient.Builder()
-            .addInterceptor {JwtInterceptor(tokenManager)}
+            .addInterceptor(JwtInterceptor(tokenManager))
             .addInterceptor(loggingInterceptor)
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(30, TimeUnit.SECONDS)
