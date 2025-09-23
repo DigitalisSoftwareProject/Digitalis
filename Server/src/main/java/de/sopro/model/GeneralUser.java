@@ -55,4 +55,15 @@ public abstract class GeneralUser implements Serializable {
         this.password = password;
     }
 
+    public Long getUserId() {
+        return userId;
+    }
+
+    public @NotBlank String getUsername() {
+        return username;
+    }
+
+    public @NotBlank @Size(min = 6) String getPassword() {
+        return password;
+    }
 }

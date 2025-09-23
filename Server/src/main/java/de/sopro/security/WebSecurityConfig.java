@@ -38,7 +38,7 @@ public class WebSecurityConfig {
 						.permitAll())
 				// Disable CSRF for H2 console and allow frames (needed for H2 console)
 				.csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**"))
-				.headers(headers -> headers.frameOptions().sameOrigin());
+				.headers(headers -> headers.frameOptions(frameOptions -> frameOptions.sameOrigin()));
 
 		return http.build();
 	}
