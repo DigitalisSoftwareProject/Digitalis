@@ -141,6 +141,7 @@
     <string name="close_drawer">"Close navigation menu"</string>
     <string name="close_sheet">"Close sheet"</string>
     <string name="dataObjectDetail_title">Objekt Detail Seite</string>
+    <string name="dataObject_empty_message">Dieses DatenObjekt besitzt noch keine Werte</string>
     <string name="dataObjects_empty_message">Aktuell gibt es keine DatenObjekte</string>
     <string name="dataObjects_overview_title">Alle Freigegebenen DatenObjecte</string>
     <string name="default_error_message">"Invalid input"</string>
