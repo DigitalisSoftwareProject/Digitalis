@@ -175,7 +175,7 @@ public class UserRestController {
   // Returns the page to fill a revision for the app
   @GetMapping("/api/user/objekt/{objektID}/revision")
   public String fillRevision(@RequestParam Long objektID, Model model) {
-    model.addAttribute("object", objectRepository.findById(objektID));
+    model.addAttribute("object", objectRepository.findById(Math.toIntExact(objektID)));
     return "user-form";
   }
 
