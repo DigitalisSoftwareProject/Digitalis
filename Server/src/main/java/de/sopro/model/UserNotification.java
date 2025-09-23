@@ -21,11 +21,11 @@ import java.util.Date;
 @Getter
 @Setter
 
-public class Notification {
+public class UserNotification {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer NotificationId;
+    private Integer UserNotificationId;
 
     @NotBlank
     private String content;
@@ -46,7 +46,7 @@ public class Notification {
     private DataObject dataObject;
 
     // Default
-    public Notification() {
+    public UserNotification() {
 
     }
 

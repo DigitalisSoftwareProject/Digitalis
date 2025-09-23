@@ -53,4 +53,10 @@ public abstract class GeneralUser implements Serializable {
     protected GeneralUser() {
     } // Default
 
+    // this constructor is used by subclasses Admin,Reporter,User
+    protected GeneralUser(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+
 }
