@@ -6,5 +6,4 @@ import java.util.List;
 
 public interface NotificationboxRepository extends CrudRepository<UserNotification, Integer> {
     //List<Notification> findByUserUserId(Integer userId);
-
 }
