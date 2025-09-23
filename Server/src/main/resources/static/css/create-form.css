@@ -23,9 +23,14 @@ input#meldeformular-name::placeholder {
 table#table {
     border: 1px solid black;
     padding: 0.5rem;
+    border-radius: 0.3rem;
 }
 
 th {
     text-align: center;
-    border: 1px solid lime;
+    /* border: 1px solid lime; */
+}
+
+tr#table-header {
+    background-color: grey;
 }
