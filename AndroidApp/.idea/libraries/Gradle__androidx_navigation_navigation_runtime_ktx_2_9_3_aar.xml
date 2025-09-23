@@ -1,9 +1,9 @@
 <component name="libraryTable">
   <library name="Gradle: androidx.navigation:navigation-runtime-ktx:2.9.3@aar" external-system-id="GRADLE">
     <CLASSES>
-      <root url="file://$USER_HOME$/.gradle/caches/8.13/transforms/59738ecf86051a45e77737713b3cfb42/transformed/navigation-runtime-ktx-2.9.3/AndroidManifest.xml" />
-      <root url="jar://$USER_HOME$/.gradle/caches/8.13/transforms/59738ecf86051a45e77737713b3cfb42/transformed/navigation-runtime-ktx-2.9.3/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/8.13/transforms/59738ecf86051a45e77737713b3cfb42/transformed/navigation-runtime-ktx-2.9.3/res" />
+      <root url="jar://$USER_HOME$/.gradle/caches/8.13/transforms/dbf281aa8c5b5c63dceeb967a6544929/transformed/navigation-runtime-ktx-2.9.3/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/8.13/transforms/dbf281aa8c5b5c63dceeb967a6544929/transformed/navigation-runtime-ktx-2.9.3/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/8.13/transforms/dbf281aa8c5b5c63dceeb967a6544929/transformed/navigation-runtime-ktx-2.9.3/AndroidManifest.xml" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>

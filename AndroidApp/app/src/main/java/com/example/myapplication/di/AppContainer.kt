@@ -27,7 +27,7 @@ interface AppContainer {
 class DefaultAppContainer(private val context: Context) : com.example.myapplication.di.AppContainer {
 
     // This is the default URL of the web backend running locally on the host.
-    private val BASE_URL_LOCALHOST = "http://localhost:8080"
+    private val BASE_URL_LOCALHOST = "http://134.245.1.240:1100"
 
     // The Android App running within the emulator can access the web backend
     // running locally on the same host via the loopback address 10.0.2.2

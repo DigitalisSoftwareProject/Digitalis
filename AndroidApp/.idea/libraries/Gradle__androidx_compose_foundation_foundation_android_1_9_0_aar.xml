@@ -1,9 +1,9 @@
 <component name="libraryTable">
   <library name="Gradle: androidx.compose.foundation:foundation-android:1.9.0@aar" external-system-id="GRADLE">
     <CLASSES>
-      <root url="file://$USER_HOME$/.gradle/caches/8.13/transforms/56b391411f1a70fb4107364ac957f823/transformed/foundation-release/res" />
-      <root url="file://$USER_HOME$/.gradle/caches/8.13/transforms/56b391411f1a70fb4107364ac957f823/transformed/foundation-release/AndroidManifest.xml" />
-      <root url="jar://$USER_HOME$/.gradle/caches/8.13/transforms/56b391411f1a70fb4107364ac957f823/transformed/foundation-release/jars/classes.jar!/" />
+      <root url="jar://$USER_HOME$/.gradle/caches/8.13/transforms/ec2c3494a7be6b277c8b2dbf7dcb0f41/transformed/foundation-release/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/8.13/transforms/ec2c3494a7be6b277c8b2dbf7dcb0f41/transformed/foundation-release/res" />
+      <root url="file://$USER_HOME$/.gradle/caches/8.13/transforms/ec2c3494a7be6b277c8b2dbf7dcb0f41/transformed/foundation-release/AndroidManifest.xml" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>

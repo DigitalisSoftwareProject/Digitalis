@@ -1,8 +1,8 @@
 <component name="libraryTable">
   <library name="Gradle: androidx.compose.ui:ui-unit-android:1.9.0@aar" external-system-id="GRADLE">
     <CLASSES>
-      <root url="jar://$USER_HOME$/.gradle/caches/8.13/transforms/66887a8fbb10be8b31a1ca1b9404b25f/transformed/ui-unit/jars/classes.jar!/" />
-      <root url="file://$USER_HOME$/.gradle/caches/8.13/transforms/66887a8fbb10be8b31a1ca1b9404b25f/transformed/ui-unit/AndroidManifest.xml" />
+      <root url="jar://$USER_HOME$/.gradle/caches/8.13/transforms/c98e1045f3a3ee73e2f37e99d6a80625/transformed/ui-unit/jars/classes.jar!/" />
+      <root url="file://$USER_HOME$/.gradle/caches/8.13/transforms/c98e1045f3a3ee73e2f37e99d6a80625/transformed/ui-unit/AndroidManifest.xml" />
     </CLASSES>
     <JAVADOC />
     <SOURCES>

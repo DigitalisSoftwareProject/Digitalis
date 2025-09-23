@@ -28,10 +28,11 @@ import com.example.myapplication.ui.navigation.AppDestination
 @Composable
 fun LoginRegistrationScreen (
     navController: NavHostController,
+    viewModel: LoginRegistrationViewModel,
     modifier : Modifier = Modifier
 ) {
-    var text by remember { mutableStateOf("") }
-    var text1 by remember { mutableStateOf("") }
+    var username by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
     Column (
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
@@ -40,20 +41,21 @@ fun LoginRegistrationScreen (
         Text("Login/Registration")
 
         TextField(
-            value = text,
-            onValueChange = { newText -> text = newText },
+            value = username,
+            onValueChange = { username = it },
             label = { Text("Name") }
         )
 
         TextField(
-            value = text1,
-            onValueChange = { newText -> text1 = newText },
+            value = password,
+            onValueChange = { password = it },
             label = { Text("Passwort") }
         )
 
         Button(
-            onClick = {navController.navigateTopLevel(AppDestination.HomeDestination)},
+            onClick = {viewModel.login(username, password)},
             modifier = Modifier.padding(16.dp)
+
         ) {
             Text("Login")
         }
