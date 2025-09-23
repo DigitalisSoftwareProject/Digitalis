@@ -25,6 +25,27 @@
         <button id="add-field">Weiteres Feld hinzufügen</button>
         <button id="submit">Meldeformular erstellen</button>
     </div>
+    <div id="popup" class="">
+        <div class="header">
+            <button id="close-popup">&times;</button>
+            <h2>Fügen Sie eine neue Trigger-Bedingung hinzu</h2>
+        </div>
+        <div class="trigger-selection">
+            <span>Wenn "Feld"</span>
+            <span>
+                <select name="" id="comparison-type"></select>
+            </span>
+            <span>als</span>
+            <span id="comparison-value-input"></span>
+            <span>, dann</span>
+            <span>
+                <select name="" id="action-type">
+                    <option value="REJECTION">automatisch ablehnen</option>
+                    <option value="NOTIFICATION">Admin benachrichtigen</option>
+                </select>
+            </span>
+        </div>
+    </div>
     <script src="../static/javascript/create-form.js"></script>
 </body>
 
