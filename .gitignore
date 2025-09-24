@@ -14,3 +14,6 @@ captures/
 
 # Lokale Android-Konfig
 local.properties
+*.lock
+.gradle/
+build/
