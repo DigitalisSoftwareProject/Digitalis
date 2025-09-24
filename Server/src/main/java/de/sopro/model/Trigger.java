@@ -31,11 +31,6 @@ public class Trigger {
     @JacksonXmlProperty(isAttribute = true, localName = "id")
     private Long triggerID;
 
-    // An Attribute like age.
-    @NotBlank
-    @JacksonXmlProperty(localName = "leftCondition")
-    private String leftCondition;
-
     // Operator for the Trigger
     @NotNull
     @JacksonXmlProperty(localName = "conditiontype")
@@ -55,6 +50,7 @@ public class Trigger {
     @JacksonXmlProperty(localName = "action")
     private Action action;
 
+    // An Attribute like age.
     @ManyToOne(optional = false)
     @JsonIgnore
     @JsonBackReference("attribute-trigger") // is a pair with attribute
