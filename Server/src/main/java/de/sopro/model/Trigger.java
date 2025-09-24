@@ -49,9 +49,4 @@ public class Trigger {
     @ManyToOne(optional = false)
     @JsonIgnore
     private Attribute attribute;
-
-    public Trigger() {
-
-    }
-
 }

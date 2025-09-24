@@ -12,6 +12,8 @@ public interface ReporterRepository extends CrudRepository<Reporter, Integer> {
     Optional<Reporter> findByUsername(String username);
 
     
+    boolean existsByUsername(String username); 
+    
     Optional<Reporter> findById(Integer userId);
 }
 

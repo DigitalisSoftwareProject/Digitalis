@@ -10,6 +10,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import de.sopro.model.Form;
+import de.sopro.model.HomepageObjects;
 import de.sopro.model.DataObject;
 
 import java.util.ArrayList;
@@ -18,24 +19,20 @@ import java.util.List;
 @Controller
 public class AdminController {
 
-    /*
-     * @Autowired
-     * NotificationboxRepository notificationboxRepository;
-     * 
-     * @Autowired
-     * AdminRepository adminRepository;
-     * 
-     * @Autowired
-     * FormRepository formRepository;
-     * 
-     * @Autowired
-     * ObjectRepository objectRepository;
-     * 
-     * @Autowired
-     * UserRepository userRepository;
-     * 
-     * 
-     */
+    @Autowired
+    NotificationboxRepository notificationboxRepository;
+
+    @Autowired
+    AdminRepository adminRepository;
+
+    @Autowired
+    FormRepository formRepository;
+
+    @Autowired
+    ObjectRepository objectRepository;
+
+    @Autowired
+    UserRepository userRepository;
 
     // Returns the homepage for the admin
     @GetMapping("/admin/home")
@@ -51,9 +48,10 @@ public class AdminController {
         model.addAttribute("items", homepageObjectsList);
         return "homepage";
     }
-
+    
+    
     @GetMapping("/admin/meldeformulare/konfigurieren")
-    public String configureForm(Model model) {
+        public String configureForm(Model model) {
         return "create-form";
     }
 
@@ -182,4 +180,5 @@ public class AdminController {
      * return "homepage";
      * }
      */
+
 }

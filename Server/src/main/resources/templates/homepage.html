@@ -1,29 +1,22 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: page(~{::body})}">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
-	<title>Homebildschirm</title>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-	<link rel="stylesheet" th:href="@{/css/homepage.css}">
-	<link rel="stylesheet" th:href="@{/css/main.css}">
-	<link th:if="${false}" rel="stylesheet" href="../static/css/homepage.css">
-	<link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
+    <title>Homebildschirm</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" th:href="@{/css/homepage.css}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
 </head>
 
 <body>
-	<h1>Herzlich Willkommen bei Digitalis!</h1>
-	<h2>Wobei können wir Sie heute unterstützen?</h2>
-	<div th:each="item : ${items}" class="container-list">
-		<div class="container">
-			<a th:href="@{item.link}" th:text="${item.name}">
-				Hier sollte ein Container stehen
-			</a>
-		</div>
-	</div>
-	<div class="menu">
-		<a href="./postfach" class=".inbox">Postfach</a>
-		<a href="../login">Ausloggen</a>
-	</div>
-</body>
+    <h1>Herzlich Willkommen bei Digitalis!</h1>
+    <h2>Wobei können wir Sie heute unterstützen?</h2>
 
+
+    <div class="menu">
+        <a href="./postfach" class=".inbox">Postfach</a>
+        <a href="../login">Ausloggen</a>
+    </div>
+</body>
 </html>
