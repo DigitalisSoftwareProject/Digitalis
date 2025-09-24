@@ -196,5 +196,4 @@ public class UserController {
         model.addAttribute("user", testUser);
         return "settings";
     }
-    */
 }
