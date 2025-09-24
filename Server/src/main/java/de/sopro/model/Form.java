@@ -77,4 +77,12 @@ public class Form {
     public @NotBlank String getName() {
         return name;
     }
+
+    public void setName(@NotBlank String name) {
+        this.name = name;
+    }
+
+    public void setDescription(@NotBlank String description) {
+        this.description = description;
+    }
 }

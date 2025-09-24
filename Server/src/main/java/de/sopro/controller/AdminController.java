@@ -86,10 +86,10 @@ public class AdminController {
             if (maybeNotifications.isPresent()){
                 List<UserNotification> notifications = maybeNotifications.get();
                 model.addAttribute("notifications", notifications);
-                return "inbox";
+                return "overview";
             } else {
                 model.addAttribute("notifications", "Es gibt keine Nachrichten");
-                return "inbox";
+                return "overview";
             }
         } else {
             model.addAttribute("error", "Es gab Probleme mit dem Admin Token");

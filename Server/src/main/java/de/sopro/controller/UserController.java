@@ -43,10 +43,23 @@ public class UserController {
                 "Meldeformular einreichen"));
         // WICHTIG: KLÄRE, OB ALLE OBJEKTE ODER OBJEKTE PRO MELDEFORMULAR. FALLS PRO MELDEFORMULAR
         // BRAUCHT MAN NOCH EINE ZUSÄTZLICHE URL, DIE ZWISCHENGESCHALTET WIRD!
-        homepageObjectsList.add(new HomepageObjects("/user/objekte/eigene",
+        homepageObjectsList.add(new HomepageObjects("/user/objekte/meldeformulare",
                 "Objekte einsehen"));
         model.addAttribute("items", homepageObjectsList);
         return "homepage";
+    }
+
+    @GetMapping("/user/objekte/meldeformulare")
+    public String objectListForm(Model model){
+        // list of forms with name attribute
+        List<HomepageObjects> formList = new ArrayList<>();
+        List<Form> formRepoList = (List<Form>) formRepository.findAll();
+        for (Form form : formRepoList){
+            String link = "/user/meldeformular/" + form.getName() +"/objekte/eigene";
+            formList.add(new HomepageObjects(link, form.getName()));
+        }
+        model.addAttribute("items", formList);
+        return "list";
     }
 
      // Returns a list of all forms

@@ -87,6 +87,18 @@ public class DataObject {
         this.status = status;
     }
 
+    public void setForm(Form form) {
+        this.form = form;
+    }
+
+    public void setUser(@NotNull User user) {
+        this.user = user;
+    }
+
+    public void setCreationDate(@NotNull Date creationDate) {
+        this.creationDate = creationDate;
+    }
+
     public Form getForm() {
         return form;
     }

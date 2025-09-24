@@ -14,7 +14,7 @@
         <h1>Bitte wählen sie ein Formular...</h1>
         <input type="text" name="" id="searchbar" placeholder="Formular suchen..">
         <ul id="list" th:each="item : ${items}">
-            <li><a th:href="@{item.link}" th:text="${item.name}"> Hier sollte ein Meldeformular stehen</a></li>
+            <li><a th:href="${item.link}" th:text="${item.name}"> Hier sollte ein Meldeformular stehen</a></li>
 
         </ul>
     </div>

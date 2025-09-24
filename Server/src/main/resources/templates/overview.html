@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Eigene Objekte</title>
+</head>
+<body>
+<h1>Eigene Objekte für Formular</h1>
+
+<!-- Prüfen, ob objects eine Liste oder ein String ist -->
+<div th:if="${objects instanceof T(java.util.List)}">
+    <ul>
+        <li th:each="obj : ${objects}">
+            <!-- Beispiel: ID und Name des Objekts -->
+            Objekt-ID: <span th:text="${obj.objectID}"></span> <br>
+            Formular: <span th:text="${obj.form.name}"></span> <br>
+            <hr>
+        </li>
+    </ul>
+</div>
+
+<!-- Falls kein Objekt vorhanden -->
+<div th:if="${objects instanceof T(java.lang.String)}">
+    <p th:text="${objects}"></p>
+</div>
+
+<!-- Falls Fehler gesetzt wurde -->
+<div th:if="${error}">
+    <p style="color:red;" th:text="${error}"></p>
+</div>
+
+</body>
+</html>
