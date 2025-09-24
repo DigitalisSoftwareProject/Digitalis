@@ -5,7 +5,7 @@ import de.sopro.model.Admin;
 import java.util.List;
 import java.util.Optional;
 
-public interface AdminRepository extends CrudRepository<Admin, Integer> {
+public interface AdminRepository extends CrudRepository<Admin, Long> {
     Optional<Admin> findByUsername(String username);
 }
 
