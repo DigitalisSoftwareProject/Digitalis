@@ -63,7 +63,7 @@ class FakeDataObjectRepository : DataObjectRepository {
     private val allDataObjects = listOf(
         DataObject(
             dataObjectId = 1 ,
-            userName = "Hans",
+            userName = "HansTest",
             form = Form(
                 formId = 1,
                 formName = "Hund",
@@ -80,7 +80,7 @@ class FakeDataObjectRepository : DataObjectRepository {
         ),
         DataObject(
             dataObjectId = 2 ,
-            userName = "Peter",
+            userName = "PeterTest",
             form = Form(
                 formId = 1,
                 formName = "Hund",

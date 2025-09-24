@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.myapplication.data.DataObjectRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -15,7 +16,8 @@ import com.example.myapplication.ui.navigation.AppDestination
 
 class DataObjectDetailViewModel(
     savedStateHandle: SavedStateHandle,
-    private val dataObjectRepository: FakeDataObjectRepository
+    private val dataObjectRepository: DataObjectRepository
+    //private val dataObjectRepository: FakeDataObjectRepository
 ) : ViewModel() {
 
     private val dataObjectId: Long = savedStateHandle[AppDestination.DataObjectDetailDestination.ARG_ID] ?: -1
@@ -46,7 +48,8 @@ class DataObjectDetailViewModel(
                     val savedStateHandle = SavedStateHandle().apply {
                         set(AppDestination.DataObjectDetailDestination.ARG_ID, dataObjectId)
                     }
-                    val repository = com.example.myapplication.data.FakeDataObjectRepository()
+                    //val repository = com.example.myapplication.data.FakeDataObjectRepository()
+                    val repository = com.example.myapplication.data.DataObjectRepository()
                     return DataObjectDetailViewModel(savedStateHandle, repository) as T
                 }
             }

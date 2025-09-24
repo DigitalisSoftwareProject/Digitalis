@@ -37,7 +37,7 @@ class LoginRegistrationViewModel(private val repository: UserRepository) : ViewM
     }
 }
 
-
+// ViewModelFactory in the same file
 class LoginViewModelFactory(
     private val repository: UserRepository
 ) : ViewModelProvider.Factory {
