@@ -21,18 +21,18 @@ import java.util.Date;
 @Getter
 @Setter
 
-public class Notification {
+public class UserNotification {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer NotificationId;
+    private Long UserNotificationId;
 
     @NotBlank
     private String content;
 
     @NotNull
     @JsonIgnore
-    private Date creationDate;
+    private Date creatioDate;
 
     @NotNull
     private Boolean read = false;
@@ -46,7 +46,7 @@ public class Notification {
     private DataObject dataObject;
 
     // Default
-    public Notification() {
+    public UserNotification() {
 
     }
 

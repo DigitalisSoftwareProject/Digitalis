@@ -15,8 +15,8 @@ import java.io.Serializable; //Allows to temporarily store entities
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size; //specifies the size, (min/max)
 import jakarta.persistence.InheritanceType; //to define how our entities are mapped in the database
-import jakarta.persistence.DiscriminatorColumn;
 import jakarta.persistence.DiscriminatorType;
+
 
 @Entity
 @Getter
@@ -33,7 +33,7 @@ public abstract class GeneralUser implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
-    private Integer userId;
+    private Long userId;
 
     /*
      * @NotBlank ->For String; Better then NotEmpty,
@@ -53,4 +53,21 @@ public abstract class GeneralUser implements Serializable {
     protected GeneralUser() {
     } // Default
 
+    // this constructor is used by subclasses Admin,Reporter,User
+    protected GeneralUser(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public @NotBlank String getUsername() {
+        return username;
+    }
+
+    public @NotBlank @Size(min = 6) String getPassword() {
+        return password;
+    }
 }

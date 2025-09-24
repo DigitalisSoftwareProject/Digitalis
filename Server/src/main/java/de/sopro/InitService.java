@@ -18,27 +18,28 @@ public class InitService {
     PasswordEncoder passwordEncoder;
 
     @Autowired
+    AdminRepository adminRepository;
+
+    @Autowired
     UserRepository userRepository;
 
     public void init() throws Exception {
-        
+
         // Prüfe jeden Benutzer einzeln
-        if (!userRepository.existsByUsername("alex")) {
-            Date birthdate = new SimpleDateFormat("dd.MM.yyyy").parse("02.12.2004");
-            userRepository.save(new User(
-                "alex",
-                passwordEncoder.encode("pw1234"),
-                "Alexander",
-                "Grunwald",
-                birthdate,
-                "Geldbeutel 2"
-            ));
-            System.out.println("User 'alex' erstellt");
+        //Initialisiere einen ADMIN und zwei USER accounts
+        
+        if (!adminRepository.existsByUsername("admin")) {
+            Admin admin = new Admin(
+                "admin",
+                passwordEncoder.encode("password"));
+
+            adminRepository.save(admin);
+            System.out.println("Admin  erstellt");
         }
 
         if (!userRepository.existsByUsername("lisa")) {
             Date birthdate1 = new SimpleDateFormat("dd.MM.yyyy").parse("15.08.1998");
-            userRepository.save(new User(
+            userRepository.save(new User(2L,
                 "lisa",
                 passwordEncoder.encode("securePW1"),
                 "Lisa",
@@ -51,7 +52,7 @@ public class InitService {
 
         if (!userRepository.existsByUsername("user")) {
             Date birthdate2 = new SimpleDateFormat("dd.MM.yyyy").parse("30.01.1992");
-            userRepository.save(new User(
+            userRepository.save(new User(3L,
                 "user",
                 passwordEncoder.encode("password"),
                 "Tom",

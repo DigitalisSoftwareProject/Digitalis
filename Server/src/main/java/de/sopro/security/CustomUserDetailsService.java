@@ -4,11 +4,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.stereotype.Service;
 import de.sopro.repository.*;
-import de.sopro.model.GeneralUser;
-import java.util.Optional;
+import de.sopro.model.*;
+import java.util.Optional; 
 
 @Service
 public class CustomUserDetailsService implements UserDetailsService {
@@ -37,10 +36,22 @@ public class CustomUserDetailsService implements UserDetailsService {
 
         GeneralUser user = optionalUser.get();
         
-        return User.builder()
-                .username(user.getUsername())
-                .password(user.getPassword())
-                .roles("USER") // oder je nach Benutzertyp unterschiedliche Rollen
-                .build();
+        // Rolle basierend auf dem Benutzertyp setzen
+         String role = "USER"; // Default
+        if (user instanceof Admin) {
+            role = "ADMIN";
+        } else if (user instanceof Reporter) {
+            role = "REPORTER";
+        }
+    
+        System.out.println("User: " + user.getUsername() + " mit Rolle: " + role);
+    
+     return org.springframework.security.core.userdetails.User.builder()
+            .username(user.getUsername())
+            .password(user.getPassword())
+            .roles(role)
+            .build();
+
+
     }
 }
