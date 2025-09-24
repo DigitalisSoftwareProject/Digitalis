@@ -8,6 +8,10 @@ import jakarta.persistence.Entity;
 public class Admin extends GeneralUser {
 
     // Default
+
+    public Admin() {
+    }
+
     public Admin(String username, String password) {
         super(username, password);
     }
