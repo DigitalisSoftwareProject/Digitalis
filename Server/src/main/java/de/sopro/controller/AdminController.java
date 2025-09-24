@@ -46,7 +46,7 @@ public class AdminController {
 
     // returns the html page to configure a form
     @GetMapping("/admin/meldeformulare/konfigurieren")
-    public String configureForm(Model model) {
+        public String configureForm(Model model) {
         return "create-form";
     }
 

@@ -3,26 +3,66 @@ package de.sopro.controller;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.web.bind.annotation.ModelAttribute;
+
+import java.util.List;
 
 @Controller
 public class HomeController {
 
-	// Returns the default welcome html page
-	@GetMapping("/")
-	public String showHome(Model model) {
-		model.addAttribute("message", "Hello World");
-		return "hello";
-	}
+	@Autowired
+    PasswordEncoder passwordEncoder;
 
-	// Show the login page
-	@GetMapping("/login")
-	public String loginMask(Model model) {
-		return "login";
-	}
+	@Autowired
+	AdminRepository adminRepository;
+	
+	@Autowired
+	UserRepository userRepository;
+	
+	@Autowired
+	ReporterRepository reporterRepository;
+	 
+	@Autowired
+	ObjectRepository objectRepository;
+	
+	@Autowired
+	FormRepository formRepository;
+	
+	@Autowired
+	NotificationboxRepository notificationRepository;
+	
 
-	// Show custom register page
-	@GetMapping("/registrieren")
-	public String registerMask(Model model) {
-		return "register";
-	}
+    @GetMapping("/")
+    public String showHome(Model model) {
+        return "redirect:/login";
+    }
+
+    @GetMapping("/home")
+    public String homepage() {
+        return "homepage";
+    }
+
+    @GetMapping("/login")
+    public String showLogin(Model model) {
+        return "login";
+    }
+
+    @GetMapping("/register")
+    public String register(Model model) {
+        model.addAttribute("user", new User());
+        return "register";
+    }
+
+    @PostMapping("/register")
+    public String registerUser(@ModelAttribute User user) {
+        // Passwort verschlüsseln
+        String encodedPassword = passwordEncoder.encode(user.getPassword());
+        user.setPassword(encodedPassword);
+
+        userRepository.save(user);
+        return "redirect:/login";
+    }
 }
