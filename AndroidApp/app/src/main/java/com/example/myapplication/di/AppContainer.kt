@@ -27,8 +27,8 @@ interface AppContainer {
 class DefaultAppContainer(private val context: Context) : com.example.myapplication.di.AppContainer {
 
     // This is the default URL of the web backend running locally on the host.
-    //private val BASE_URL_LOCAfLHOST = "http://134.245.1.240:1100"
-    private val BASE_URL_LOCALHOST = "http://localhost:8080"
+    private val BASE_URL_LOCAfLHOST = "http://134.245.1.240:1100"
+    //private val BASE_URL_LOCALHOST = "http://localhost:8080" //local
     // The Android App running within the emulator can access the web backend
     // running locally on the same host via the loopback address 10.0.2.2
     private val BASE_URL_LOOPBACK_FOR_EMULATOR = "http://10.0.2.2:8080"
@@ -39,6 +39,11 @@ class DefaultAppContainer(private val context: Context) : com.example.myapplicat
 
     // Create instancAe of OkHttpClient with interceptor that adds
     // credentials for HTTP Basic Authentication to each request
+
+
+    /**/
+
+
     var authClient: OkHttpClient =
         OkHttpClient().newBuilder().addInterceptor(Interceptor { chain: Interceptor.Chain? ->
             val originalRequest: Request = chain!!.request()

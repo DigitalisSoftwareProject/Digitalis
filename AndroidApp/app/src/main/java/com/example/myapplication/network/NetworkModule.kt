@@ -30,8 +30,9 @@ object NetworkModule {
 
     fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
         return Retrofit.Builder()
-            //.baseUrl("http://134.245.1.240:1100")
-            .baseUrl("http://localhost:8080")
+            .baseUrl("http://134.245.1.240:1100") //Uni Server
+            //.baseUrl("http://localhost:8080")
+            //.baseUrl("http://10.0.2.2:8080/") // Android Emulator → localhost
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()

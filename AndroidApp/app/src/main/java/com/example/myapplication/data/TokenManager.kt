@@ -3,12 +3,15 @@ package com.example.myapplication.data
 import android.content.Context
 import android.content.SharedPreferences
 
+
+//Class for managing the Tokens
 class TokenManager(context: Context) {
     private val prefs: SharedPreferences = context.getSharedPreferences(
         "auth_prefs",
         Context.MODE_PRIVATE
     )
 
+    //keys for the jwt and refresh token
     companion object {
         private const val KEY_TOKEN = "jwt_token"
         private const val KEY_REFRESH_TOKEN = "refresh_token"

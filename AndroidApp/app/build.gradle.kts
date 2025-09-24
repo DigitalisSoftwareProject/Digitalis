@@ -46,8 +46,8 @@ android {
 
 dependencies {
     // Retrofit
-    implementation("com.squareup.retrofit2:retrofit:2.9.0")
-    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
 // OkHttp
     implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
 // Coroutines
