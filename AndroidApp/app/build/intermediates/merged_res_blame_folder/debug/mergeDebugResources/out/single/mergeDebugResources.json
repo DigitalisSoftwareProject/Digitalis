@@ -1,70 +1,82 @@
 [
     {
-        "merged": "com.example.myapplication.app-debug-47:/mipmap-anydpi_ic_launcher1.webp.flat",
-        "source": "com.example.myapplication.app-main-49:/mipmap-anydpi/ic_launcher1.webp"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-anydpi_ic_launcher_round.xml.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-anydpi/ic_launcher_round.xml"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/xml_data_extraction_rules.xml.flat",
-        "source": "com.example.myapplication.app-main-49:/xml/data_extraction_rules.xml"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-mdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/mipmap-hdpi_ic_launcher1.webp.flat",
-        "source": "com.example.myapplication.app-main-49:/mipmap-hdpi/ic_launcher1.webp"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-xhdpi_ic_launcher1.webp.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-xhdpi/ic_launcher1.webp"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/drawable_ic_launcher_background.xml.flat",
-        "source": "com.example.myapplication.app-main-49:/drawable/ic_launcher_background.xml"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-mdpi_ic_launcher1.webp.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-mdpi/ic_launcher1.webp"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/mipmap-mdpi_ic_launcher1.webp.flat",
-        "source": "com.example.myapplication.app-main-49:/mipmap-mdpi/ic_launcher1.webp"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-xhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.myapplication.app-main-49:/mipmap-xxxhdpi/ic_launcher_round.webp"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-xxxhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/mipmap-mdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.myapplication.app-main-49:/mipmap-mdpi/ic_launcher_round.webp"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/mipmap-hdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.myapplication.app-main-49:/mipmap-hdpi/ic_launcher_round.webp"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/drawable_ic_launcher_background.xml.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/drawable/ic_launcher_background.xml"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/mipmap-xhdpi_ic_launcher1.webp.flat",
-        "source": "com.example.myapplication.app-main-49:/mipmap-xhdpi/ic_launcher1.webp"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/drawable_blume.png.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/drawable/blume.png"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/mipmap-xxhdpi_ic_launcher1.webp.flat",
-        "source": "com.example.myapplication.app-main-49:/mipmap-xxhdpi/ic_launcher1.webp"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-anydpi_ic_launcher1.webp.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-anydpi/ic_launcher1.webp"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/mipmap-anydpi_ic_launcher_round.xml.flat",
-        "source": "com.example.myapplication.app-main-49:/mipmap-anydpi/ic_launcher_round.xml"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-xxhdpi/ic_launcher_round.webp"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/mipmap-xxxhdpi_ic_launcher1.webp.flat",
-        "source": "com.example.myapplication.app-main-49:/mipmap-xxxhdpi/ic_launcher1.webp"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-xxhdpi_ic_launcher1.webp.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-xxhdpi/ic_launcher1.webp"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/mipmap-xxhdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.myapplication.app-main-49:/mipmap-xxhdpi/ic_launcher_round.webp"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-anydpi_ic_launcher.xml.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-anydpi/ic_launcher.xml"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/mipmap-xhdpi_ic_launcher_round.webp.flat",
-        "source": "com.example.myapplication.app-main-49:/mipmap-xhdpi/ic_launcher_round.webp"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/xml_backup_rules.xml.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/xml/backup_rules.xml"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/mipmap-anydpi_ic_launcher.xml.flat",
-        "source": "com.example.myapplication.app-main-49:/mipmap-anydpi/ic_launcher.xml"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-hdpi_ic_launcher1.webp.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-hdpi/ic_launcher1.webp"
     },
     {
         "merged": "com.example.myapplication.app-debug-47:/drawable_ic_launcher_foreground.xml.flat",
         "source": "com.example.myapplication.app-main-49:/drawable/ic_launcher_foreground.xml"
     },
     {
-        "merged": "com.example.myapplication.app-debug-47:/xml_backup_rules.xml.flat",
-        "source": "com.example.myapplication.app-main-49:/xml/backup_rules.xml"
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-xxxhdpi_ic_launcher1.webp.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-xxxhdpi/ic_launcher1.webp"
+    },
+    {
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/drawable_img.png.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/drawable/img.png"
+    },
+    {
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/xml_data_extraction_rules.xml.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-hdpi/ic_launcher_round.webp"
     }
 ]
