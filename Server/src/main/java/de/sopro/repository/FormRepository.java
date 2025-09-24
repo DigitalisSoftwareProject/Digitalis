@@ -6,7 +6,8 @@ import de.sopro.model.Form;
 import java.util.List;
 import java.util.Optional;
 
-public interface FormRepository extends CrudRepository<Form, Integer> {
-    List<Form> findByName(String name);
+public interface FormRepository extends CrudRepository<Form, Long> {
+    Optional<Form> findByName(String name);
     //Optional<Form> findById(Integer formId);
+
 }

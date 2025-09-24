@@ -1,41 +1,33 @@
 package de.sopro.controller;
 
-import de.sopro.model.HomepageObjects;
-import de.sopro.model.User;
+import de.sopro.model.*;
 import de.sopro.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
-import de.sopro.model.Form;
-import de.sopro.model.DataObject;
-
 import java.util.ArrayList;
-import java.util.List;
+import java.util.Optional;
 
 @Controller
 public class AdminController {
 
-    /*
-     * @Autowired
-     * NotificationboxRepository notificationboxRepository;
-     * 
-     * @Autowired
-     * AdminRepository adminRepository;
-     * 
-     * @Autowired
-     * FormRepository formRepository;
-     * 
-     * @Autowired
-     * ObjectRepository objectRepository;
-     * 
-     * @Autowired
-     * UserRepository userRepository;
-     * 
-     * 
-     */
+    @Autowired
+    NotificationboxRepository notificationboxRepository;
+
+    @Autowired
+    AdminRepository adminRepository;
+
+    @Autowired
+    FormRepository formRepository;
+
+    @Autowired
+    ObjectRepository objectRepository;
+
+    @Autowired
+    UserRepository userRepository;
 
     // Returns the homepage for the admin
     @GetMapping("/admin/home")
@@ -52,21 +44,28 @@ public class AdminController {
         return "homepage";
     }
 
+    // returns the html page to configure a form
     @GetMapping("/admin/meldeformulare/konfigurieren")
-    public String configureForm(Model model) {
+        public String configureForm(Model model) {
         return "create-form";
     }
 
-    /*
-     * @PostMapping("/admin/meldeformulare/new")
-     * public String releaseForm(Model model){
-     * return ""
-     * }
-     */
+    // admin sends his new configured form to the backend to save it in the DB
+    @PostMapping("/admin/meldeformulare/new")
+    public String releaseForm(@RequestBody Form form, Model model){
+        try {
+            formRepository.save(form);
+            return "redirect:/admin/home";
+        } catch (Exception e) {
+            model.addAttribute("error", "Formular konnte nicht gespeichert werden");
+            return "error";
+        }
+    }
 
-    // Returns a list of all forms to choose one for objectrelease
+    // Returns a list of all forms to choose one for object release
     @GetMapping("/admin/objektfreigabe")
     public String allForms(Model model) {
+        //model.addAttribute("items",formRepository.findAll());
         // Example data for the web frontend to test html
         List<HomepageObjects> homepageObjectsList = new ArrayList<>();
         homepageObjectsList.add(new HomepageObjects("/testlink1", "Formular 1"));
@@ -76,16 +75,27 @@ public class AdminController {
         return "list";
     }
 
-    /*
-     * Funktioniert noch nicht, da Repository noch fehlerhaft
-     * // Get page with all notifications for the admin
-     * 
-     * @GetMapping("/admin/{userID}/postfach")
-     * public String adminNotificationBox(@RequestParam Long userID, Model model) {
-     * model.addAttribute(notificationboxRepository.findById(userID));
-     * return "inbox";
-     * }
-     */
+    // Get page with all notifications for the admin
+    @GetMapping("/admin/postfach")
+    public String adminNotificationBox(Authentication authentication, Model model) {
+        String username = authentication.getName();
+        Optional<Admin> maybeAdmin = adminRepository.findByUsername(username);
+        if (maybeAdmin.isPresent()){
+            Admin admin = maybeAdmin.get();
+            Optional<List<UserNotification>> maybeNotifications = notificationboxRepository.findByGeneralUser(admin);
+            if (maybeNotifications.isPresent()){
+                List<UserNotification> notifications = maybeNotifications.get();
+                model.addAttribute("notifications", notifications);
+                return "inbox";
+            } else {
+                model.addAttribute("notifications", "Es gibt keine Nachrichten");
+                return "inbox";
+            }
+        } else {
+            model.addAttribute("error", "Es gab Probleme mit dem Admin Token");
+            return "error";
+        }
+    }
 
     // Get page for importing a form
     @GetMapping("/admin/meldeformulare/import")
@@ -118,32 +128,55 @@ public class AdminController {
      * return xmlFile;
      * }
      * 
-     * 
-     * Funktioniert noch nicht, da Repository noch fehlerhaft
-     * // Changes the status of an object
-     * 
-     * @PutMapping("/admin/objekt/status-ändern/{objektID}")
-     * public String changeObjectStatus(@RequestParam Long objektID, @RequestParam
-     * String status, Model model) {
-     * objectRepository.changeStatus(objektID, status);
-     * return "homepage";
-     * }
-     * 
-     * Funktioniert noch nicht, da Repository noch fehlerhaft
-     * // delete Object from Database
-     * 
-     * @PutMapping("/admin/objekt/loeschen/{objektID}")
-     * public String removeObject(@RequestParam Long objektID, Model model) {
-     * objectRepository.deleteById(objektID);
-     * return "homepage";
-     * }
      */
+
+     // Changes the status of an object
+     @PutMapping("/admin/objekt/status-ändern/{objektID}")
+     public String changeObjectStatus(@PathVariable Long objektID, @RequestParam Status status, Model model) {
+         try {
+             Optional<DataObject> maybeObject = objectRepository.findById(objektID);
+             if (maybeObject.isPresent()) {
+                 DataObject object = maybeObject.get();
+                 object.setStatus(status);
+                 objectRepository.save(object);
+                 return "redirect:/admin/home";
+             } else {
+                 model.addAttribute("error", "Gemeldetes Objekt konnte nicht gefunden werden");
+                 return "error";
+             }
+         } catch (Exception e) {
+             model.addAttribute("error", "Statusänderung ist fehlgeschlagen");
+             return "error";
+         }
+     }
+
+     // delete Object from Database
+     @PutMapping("/admin/objekt/loeschen/{objektID}")
+     public String removeObject(@PathVariable Long objektID, Model model) {
+         try {
+             objectRepository.deleteByObjectID(objektID);
+             return "redirect:/admin/home";
+         } catch (Exception e){
+             model.addAttribute("error", e.getMessage());
+             return "error";
+         }
+     }
 
     // Returns the structure of an already saved form
     @GetMapping("/admin/meldeformulare/struktur/{name}")
-    public String showForm(@RequestParam String name, Model model) {
-        // model.addAttribute("formvalues", formRepository.findByName(name));
-        // example data for the web frontend to test
+    public String showForm(@PathVariable String name, Model model) {
+         /*
+         Optional<Form> maybeForm = formRepository.findByName(name);
+         if (maybeForm.isPresent()){
+             Form form = maybeForm.get();
+             model.addAttribute("form", form);
+             return "overview";
+         } else {
+             model.addAttribute("error", "Model konnte nicht gefunden werden");
+             return "error";
+         }
+         */
+         // example data for the web frontend to test
         List<String> attributeNames = new ArrayList<>();
         attributeNames.add("Erstes Attribut");
         attributeNames.add("Zweites Attribut");
@@ -170,16 +203,16 @@ public class AdminController {
         return "create-user";
     }
 
-    /*
-     * Funktioniert noch nicht, da Repository noch fehlerhaft
-     * // Saves the user in the DB, if user doesn't already exist
-     * 
-     * @PostMapping("/admin/user-anlegen")
-     * public String createAccountPost(@RequestBody User user, Model model) {
-     * if (userRepository.findById(user.getUserId()).isEmpty()) {
-     * userRepository.save(user);
-     * }
-     * return "homepage";
-     * }
-     */
+    // Saves the user in the DB, if user doesn't already exist
+    @PostMapping("/admin/user-anlegen")
+    public String createAccountPost(@RequestBody User user, Model model) {
+         Optional<User> maybeUser = userRepository.findByUserId(user.getUserId());
+         if (maybeUser.isEmpty()) {
+             userRepository.save(user);
+             return "redirect:/admin/home";
+         } else {
+             model.addAttribute("error", "User existiert bereits");
+             return "error";
+         }
+     }
 }

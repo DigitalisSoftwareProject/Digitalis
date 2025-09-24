@@ -24,6 +24,7 @@ import jakarta.persistence.OneToMany;
 @Getter
 @Setter
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "user_type", discriminatorType = DiscriminatorType.STRING)
 /*
  * All attributes (including those from the subclasses) are stored in one table.
  * Distinction is made using a discriminator column, which additionally

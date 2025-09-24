@@ -60,9 +60,4 @@ public class Trigger {
     @JsonBackReference("attribute-trigger") // is a pair with attribute
     @JacksonXmlProperty(localName = "attribute")
     private Attribute attribute;
-
-    public Trigger() {
-
-    }
-
 }

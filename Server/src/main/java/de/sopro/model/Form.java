@@ -73,4 +73,8 @@ public class Form {
     public Form() {
 
     }
+
+    public @NotBlank String getName() {
+        return name;
+    }
 }
