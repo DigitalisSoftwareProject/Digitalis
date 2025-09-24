@@ -8,7 +8,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.List;
-import jakarta.persistence.DiscriminatorValue;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
+import de.sopro.model.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -39,10 +42,6 @@ public class User extends GeneralUser {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
 
     private List<DataObject> dataObjects = new ArrayList<>(); // the list can not be null.
-
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-
-    private List<UserNotification> userNotifications = new ArrayList<>();
 
     // Default
     public User() {
