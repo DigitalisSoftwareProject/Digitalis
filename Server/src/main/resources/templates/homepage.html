@@ -12,8 +12,13 @@
 <body>
     <h1>Herzlich Willkommen bei Digitalis!</h1>
     <h2>Wobei können wir Sie heute unterstützen?</h2>
-
-
+    <div th:each="item : ${items}" class="container-list">
+        <div class="container">
+            <a th:href="${item.link}" th:text="${item.name}">
+                Hier sollte ein Container stehen
+            </a>
+        </div>
+    </div>
     <div class="menu">
         <a href="./postfach" class=".inbox">Postfach</a>
         <a href="../login">Ausloggen</a>

@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Optional;
+import de.sopro.service.XMLFormat;
+import org.springframework.http.*;
 
 @Controller
 public class AdminController {
@@ -46,13 +48,13 @@ public class AdminController {
 
     // returns the html page to configure a form
     @GetMapping("/admin/meldeformulare/konfigurieren")
-        public String configureForm(Model model) {
+    public String configureForm(Model model) {
         return "create-form";
     }
 
     // admin sends his new configured form to the backend to save it in the DB
     @PostMapping("/admin/meldeformulare/new")
-    public String releaseForm(@RequestBody Form form, Model model){
+    public String releaseForm(@RequestBody Form form, Model model) {
         try {
             formRepository.save(form);
             return "redirect:/admin/home";
@@ -65,7 +67,7 @@ public class AdminController {
     // Returns a list of all forms to choose one for object release
     @GetMapping("/admin/objektfreigabe")
     public String allForms(Model model) {
-        //model.addAttribute("items",formRepository.findAll());
+        // model.addAttribute("items",formRepository.findAll());
         // Example data for the web frontend to test html
         List<HomepageObjects> homepageObjectsList = new ArrayList<>();
         homepageObjectsList.add(new HomepageObjects("/testlink1", "Formular 1"));
@@ -80,16 +82,16 @@ public class AdminController {
     public String adminNotificationBox(Authentication authentication, Model model) {
         String username = authentication.getName();
         Optional<Admin> maybeAdmin = adminRepository.findByUsername(username);
-        if (maybeAdmin.isPresent()){
+        if (maybeAdmin.isPresent()) {
             Admin admin = maybeAdmin.get();
             Optional<List<UserNotification>> maybeNotifications = notificationboxRepository.findByGeneralUser(admin);
-            if (maybeNotifications.isPresent()){
+            if (maybeNotifications.isPresent()) {
                 List<UserNotification> notifications = maybeNotifications.get();
                 model.addAttribute("notifications", notifications);
-                return "inbox";
+                return "overview";
             } else {
                 model.addAttribute("notifications", "Es gibt keine Nachrichten");
-                return "inbox";
+                return "overview";
             }
         } else {
             model.addAttribute("error", "Es gab Probleme mit dem Admin Token");
@@ -102,6 +104,9 @@ public class AdminController {
     public String formImportGet(Model model) {
         return "import-form";
     }
+    /*
+    // XML-Stuff
+    public
 
     /*
      * Fehlende Implementierung der XMLFormat Klasse
@@ -129,54 +134,53 @@ public class AdminController {
      * }
      * 
      */
+    // Changes the status of an object
+    @PutMapping("/admin/objekt/status-ändern/{objektID}") public String changeObjectStatus(@PathVariable Long objektID,
+            @RequestParam Status status, Model model) {
+        try {
+            Optional<DataObject> maybeObject = objectRepository.findById(objektID);
+            if (maybeObject.isPresent()) {
+                DataObject object = maybeObject.get();
+                object.setStatus(status);
+                objectRepository.save(object);
+                return "redirect:/admin/home";
+            } else {
+                model.addAttribute("error", "Gemeldetes Objekt konnte nicht gefunden werden");
+                return "error";
+            }
+        } catch (Exception e) {
+            model.addAttribute("error", "Statusänderung ist fehlgeschlagen");
+            return "error";
+        }
+    }
 
-     // Changes the status of an object
-     @PutMapping("/admin/objekt/status-ändern/{objektID}")
-     public String changeObjectStatus(@PathVariable Long objektID, @RequestParam Status status, Model model) {
-         try {
-             Optional<DataObject> maybeObject = objectRepository.findById(objektID);
-             if (maybeObject.isPresent()) {
-                 DataObject object = maybeObject.get();
-                 object.setStatus(status);
-                 objectRepository.save(object);
-                 return "redirect:/admin/home";
-             } else {
-                 model.addAttribute("error", "Gemeldetes Objekt konnte nicht gefunden werden");
-                 return "error";
-             }
-         } catch (Exception e) {
-             model.addAttribute("error", "Statusänderung ist fehlgeschlagen");
-             return "error";
-         }
-     }
-
-     // delete Object from Database
-     @PutMapping("/admin/objekt/loeschen/{objektID}")
-     public String removeObject(@PathVariable Long objektID, Model model) {
-         try {
-             objectRepository.deleteByObjectID(objektID);
-             return "redirect:/admin/home";
-         } catch (Exception e){
-             model.addAttribute("error", e.getMessage());
-             return "error";
-         }
-     }
+    // delete Object from Database
+    @PutMapping("/admin/objekt/loeschen/{objektID}")
+    public String removeObject(@PathVariable Long objektID, Model model) {
+        try {
+            objectRepository.deleteByObjectID(objektID);
+            return "redirect:/admin/home";
+        } catch (Exception e) {
+            model.addAttribute("error", e.getMessage());
+            return "error";
+        }
+    }
 
     // Returns the structure of an already saved form
     @GetMapping("/admin/meldeformulare/struktur/{name}")
     public String showForm(@PathVariable String name, Model model) {
-         /*
-         Optional<Form> maybeForm = formRepository.findByName(name);
-         if (maybeForm.isPresent()){
-             Form form = maybeForm.get();
-             model.addAttribute("form", form);
-             return "overview";
-         } else {
-             model.addAttribute("error", "Model konnte nicht gefunden werden");
-             return "error";
-         }
+        /*
+         * Optional<Form> maybeForm = formRepository.findByName(name);
+         * if (maybeForm.isPresent()){
+         * Form form = maybeForm.get();
+         * model.addAttribute("form", form);
+         * return "overview";
+         * } else {
+         * model.addAttribute("error", "Model konnte nicht gefunden werden");
+         * return "error";
+         * }
          */
-         // example data for the web frontend to test
+        // example data for the web frontend to test
         List<String> attributeNames = new ArrayList<>();
         attributeNames.add("Erstes Attribut");
         attributeNames.add("Zweites Attribut");
@@ -206,13 +210,13 @@ public class AdminController {
     // Saves the user in the DB, if user doesn't already exist
     @PostMapping("/admin/user-anlegen")
     public String createAccountPost(@RequestBody User user, Model model) {
-         Optional<User> maybeUser = userRepository.findByUserId(user.getUserId());
-         if (maybeUser.isEmpty()) {
-             userRepository.save(user);
-             return "redirect:/admin/home";
-         } else {
-             model.addAttribute("error", "User existiert bereits");
-             return "error";
-         }
-     }
+        Optional<User> maybeUser = userRepository.findByUserId(user.getUserId());
+        if (maybeUser.isEmpty()) {
+            userRepository.save(user);
+            return "redirect:/admin/home";
+        } else {
+            model.addAttribute("error", "User existiert bereits");
+            return "error";
+        }
+    }
 }
