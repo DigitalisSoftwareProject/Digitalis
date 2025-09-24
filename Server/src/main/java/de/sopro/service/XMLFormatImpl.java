@@ -23,16 +23,18 @@ public class XMLFormatImpl implements XMLFormat {
 
     @Override
     @Transactional(readOnly = true)
-    // Export
-    public String createXml(Long formId) {
+    // Form exported from DB
+    public String createXML(Long formId) {
         Form form = formRepository.findById(formId)
                 .orElseThrow(() -> new IllegalArgumentException("Form not found: " + formId));
 
-        // Evtl unnötig
-        if (form.getAttributes() != null)
-            form.getAttributes().size(); // PROBLEM GETTER Fehlt
+        /*
+         * Evtl unnötig da eigtl kein lazyloading
+         * if (form.getAttributes() != null)
+         * form.getAttributes().size(); // PROBLEM GETTER Fehlt
+         */
 
-        // delivers XML-String
+        // Form converted to XML-String
         try {
             return xmlMapper.writeValueAsString(form);
         } catch (Exception e) {
@@ -43,14 +45,14 @@ public class XMLFormatImpl implements XMLFormat {
     @Override
     // Import
     public Form saveForm(String xml) {
-        // XML->Java
+        // XML converted to JavaObject
         try {
             Form form = xmlMapper.readValue(xml, Form.class);
-            // relationships needs to be implemented/restored
+            // relationships needs to be implemented/restored (bidirectional)
             if (form.getAttributes() != null) {
                 form.getAttributes().forEach(a -> a.setForm(form));
             }
-            // saves the import-form
+            // saves the import-form in DB
             return formRepository.save(form);
         } catch (Exception e) {
             throw new IllegalArgumentException("XML import failed", e);
