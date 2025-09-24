@@ -52,7 +52,7 @@ fun ShowDataObjectsScreen(
     modifier: Modifier = Modifier,
     vm: ShowDataObjectsViewModel = viewModel(factory = ShowDataObjectsViewModel.Factory)
 ) {
-
+    //synchronize dataObjects on start
     LaunchedEffect(Unit) {
         vm.synchronizeDataObjects()
     }

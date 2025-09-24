@@ -16,6 +16,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -41,14 +42,21 @@ fun DataObjectDetailScreen(
     navigateBack: () -> Unit,
     vm: DataObjectDetailViewModel = viewModel(factory = DataObjectDetailViewModel.createFactory(dataObjectId))
 ) {
+    //synchronize dataObjects on start
+    LaunchedEffect(Unit) {
+        vm.synchronizeDataObjects()
+    }
+
     val uiState by if (LocalInspectionMode.current) {
         vm.uiState.collectAsState()
     } else {
         vm.uiState.collectAsStateWithLifecycle()
     }
 
+    //get the currently needed DataObjecz
     val dataObject = uiState.dataObjects.find { it.dataObjectId == dataObjectId }
 
+    //check if the Object Exists
     if (dataObject != null) {
         DataObjectDetailContent(
             dataObject = dataObject,
@@ -56,6 +64,7 @@ fun DataObjectDetailScreen(
             modifier = modifier
         )
     } else {
+        //does not exist
         Column(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.Center,
