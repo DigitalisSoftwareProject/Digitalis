@@ -5,6 +5,10 @@ import de.sopro.repository.FormRepository;
 import de.sopro.repository.NotificationboxRepository;
 import de.sopro.repository.ObjectRepository;
 import de.sopro.repository.UserRepository;
+import de.sopro.security.JwtUtil;
+import java.util.Map;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
@@ -43,6 +47,33 @@ public class UserRestController {
   }
    */
 
+     //Braucht man anscheinend wegen Security Klassen nicht 
+    //   -> aber das gilt nur für Web-Formulare nicht für Mobile-APPS mit JWT.
+
+    // User sends his login data to the backend and it returns the homepage
+    //sends a JSON-response with TOKEN ,no html.
+    @PostMapping("/api/login")
+    public Map<String, String> loginUser(@RequestBody GeneralUser request) {
+
+        // Suche User in der Datenbank nach Username
+        Optional<User> optionalUser = userRepository.findByUsername(request.getUsername());
+
+        if (optionalUser.isPresent()) {
+            User user = optionalUser.get();
+
+            // Passwort prüfen (BCryptPasswordEncoder)
+            if (passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+
+                // JWT generieren
+                String token = JwtUtil.generateToken(user);
+
+                // Token als JSON zurückgeben
+                return Map.of("token", token);
+            }
+        }
+        throw new RuntimeException("Invalid username or password");
+    }
+
   // Returns a list of all forms for the app
   @GetMapping("/api/user/meldeformulare")
   public ResponseEntity<List<Form>> listOfForms() {
@@ -62,7 +93,7 @@ public class UserRestController {
     }
   }
 
-  // User sends object and backend saves
+    // User sends object and backend saves
   @PostMapping("/user/meldeformulare/{name}")
   public String sendObject(@RequestBody DataObject dataObject, @PathVariable String name) {
     try {
