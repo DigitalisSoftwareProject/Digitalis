@@ -18,36 +18,32 @@ import java.util.List;
 
 @Controller
 public class UserController {
-
-    /*
-     * @Autowired
-     * FormRepository formRepository;
-     * 
-     * @Autowired
-     * ObjectRepository objectRepository;
-     * 
-     * @Autowired
-     * NotificationboxRepository notificationboxRepository;
-     * 
-     * @Autowired
-     * UserRepository userRepository;
-     * 
-     * // Returns the homepage of the user
-     * 
-     * @GetMapping("/user/home")
-     * public String userHomepage(Model model) {
-     * return "homepage";
-     * }
-     * 
-     * // Returns a list of all forms
-     * 
-     * @GetMapping("/user/meldeformulare")
-     * public String listForm(Model model) {
-     * model.addAttribute("forms", formRepository.findAll());
-     * return "list";
-     * }
-     */
-
+ 
+    @Autowired
+    FormRepository formRepository;
+     
+    @Autowired
+    ObjectRepository objectRepository;
+    
+    @Autowired
+    NotificationboxRepository notificationboxRepository;
+    
+    @Autowired
+    UserRepository userRepository;
+    
+     // Returns the homepage of the user
+     @GetMapping("/user/home")
+     public String userHomepage(Model model) {
+         return "homepage";
+     }
+      
+     // Returns a list of all forms
+     @GetMapping("/user/meldeformulare")
+     public String listForm(Model model) {
+        model.addAttribute("forms", formRepository.findAll());
+        return "list";
+     }
+    
     // Returns the page to fill a specific form
     @GetMapping("/user/meldeformulare/{name}")
     public String fillForm(@RequestParam String name, Model model) {
@@ -160,16 +156,18 @@ public class UserController {
      * }
      * 
      */
+
+     /* 
     // Returns the page of the user settings
     @GetMapping("/user/einstellungen")
     public String userSettingsGet(@RequestBody User user, Model model) {
         // model.addAttribute("user", userRepository.findById(user.getUserId()));
         // example data for web frontend to test
         Date birthDate = new Date(2000, 01, 01);
-        ExampleUser testUser = new ExampleUser(1L, "testbenutzer", "Lorenor", "Zorro", "Teststraße 1, 12345 Testort",
+        ExampleUser testUser = new ExampleUser(1, "testbenutzer", "Lorenor", "Zorro", "Teststraße 1, 12345 Testort",
                 birthDate);
         model.addAttribute("user", testUser);
         return "settings";
     }
-
+    */
 }

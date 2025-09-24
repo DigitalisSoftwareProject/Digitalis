@@ -21,8 +21,8 @@ public class ReporterController {
     ObjectRepository objectRepository;
 
     // Returns the homepage for the reporter
-    @GetMapping("/reporter/homepage")
-    public String reporterHomepage(Model mode) {
+    @GetMapping("/reporter/home")
+    public String reporterHomepage(Model model) {
         return "homepage";
     }
 
