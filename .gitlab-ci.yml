@@ -41,6 +41,7 @@ build-docker:
     - master
 
   script:
+    - ls ~
     - ls
     - cd ./Server
     - ls
