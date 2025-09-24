@@ -17,6 +17,7 @@ dimen padding_small
 drawable ic_launcher_background
 drawable ic_launcher_foreground
 mipmap ic_launcher
+mipmap ic_launcher1
 mipmap ic_launcher_round
 string app_name
 string dataObjectDetail_title
