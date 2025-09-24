@@ -1,8 +1,6 @@
 package de.sopro.controller;
 
-import de.sopro.model.DataObject;
-import de.sopro.model.GeneralUser;
-import de.sopro.model.User;
+import de.sopro.model.*;
 import de.sopro.repository.FormRepository;
 import de.sopro.repository.NotificationboxRepository;
 import de.sopro.repository.ObjectRepository;
@@ -15,10 +13,12 @@ import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
+@RequestMapping(produces = MediaType.APPLICATION_JSON_VALUE) // Wichtig: JSON als Standard
 public class UserRestController {
 
     @Autowired
@@ -36,16 +36,14 @@ public class UserRestController {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    // Returns the user homepage for the app
-    @GetMapping("/api/user/home")
-    public String userHomepage() {
-        return "homepage";
-    }
-
     // User sends his login data to the backend and it returns a token
-    @PostMapping("/api/login")
-    public ResponseEntity<?> loginUser(@RequestBody GeneralUser request) {
+    @PostMapping(value = "/api/login", 
+                consumes = MediaType.APPLICATION_JSON_VALUE,
+                produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, Object>> loginUser(@RequestBody LoginRequest request) {
         try {
+            System.out.println("Login attempt for username: " + request.getUsername());
+            
             Optional<User> optionalUser = userRepository.findByUsername(request.getUsername());
 
             if (optionalUser.isPresent()) {
@@ -53,35 +51,103 @@ public class UserRestController {
 
                 if (passwordEncoder.matches(request.getPassword(), user.getPassword())) {
                     String token = JwtUtil.generateToken(user);
-                    return ResponseEntity.ok(Map.of("token", token, "status", "success"));
+                    
+                    Map<String, Object> response = Map.of(
+                        "token", token, 
+                        "status", "success",
+                        "message", "Login successful",
+                        "userId", user.getUserId(),
+                        "username", user.getUsername()
+                    );
+                    
+                    System.out.println("Login successful for user: " + user.getUsername());
+                    return ResponseEntity.ok()
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .body(response);
                 }
             }
 
+            Map<String, Object> errorResponse = Map.of(
+                "error", "Invalid username or password", 
+                "status", "error",
+                "message", "Authentication failed"
+            );
+            
+            System.out.println("Login failed for username: " + request.getUsername());
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("error", "Invalid username or password", "status", "error"));
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(errorResponse);
 
         } catch (Exception e) {
+            System.err.println("Login error: " + e.getMessage());
+            e.printStackTrace();
+            
+            Map<String, Object> errorResponse = Map.of(
+                "error", "Login failed: " + e.getMessage(), 
+                "status", "error",
+                "message", "Internal server error"
+            );
+            
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "Login failed: " + e.getMessage(), "status", "error"));
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(errorResponse);
         }
     }
 
+    // Returns the user homepage for the app
+    @GetMapping("/api/user/home")
+    public ResponseEntity<Map<String, Object>> userHomepage() {
+        Map<String, Object> response = Map.of(
+            "message", "Welcome to user homepage",
+            "status", "success"
+        );
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(response);
+    }
+/* 
     // Returns a list of all forms for the app
     @GetMapping("/api/user/meldeformulare")
-    public String listOfForms() {
-        return "list";
+    public ResponseEntity<Map<String, Object>> listOfForms() {
+        Map<String, Object> response = Map.of(
+            "message", "Forms list",
+            "status", "success"
+        );
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(response);
     }
+    
 
     // User sends object and backend saves it
-    @PostMapping("/user/meldeformulare/{name}")
-    public String sendObject(@RequestBody DataObject dataObject, @PathVariable String name) {
-        objectRepository.save(dataObject);
-        return "homepage";
+    @PostMapping(value = "/api/user/meldeformulare/{name}",
+                consumes = MediaType.APPLICATION_JSON_VALUE,
+                produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, Object>> sendObject(@RequestBody DataObject dataObject, @PathVariable String name) {
+        try {
+            objectRepository.save(dataObject);
+            Map<String, Object> response = Map.of(
+                "message", "Object saved successfully",
+                "status", "success"
+            );
+            return ResponseEntity.ok()
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(response);
+        } catch (Exception e) {
+            Map<String, Object> errorResponse = Map.of(
+                "error", "Failed to save object: " + e.getMessage(),
+                "status", "error"
+            );
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(errorResponse);
+        }
     }
+    */
 
-    // Returns all released objects (example JSON)
+    // Returns all released objects (proper JSON response)
     @GetMapping("/api/user/objekte/oeffentlich")
-    public String releasedObjects() {
+    public ResponseEntity<String> releasedObjects() {
         String json = """
             [
               {
@@ -120,50 +186,8 @@ public class UserRestController {
               }
             ]
         """;
-        return json;
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(json);
     }
-
-    // Returns the login page for the app
-    @GetMapping("/api/login")
-    public String loginMask() {
-        return "login";
-    }
-
-    /*
-    // Returns the register page for the app
-    @GetMapping("/api/registrieren")
-    public String registerMask() {
-        return "register";
-    }
-
-    @PostMapping("/api/registrieren")
-    public String registerUser() {
-        return "homepage";
-    }
-
-    @GetMapping("/api/user/objekt/{objektID}/revision")
-    public String fillRevision(@PathVariable Long objektID) {
-        // model.addAttribute("object", objectRepository.findById(objektID));
-        return "user-form";
-    }
-
-    @PutMapping("/user/objekt/revision/{objektID}")
-    public String sendRevision(@RequestBody DataObject dataObject, @PathVariable Long objektID) {
-        objectRepository.deleteById(objektID);
-        objectRepository.save(dataObject);
-        return "user-form";
-    }
-
-    @GetMapping("/api/user/settings")
-    public String userSettingsGet(@RequestBody User user) {
-        // model.addAttribute("user", userRepository.findById(user.getUserId()));
-        return "settings";
-    }
-
-    @PostMapping("/user/settings")
-    public String userSettingsPost() {
-        return "settings";
-    }
-    */
-
 }

@@ -13,6 +13,7 @@ import org.springframework.security.web.authentication.SimpleUrlAuthenticationSu
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.http.HttpMethod;
 
 // Für HTTP Request/Response:
 import jakarta.servlet.http.HttpServletRequest;
@@ -28,59 +29,65 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            // CSRF komplett für API deaktivieren
-            .csrf(csrf -> csrf
-                .ignoringRequestMatchers("/api/**", "/h2-console/**")
-            )
-                
-            // Session-Management: API sollte stateless sein, Web braucht Sessions
-            .sessionManagement(session -> session
-                .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
-            )
-                
-            // Authorize requests
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**", "/h2-console/**"))
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests((requests) -> requests
-                // Öffentlicher Zugang für API Login und Register
-                .requestMatchers("/api/login", "/api/registrieren").permitAll()
-                
-                // Alle anderen API Endpunkte brauchen JWT Authentication
+                // API-Endpunkte: Nur POST-Anfragen für Login/Register, Rest ist geschützt
+                .requestMatchers(HttpMethod.POST, "/api/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/registrieren").permitAll() // Benennung des API-Endpunkts korrigieren
                 .requestMatchers("/api/**").authenticated()
-                
-                // Web-Interface: Allow public access to login, register, CSS and H2 console
+
+                // Web-Interface:
                 .requestMatchers("/", "/login", "/register", "/css/**", "/h2-console/**").permitAll()
-                
-                // Web-Interface: authenticated access
                 .requestMatchers("/home").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/reporter/**").hasRole("REPORTER")
                 .requestMatchers("/user/**").hasRole("USER")
-                
-                // Any other request requires authentication
+
                 .anyRequest().authenticated()
             )
-            
-            // Form-Login nur für Web-Interface anwenden, nicht für API
             .formLogin((form) -> form
                 .loginPage("/login")
                 .successHandler(authenticationSuccessHandler())
                 .permitAll()
             )
-            
-            // Configure logout
             .logout((logout) -> logout
                 .logoutSuccessUrl("/login?logout")
                 .permitAll()
             )
-            
-            // JWT Filter vor UsernamePasswordAuthenticationFilter hinzufügen
             .addFilterBefore(jwtAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class)
-            
-            // Headers für H2 Console
-            .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.sameOrigin()));
+            .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.sameOrigin()))
+            .exceptionHandling(exceptions -> exceptions
+                .authenticationEntryPoint((request, response, authException) -> {
+                    String requestPath = request.getRequestURI();
+                    if (requestPath.startsWith("/api/")) {
+                        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                        response.setContentType("application/json;charset=UTF-8");
+                        response.getWriter().write(
+                            "{\"error\":\"Unauthorized\",\"status\":\"error\",\"message\":\"Authentication required\"}"
+                        );
+                    } else {
+                        response.sendRedirect("/login");
+                    }
+                })
+                .accessDeniedHandler((request, response, accessDeniedException) -> {
+                    String requestPath = request.getRequestURI();
+                    if (requestPath.startsWith("/api/")) {
+                        response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                        response.setContentType("application/json;charset=UTF-8");
+                        response.getWriter().write(
+                            "{\"error\":\"Access Denied\",\"status\":\"error\",\"message\":\"Insufficient permissions\"}"
+                        );
+                    } else {
+                        response.sendRedirect("/login?denied");
+                    }
+                })
+            );
 
         return http.build();
     }
-
+                
+                
     @Bean
     public AuthenticationSuccessHandler authenticationSuccessHandler() {
         return new SimpleUrlAuthenticationSuccessHandler() {

@@ -11,7 +11,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@DiscriminatorValue("REPORTER")
+@DiscriminatorValue("Reporter")
 public class Reporter extends GeneralUser {
 
     @NotNull
