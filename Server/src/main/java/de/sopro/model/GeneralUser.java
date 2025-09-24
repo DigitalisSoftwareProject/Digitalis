@@ -1,6 +1,6 @@
 package de.sopro.model;
 
-import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -12,11 +12,13 @@ import lombok.Setter;
 
 //Additional Imports:
 import java.io.Serializable; //Allows to temporarily store entities
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size; //specifies the size, (min/max)
 import jakarta.persistence.InheritanceType; //to define how our entities are mapped in the database
-import jakarta.persistence.DiscriminatorType;
-
+import jakarta.persistence.OneToMany;
 
 @Entity
 @Getter
@@ -70,4 +72,7 @@ public abstract class GeneralUser implements Serializable {
     public @NotBlank @Size(min = 6) String getPassword() {
         return password;
     }
+
+    @OneToMany(mappedBy = "generalUser", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<UserNotification> UserNotifications = new ArrayList<>();
 }

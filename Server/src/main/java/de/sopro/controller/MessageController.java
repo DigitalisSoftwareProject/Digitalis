@@ -9,11 +9,10 @@ import de.sopro.model.UserNotification;
 
 @Controller
 public class MessageController {
-
     /*
-     * @PostMapping("/sendeNachricht")
-     * public String sendMessage(Model model){
-     * return
-     * }
+    @PostMapping("/sendeNachricht")
+    public String sendMessage(Model model){
+         return
+    }
      */
 }
