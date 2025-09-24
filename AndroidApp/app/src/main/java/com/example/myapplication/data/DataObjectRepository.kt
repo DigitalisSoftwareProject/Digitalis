@@ -1,14 +1,12 @@
 package com.example.myapplication.data
+import android.content.ContentValues.TAG
+import android.util.Log
 import kotlinx.coroutines.flow.Flow
 
 import com.example.myapplication.persistence.dao.DataObjectDao
 import com.example.myapplication.network.api.DataObjectService
-import com.example.myapplication.model.Attribute
 import com.example.myapplication.model.DataObject
-import com.example.myapplication.model.Form
 import kotlinx.coroutines.flow.flowOf
-import com.example.myapplication.model.ValueType
-import com.example.myapplication.model.toValueType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -34,29 +32,25 @@ class DefaultDataObjectRepository(
     //
     override suspend fun syncAll() {
         withContext(Dispatchers.IO) {
-            //finde alle DatenObjekte die ein Update brauchen
-            val pending = DataObjectDao.findPendingUpdates()
-            pending.forEach { dataObject ->
-                //update alle DatenObjekte die ein Update brauchen
-                DataObjectService.updateDataObject(
-                    dataObjectId = dataObject.dataObjectId,
-                    userName = dataObject.userName,
-                    form = dataObject.form,
-                    values = dataObject.values
-                )
-            }
+            try {
+                Log.d(TAG, "Syncing all data objects...")
+                val networkDataObjects = DataObjectService.getAllNetworkDataObjects()
+                Log.d(TAG, "Fetched ${networkDataObjects.size} data objects from the server.")
+
+                DataObjectDao.deleteAll()
+                DataObjectDao.insertAll(networkDataObjects)
+                Log.d(TAG, "Data objects synced successfully.")
+                } catch (e: Exception) {
+                    Log.e(TAG, "Error syncing data objects: ${e.message}", e)
+                    throw e
+                }
+
         }
-    }
-
-
-
-    companion object {
-        private const val TAG = "DefaultDataObjectRepository"
     }
 }
 
 
-
+/*
 
 //für tests, hardgecodete Objecte
 class FakeDataObjectRepository : DataObjectRepository {
@@ -107,6 +101,9 @@ class FakeDataObjectRepository : DataObjectRepository {
 
     override suspend fun syncAll() {}
 }
+
+
+ */
 
 class EmptyDataObjectRepository : DataObjectRepository {
     override fun getAllDataObjects() = flowOf(emptyList<DataObject>())

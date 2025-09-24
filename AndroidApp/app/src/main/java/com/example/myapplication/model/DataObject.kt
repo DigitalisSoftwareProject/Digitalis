@@ -8,17 +8,18 @@ import kotlinx.serialization.Transient
 
 
 
-@Serializable
+
 @Entity(tableName = "objects")
 data class DataObject (
-    @PrimaryKey val dataObjectId: Long,
+    @PrimaryKey
+    val dataObjectId: Long,
     val userName: String,
     val form: Form,
-    //liste an Pairs mit name und wert
-    //Any = belibiger Datentyp
-    val values: List<Pair<String, ValueType>>,
-    @Transient
-    val needsSyncUpdate: Boolean = false
+    val values: List<DataValue>,
 )
 
+data class DataValue(
+    val key: String,
+    val value: Any,
+)
 

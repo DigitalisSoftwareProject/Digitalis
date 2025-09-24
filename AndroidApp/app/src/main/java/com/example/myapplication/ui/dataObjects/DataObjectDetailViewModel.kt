@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
-import com.example.myapplication.data.FakeDataObjectRepository
 import com.example.myapplication.model.DataObject
 import com.example.myapplication.ui.navigation.AppDestination
 
@@ -48,8 +47,8 @@ class DataObjectDetailViewModel(
                     val savedStateHandle = SavedStateHandle().apply {
                         set(AppDestination.DataObjectDetailDestination.ARG_ID, dataObjectId)
                     }
-                    //val repository = com.example.myapplication.data.FakeDataObjectRepository()
-                    val repository = com.example.myapplication.data.DataObjectRepository()
+
+                    val repository = com.example.myapplication.data.EmptyDataObjectRepository()
                     return DataObjectDetailViewModel(savedStateHandle, repository) as T
                 }
             }

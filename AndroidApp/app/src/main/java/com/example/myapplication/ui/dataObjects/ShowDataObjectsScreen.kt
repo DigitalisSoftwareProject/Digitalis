@@ -42,6 +42,7 @@ import com.example.myapplication.ui.navigation.navigateTopLevel
 
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.LaunchedEffect
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -51,6 +52,11 @@ fun ShowDataObjectsScreen(
     modifier: Modifier = Modifier,
     vm: ShowDataObjectsViewModel = viewModel(factory = ShowDataObjectsViewModel.Factory)
 ) {
+
+    LaunchedEffect(Unit) {
+        vm.synchronizeDataObjects()
+    }
+
     val uiState by if (LocalInspectionMode.current) {
         vm.uiState.collectAsState()
     } else {
@@ -59,7 +65,9 @@ fun ShowDataObjectsScreen(
 
     Scaffold(
         floatingActionButton = {
-            FloatingActionButton(onClick = {vm.synchronizeDataObjects()}) { Icon(Icons.Default.Refresh, null) }
+            FloatingActionButton(onClick = {vm.synchronizeDataObjects()}) {
+                Icon(Icons.Default.Refresh, null)
+            }
         }
     ) { innerPadding ->
         ShowDataObjectsContent(

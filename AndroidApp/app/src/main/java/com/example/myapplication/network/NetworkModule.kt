@@ -3,6 +3,7 @@ package com.example.myapplication.network
 import android.content.Context
 import com.example.myapplication.data.TokenManager
 import com.example.myapplication.network.api.AuthService
+import com.example.myapplication.network.api.DataObjectService
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -40,4 +41,9 @@ object NetworkModule {
     fun provideAuthService(retrofit: Retrofit): AuthService {
         return retrofit.create(AuthService::class.java)
     }
+
+    fun provideDataObjectService(retrofit: Retrofit): DataObjectService {
+        return retrofit.create(DataObjectService::class.java)
+    }
 }
+

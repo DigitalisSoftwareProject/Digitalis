@@ -30,6 +30,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 import com.example.myapplication.R
 import com.example.myapplication.model.DataObject
+import com.example.myapplication.model.DataValue
 import com.example.myapplication.model.ValueType
 
 @Composable
@@ -142,7 +143,7 @@ private fun DataObjectDetailContent(
 
 @Composable
 private fun ValueItem(
-    valueItem: Pair<String, ValueType>,
+    valueItem: DataValue,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -156,20 +157,13 @@ private fun ValueItem(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = valueItem.first,
+                text = valueItem.key,
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.weight(1f)
             )
             Spacer(Modifier.width(16.dp))
             Text(
-                text = when (val value = valueItem.second) {
-                    is ValueType.StringValue -> value.value
-                    is ValueType.IntValue -> value.value.toString()
-                    is ValueType.DoubleValue -> value.value.toString()
-                    is ValueType.DateValue -> value.value.toString()
-                    is ValueType.ObjectValue -> value.value.toString()
-                    else -> value.toString()
-                },
+                text = valueItem.value.toString(),
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.End
