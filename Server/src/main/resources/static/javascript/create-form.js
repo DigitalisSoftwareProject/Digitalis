@@ -150,3 +150,49 @@ document.getElementById("save-trigger").addEventListener("click", (e) => {
 
     closePopup()
 });
+
+
+function submitForm() {
+    // get all values
+    const formName = document.getElementById("meldeformular-name").value
+    const attributes = []
+
+    for (i of rowIndexes) {
+        // collect all values
+        const nameField = document.getElementById(`name${i}`).value
+        const dataType = document.getElementById(`datatype${i}`).value
+        const required = document.getElementById(`required${i}`).value
+
+        // check if all values have been specified
+        if (nameField == "") return alert("Bitte füllen Sie alle Namensfelder aus")
+        if (dataType == "") return alert("Bitte füllen Sie alle Datentypfelder aus")
+        // required can not be empty
+
+        const attribute = {
+            "name": nameField,
+            "dataType": dataType,
+            "required": required,
+            "trigger": triggers[i]
+        }
+
+        attributes.push(attribute)
+    }
+
+    // check if the values are correct
+    if (formName == "" || !formName) return alert("Bitte geben Sie einen Namen für das Meldeformular ein")
+
+    // build the final object
+    const formObject = {
+        "name": formName,
+        "attributes": attributes
+    }
+
+    console.log(JSON.stringify(formObject));
+
+    // send POST request
+    fetch("/admin/meldeformulare/new", {
+        method: "POST",
+        body: JSON.stringify(formObject)
+    }).then(res => alert(res))
+}
+document.getElementById("submit").addEventListener("click", submitForm)
