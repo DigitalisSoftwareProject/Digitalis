@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" th:href="@{/css/overview.css}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/overview.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
+</head>
+
+<body>
+    <div class="content">
+        <h2>fd</h2>
+        <h1 id="title" th:text="${title}">Hier sollte ein Titel stehen</h1>
+        <table id="table">
+            <!-- header -->
+            <tr id="header-row">
+                <th th:each="attribute : ${attributes}" th:text="${attribute}">a</th>
+                <th th:if="${action} != 'None'">Action</th>
+            </tr>
+
+            <!-- data -->
+            <tr th:each="row : ${items}">
+                <td th:each="item : ${row}" th:text="${item}">b</td>
+
+                <!-- action -->
+                <td class="action" th:if="${action} == "></td>
+                <td class="action" th:if="${action} == delete"></td>
+                <td class="action" th:if="${action} == accept"></td>
+                <td class="action" th:if="${action} == publish"></td>
+            </tr>
+        </table>
+    </div>
+</body>
+
+</html>
