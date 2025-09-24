@@ -30,7 +30,8 @@ object NetworkModule {
 
     fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
         return Retrofit.Builder()
-            .baseUrl("http://134.245.1.240:1100")
+            //.baseUrl("http://134.245.1.240:1100")
+            .baseUrl("http://localhost:8080")
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
