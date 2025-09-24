@@ -1,5 +1,8 @@
 package de.sopro.controller;
 
+import de.sopro.model.User;
+import de.sopro.repository.*;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,19 +20,19 @@ public class HomeController {
     PasswordEncoder passwordEncoder;
 
 	@Autowired
-	AdminRepository adminRepository;
+    AdminRepository adminRepository;
 	
 	@Autowired
-	UserRepository userRepository;
+    UserRepository userRepository;
 	
 	@Autowired
-	ReporterRepository reporterRepository;
+    ReporterRepository reporterRepository;
 	 
 	@Autowired
-	ObjectRepository objectRepository;
+    ObjectRepository objectRepository;
 	
 	@Autowired
-	FormRepository formRepository;
+    FormRepository formRepository;
 	
 	@Autowired
 	NotificationboxRepository notificationRepository;

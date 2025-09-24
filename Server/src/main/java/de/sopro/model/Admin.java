@@ -4,12 +4,12 @@ import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 
 @Entity
-
-public class Admin extends Reporter {
+//@DiscriminatorValue("Admin")
+public class Admin extends GeneralUser {
 
     // Default
-    public Admin() {
-
+    public Admin(String username, String password) {
+        super(username, password);
     }
 
 }
