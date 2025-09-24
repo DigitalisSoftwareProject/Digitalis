@@ -106,6 +106,7 @@ int drawable ic_call_decline_low 0x7f040006
 int drawable ic_launcher_background 0x7f040007
 int drawable ic_launcher_foreground 0x7f040008
 int drawable img 0x7f040009
+int drawable login_bild 0x7f040017
 int drawable notification_action_background 0x7f04000a
 int drawable notification_bg 0x7f04000b
 int drawable notification_bg_low 0x7f04000c

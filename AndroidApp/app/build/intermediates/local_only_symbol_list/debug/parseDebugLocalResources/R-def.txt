@@ -18,6 +18,7 @@ drawable blume
 drawable ic_launcher_background
 drawable ic_launcher_foreground
 drawable img
+drawable login_bild
 mipmap ic_launcher
 mipmap ic_launcher1
 mipmap ic_launcher_round
