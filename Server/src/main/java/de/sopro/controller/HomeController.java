@@ -19,7 +19,6 @@ public class HomeController {
     @Autowired
     PasswordEncoder passwordEncoder;
 
-<<<<<<< HEAD
     @Autowired
     AdminRepository adminRepository;
 
@@ -37,26 +36,6 @@ public class HomeController {
 
     @Autowired
     NotificationboxRepository notificationRepository;
-=======
-	@Autowired
-    AdminRepository adminRepository;
-	
-	@Autowired
-    UserRepository userRepository;
-	
-	@Autowired
-    ReporterRepository reporterRepository;
-	 
-	@Autowired
-    ObjectRepository objectRepository;
-	
-	@Autowired
-    FormRepository formRepository;
-	
-	@Autowired
-	NotificationboxRepository notificationRepository;
-	
->>>>>>> ab3ab67b77af92e882d1b0fca3a7ce0c53854d6b
 
     @GetMapping("/")
     public String showHome(Model model) {
