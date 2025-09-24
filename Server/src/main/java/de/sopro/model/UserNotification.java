@@ -46,6 +46,7 @@ public class UserNotification {
     private DataObject dataObject;
 
     // Default
+
     public UserNotification() {
 
     }
