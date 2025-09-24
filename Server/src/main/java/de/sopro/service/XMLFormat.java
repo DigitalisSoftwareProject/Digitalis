@@ -3,9 +3,10 @@ package de.sopro.service;
 import de.sopro.model.Form;
 
 public interface XMLFormat {
-    String createXML(Long formId);// EXPORT: DB to XML
+    // EXPORT: DB to XML
+    String createXML(Long formId);
 
-    Form saveForm(String xml);// IMPORT: XML to DB
+    // IMPORT: XML to DB
+    Form saveForm(String xml);
 
-    // Pause
 }
