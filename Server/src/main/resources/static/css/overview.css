@@ -1,6 +1,16 @@
+div.content {
+    border: 1px solid lime;
+    display: grid;
+    justify-content: center;
+    gap: 1rem;
+}
+
+div.content>* {
+    /* width: fit-content; */
+}
+
 table#table {
     border: 1px solid black;
-    /* padding: 0.5rem; */
     border-radius: 0.3rem;
     border-collapse: separate;
     border-spacing: 0;
