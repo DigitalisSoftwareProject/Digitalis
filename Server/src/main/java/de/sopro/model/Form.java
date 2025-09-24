@@ -85,4 +85,8 @@ public class Form {
     public void setDescription(@NotBlank String description) {
         this.description = description;
     }
+
+    public List<Attribute> getAttributes() {
+        return attributes;
+    }
 }

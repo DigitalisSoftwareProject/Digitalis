@@ -67,4 +67,7 @@ public class Attribute {
 
     }
 
+    public void setForm(Form form) {
+        this.form = form;
+    }
 }

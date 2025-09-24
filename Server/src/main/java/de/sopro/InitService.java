@@ -54,7 +54,7 @@ public class InitService {
             adminRepository.save(admin);
             System.out.println("Admin  erstellt");
         }
-
+        /*
         if (!userRepository.existsByUsername("lisa")) {
             Date birthdate1 = (Date) new SimpleDateFormat("dd.MM.yyyy").parse("15.08.1998");
             userRepository.save(new User(2L,
@@ -78,7 +78,7 @@ public class InitService {
                     "Bergstraße 7"));
             System.out.println("User 'user' erstellt");
         }
-
+         */
         // Initialize Forms
         Optional<Form> maybeForm = formRepository.findByName("Bikebrennen");
         if (maybeForm.isEmpty()) {
