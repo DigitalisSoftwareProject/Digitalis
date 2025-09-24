@@ -61,4 +61,16 @@ public class DataObject {
     // their predecessor
     @OneToMany(mappedBy = "predecessor")
     private List<DataObject> successors = new ArrayList<>();
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public Form getForm() {
+        return form;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
 }

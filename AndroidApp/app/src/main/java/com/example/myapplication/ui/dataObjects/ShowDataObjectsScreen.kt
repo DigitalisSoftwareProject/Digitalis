@@ -64,9 +64,7 @@ fun ShowDataObjectsScreen(
     ) { innerPadding ->
         ShowDataObjectsContent(
             uiState,
-            onDataObjectClick = { id ->
-                println("DataObject clicked with ID: $id") // do nothing for now
-            },
+            onDataObjectClick = { id -> navController.navigate(AppDestination.DataObjectDetailDestination.createRoute(id))},
             onRefresh = {vm.synchronizeDataObjects()},
             modifier = modifier.padding(innerPadding)
 
@@ -77,7 +75,7 @@ fun ShowDataObjectsScreen(
 @Composable
 fun ShowDataObjectsContent(
     uiState: ShowDataObjectsScreenUiState,
-    onDataObjectClick: (Int) -> Unit,
+    onDataObjectClick: (Long) -> Unit,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -92,7 +90,7 @@ fun ShowDataObjectsContent(
 @Composable
 private fun ShowDataObjectsBody(
     uiState: ShowDataObjectsScreenUiState,
-    onDataObjectClick: (Int) -> Unit,
+    onDataObjectClick: (Long) -> Unit,
     onRefresh: () -> Unit,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(0.dp)
@@ -111,9 +109,7 @@ private fun ShowDataObjectsBody(
         } else {
             DataObjectList(
                 uiState = uiState,
-                onDataObjectClick = { id ->
-                    println("DataObject clicked with ID: $id") // do nothing for now
-                },
+                onDataObjectClick = { id -> onDataObjectClick(id)},
                 onRefresh = onRefresh,
                 contentPadding = contentPadding,
                 modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_small))
@@ -126,7 +122,7 @@ private fun ShowDataObjectsBody(
 @Composable
 private fun DataObjectList(
     uiState: ShowDataObjectsScreenUiState,
-    onDataObjectClick: (DataObject) -> Unit,
+    onDataObjectClick: (Long) -> Unit,
     onRefresh: () -> Unit,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier
@@ -144,7 +140,7 @@ private fun DataObjectList(
                 DataObjectItem(
                     dataObject = item,
                     modifier = Modifier.padding(dimensionResource(R.dimen.padding_small)),
-                    onClick = {onDataObjectClick(item)}
+                    onClick = {onDataObjectClick(item.dataObjectId)}
                 )
             }
         }

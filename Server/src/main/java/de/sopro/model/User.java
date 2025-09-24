@@ -1,15 +1,17 @@
 package de.sopro.model;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.List;
-import javax.management.Notification;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
+import de.sopro.model.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.format.annotation.DateTimeFormat;
 
 //Additional Imports:
 import java.util.Date; //for birthdate
@@ -17,32 +19,27 @@ import java.util.Date; //for birthdate
 @Entity
 @Getter
 @Setter
+//@DiscriminatorValue("User")
 public class User extends GeneralUser {
 
     @NotBlank
     private String firstname;
-
+ 
     @NotBlank
     private String lastname;
 
     @NotNull
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date birthdate;
 
     @NotBlank
     private String address;
 
-    // relationships: DataObject & Notification
+    // relationships: DataObject & UserNotification
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
 
     private List<DataObject> dataObjects = new ArrayList<>(); // the list can not be null.
 
-    /*
-     * @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-     * 
-     * private List<Notification> notifications = new ArrayList<>();
-     * 
-     * 
-     */
     // Default
     public User() {
     }
@@ -60,5 +57,4 @@ public class User extends GeneralUser {
         this.address = address;
 
     }
-
 }

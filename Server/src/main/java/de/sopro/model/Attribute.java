@@ -46,10 +46,10 @@ public class Attribute {
     private Form form;
 
     /*
-    @OneToMany(mappedBy = "attribute")
-    private List<Trigger> trigger = new ArrayList<>();
-
-
+     * @OneToMany(mappedBy = "attribute")
+     * private List<Trigger> trigger = new ArrayList<>();
+     * 
+     * 
      */
     public Attribute() {
 

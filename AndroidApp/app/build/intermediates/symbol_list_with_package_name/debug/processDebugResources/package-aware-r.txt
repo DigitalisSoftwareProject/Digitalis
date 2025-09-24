@@ -241,6 +241,7 @@ string call_notification_screening_text
 string close_drawer
 string close_sheet
 string dataObjectDetail_title
+string dataObject_empty_message
 string dataObjects_empty_message
 string dataObjects_overview_title
 string default_error_message

@@ -1,12 +1,13 @@
 package de.sopro.repository;
 
-import de.sopro.model.Notification;
+import de.sopro.model.GeneralUser;
+import de.sopro.model.User;
 import org.springframework.data.repository.CrudRepository;
-import de.sopro.model.Notification;
+import de.sopro.model.UserNotification;
 import java.util.List;
+import java.util.Optional;
 
-import java.util.List;
+public interface NotificationboxRepository extends CrudRepository<UserNotification, Long> {
+    Optional<List<UserNotification>> findByGeneralUser(GeneralUser generalUser);
 
-public interface NotificationboxRepository extends CrudRepository<Notification, Long> {
-    //List<Notification> findByUserId(Long userID);
 }
