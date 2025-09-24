@@ -16,27 +16,26 @@ import java.util.List;
 @Controller
 public class HomeController {
 
-	@Autowired
+    @Autowired
     PasswordEncoder passwordEncoder;
 
-	@Autowired
+    @Autowired
     AdminRepository adminRepository;
-	
-	@Autowired
+
+    @Autowired
     UserRepository userRepository;
-	
-	@Autowired
+
+    @Autowired
     ReporterRepository reporterRepository;
-	 
-	@Autowired
+
+    @Autowired
     ObjectRepository objectRepository;
-	
-	@Autowired
+
+    @Autowired
     FormRepository formRepository;
-	
-	@Autowired
-	NotificationboxRepository notificationRepository;
-	
+
+    @Autowired
+    NotificationboxRepository notificationRepository;
 
     @GetMapping("/")
     public String showHome(Model model) {
