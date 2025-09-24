@@ -1,5 +1,9 @@
 [
     {
+        "merged": "com.example.myapplication.app-debug-47:/drawable_login_bild.png.flat",
+        "source": "com.example.myapplication.app-main-49:/drawable/login_bild.png"
+    },
+    {
         "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-anydpi_ic_launcher_round.xml.flat",
         "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-anydpi/ic_launcher_round.xml"
     },
@@ -58,10 +62,6 @@
     {
         "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-hdpi_ic_launcher1.webp.flat",
         "source": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-main-49:/mipmap-hdpi/ic_launcher1.webp"
-    },
-    {
-        "merged": "com.example.myapplication.app-debug-47:/drawable_ic_launcher_foreground.xml.flat",
-        "source": "com.example.myapplication.app-main-49:/drawable/ic_launcher_foreground.xml"
     },
     {
         "merged": "/Users/marksabellek/.gradle/daemon/8.13/com.example.myapplication.app-debug-47:/mipmap-xxxhdpi_ic_launcher1.webp.flat",

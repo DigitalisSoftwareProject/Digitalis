@@ -18,7 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.KeyboardOptions // Für die Tastatur-Einstellungen
 
 import com.example.myapplication.ui.navigation.navigateTopLevel
 import com.example.myapplication.ui.navigation.AppDestination
