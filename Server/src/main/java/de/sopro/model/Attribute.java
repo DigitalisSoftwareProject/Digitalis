@@ -37,11 +37,12 @@ public class Attribute {
     private Long AttributeId;
 
     @NotBlank
-    @JacksonXmlProperty(localName = "name")
+    @JacksonXmlProperty(isAttribute = true, localName = "name")
     private String name;
 
+    // true=manatory field; false=optional
     @NotNull
-    @JacksonXmlProperty(localName = "required")
+    @JacksonXmlProperty(isAttribute = true, localName = "required")
     private Boolean required;
 
     // An Attribute can only be a STRING,INTEGER, DOUBLE, DATE, REFERENCE
@@ -50,24 +51,21 @@ public class Attribute {
     @JacksonXmlProperty(isAttribute = true, localName = "attributeType") // can also be changed to a Tag
     private AttributeType attributeType;
 
+    @JacksonXmlText
+    private String value;
+
     @ManyToOne(optional = false)
     @JsonIgnore
     @JsonBackReference("attribute-form") // to avoid cycle error: @JsonManagedReference in form
     private Form form;
 
-    /*
-     * @OneToMany(mappedBy = "attribute")
-     * 
-     * @JsonManagedReference("attribute-trigger")//is a pair with trigger
-     * private List<Trigger> trigger = new ArrayList<>();
-     * 
-     * 
-     */
+    @OneToMany(mappedBy = "attribute")
+
+    @JsonManagedReference("attribute-trigger") // is a pair with trigger
+    private List<Trigger> trigger = new ArrayList<>();
+
     public Attribute() {
 
     }
 
-    public void setForm(Form form) {
-        this.form = form;
-    }
 }

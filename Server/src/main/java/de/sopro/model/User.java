@@ -1,6 +1,9 @@
 package de.sopro.model;
 
-import jakarta.persistence.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.DiscriminatorColumn;
+import jakarta.persistence.Entity;
+import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.util.ArrayList;
@@ -19,12 +22,12 @@ import java.util.Date; //for birthdate
 @Entity
 @Getter
 @Setter
-//@DiscriminatorValue("User")
+// @DiscriminatorValue("User")
 public class User extends GeneralUser {
 
     @NotBlank
     private String firstname;
- 
+
     @NotBlank
     private String lastname;
 
@@ -57,4 +60,5 @@ public class User extends GeneralUser {
         this.address = address;
 
     }
+
 }
