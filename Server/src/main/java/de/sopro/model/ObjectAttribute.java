@@ -1,0 +1,51 @@
+package de.sopro.model;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Getter
+@Setter
+@JacksonXmlRootElement(localName = "objectAttribute")
+public class ObjectAttribute {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @JacksonXmlProperty(isAttribute = true, localName = "id")
+    private Long ObjectAttributeId;
+
+    @NotBlank
+    @JacksonXmlProperty(localName = "name")
+    private String name;
+
+    @ManyToOne
+    @NotNull
+    @JsonIgnore
+    @JsonBackReference("objectAttribute-dataObject")
+    @JacksonXmlProperty(localName = "dataobject")
+    private DataObject dataObject; // Object got the attributes
+
+    @Enumerated(EnumType.STRING)
+    @JacksonXmlProperty(localName = "attributetype")
+    private AttributeType attributeType;
+
+    // Default
+    public ObjectAttribute() {
+
+    }
+
+}

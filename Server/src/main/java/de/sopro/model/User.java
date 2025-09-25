@@ -1,0 +1,58 @@
+package de.sopro.model;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import java.util.ArrayList;
+import java.util.List;
+import jakarta.persistence.DiscriminatorValue;
+import lombok.Getter;
+import lombok.Setter;
+import org.springframework.format.annotation.DateTimeFormat;
+
+//Additional Imports:
+import java.util.Date; //for birthdate
+
+@Entity
+@Getter
+@Setter
+//@DiscriminatorValue("User")
+public class User extends GeneralUser {
+
+    @NotBlank
+    private String firstname;
+ 
+    @NotBlank
+    private String lastname;
+
+    @NotNull
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    private Date birthdate;
+
+    @NotBlank
+    private String address;
+
+    // relationships: DataObject & UserNotification
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+
+    private List<DataObject> dataObjects = new ArrayList<>(); // the list can not be null.
+
+    // Default
+    public User() {
+    }
+
+    // Hab das Problem glaub ich behoben, weiß aber nicht ob es funktioniert hat, da
+    // ich keine Fehlermeldung bekomme :( )
+    // for comfort, we dont need it
+    public User(Long userID, String username, String password, String firststname, String lastname, Date birthdate,
+            String address) {
+        // userId will be generated automatically from GeneralUser. Access after save
+        super(username, password); // calls the constructor of th GeneralUser to initialize those fields.
+        this.firstname = firststname;
+        this.lastname = lastname;
+        this.birthdate = birthdate;
+        this.address = address;
+
+    }
+
+}

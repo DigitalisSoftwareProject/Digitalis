@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <title>Digitalis - Login</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/login.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
+</head>
+
+<body>
+    <div class="popup">
+        <div class="header">
+            <img src="../images/logo_white.png" alt="Digitalis Logo" class="logo">
+            <h2>Willkommen bei Digitalis</h2>
+            <div class="line"></div>
+            <h3>Digitalisierung ab der Wurzel</h3>
+        </div>
+        <form th:action="@{/login}" method="post">
+            <input type="text" name="username" placeholder="Benutzername" required autocomplete="username" />
+            <input type="password" name="password" placeholder="Passwort" required autocomplete="current-password" />
+
+
+            <input type="submit" value="Anmelden" />
+        </form>
+        <div class="register">
+            <a href="./register">Kein Account? Dann hier registrieren</a>
+        </div>
+    </div>
+    <div th:if="${param.error}" class="error">
+        Invalid username and password.
+    </div>
+    <div th:if="${param.logout}" class="warning">
+        You have been logged out.
+    </div>
+</body>
+
+</html>
