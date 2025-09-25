@@ -5,24 +5,26 @@
     <title>Digitalis - Registrierung</title>
     <link rel="stylesheet" th:href="@{/css/login.css}">
     <link rel="stylesheet" th:href="@{/css/main.css}">
-    <link th:if="${false}" rel="stylesheet" href="../static/css/login.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/register.css">
     <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
 </head>
 
 <body>
     <div class="popup">
         <div class="header">
-            <h2>Registrierung bei Digitalis</h2>
+            <img src="../static/images/logo_white.png" alt="Digitalis Logo" class="logo">
+            <h2>Willkommen bei Digitalis</h2>
             <div class="line"></div>
-            <h3>Digitalisierung ab der Wurzel</h3>
+            <h3>Bitte registrieren sie sich</h3>
         </div>
         <form th:action="@{/register}" method="post">
             <input type="text" name="firstname" placeholder="Vorname" required />
-<input type="text" name="lastname" placeholder="Nachname" required />
-<input type="text" name="address" placeholder="Wohnsitz" required /> <!-- richtig -->
-<input type="date" name="birthdate" placeholder="Geburtsdatum" required /> <!-- neu -->
-<input type="text" name="username" placeholder="Benutzername" required />
-<input type="password" name="password" placeholder="Passwort" required />
+            <input type="text" name="lastname" placeholder="Nachname" required />
+            <input type="text" name="address" placeholder="Wohnsitz" required /> <!-- richtig -->
+            <input type="date" name="birthdate" onfocus="this.showPicker()" placeholder="Geburtsdatum" required />
+            <!-- neu -->
+            <input type="text" name="username" placeholder="Benutzername" required />
+            <input type="password" name="password" placeholder="Passwort" required />
 
             <input type="submit" value="Registrieren" />
         </form>
@@ -30,11 +32,11 @@
             <a href="./login">Schon einen Account? Hier anmelden</a>
         </div>
     </div>
-    <div th:if="${param.error}" class="error">
+    <!-- <div th:if="${param.error}" class="error">
         Registrierung fehlgeschlagen. Bitte überprüfe die Eingaben.
     </div>
     <div th:if="${param.success}" class="success">
-        Registrierung erfolgreich! Bitte melde dich an.
+        Registrierung erfolgreich! Bitte melde dich an. -->
     </div>
 </body>
 

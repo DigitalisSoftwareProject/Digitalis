@@ -1,14 +1,17 @@
 package de.sopro.model;
 
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.validation.constraints.NotNull;
+import jakarta.persistence.DiscriminatorValue;
+
 import lombok.Getter;
 import lombok.Setter;
 
 @Entity
 @Getter
 @Setter
-
+//@DiscriminatorValue("Reporter")
 public class Reporter extends GeneralUser {
 
     @NotNull

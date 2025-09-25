@@ -8,7 +8,7 @@ div.popup {
     top: 50vh;
     width: 25rem;
     height: 30rem;
-    background-color: rgb(30, 40, 60, 0.7);
+    background-color: oklch(27.741% 0.03987 263.615 / 0.702);
     transform: translate(-50%, -50%);
     border-radius: 1rem;
     /* border: 1px solid grey; */
@@ -54,8 +54,9 @@ form>div {
     justify-content: center;
 }
 
-form>div>input {
+form>input {
     padding: 0.7rem 1rem;
+    justify-self: center;
     margin: 0.5rem;
     width: 60%;
     border-radius: 0.5rem;
@@ -63,7 +64,7 @@ form>div>input {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
 }
 
-form>div>input::placeholder {
+form>input::placeholder {
     text-align: center;
     color: #555a63;
 }
@@ -113,7 +114,7 @@ body {
     background-size: cover;
     background-repeat: no-repeat;
     height: 100vh;
-    /* background-position: center; */
+    background-position: center;
 }
 
 div.popup>div.register {

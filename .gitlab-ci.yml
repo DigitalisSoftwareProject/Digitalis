@@ -41,6 +41,7 @@ build-docker:
     - master
 
   script:
+    - ls ~
     - ls
     - cd ./Server
     - ls
@@ -61,3 +62,4 @@ build-docker:
     - docker compose down || true
     - docker compose build
     - docker compose up -d
+    - docker ps
