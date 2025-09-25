@@ -97,6 +97,7 @@ dimen padding_extra_large
 dimen padding_large
 dimen padding_medium
 dimen padding_small
+drawable blume
 drawable ic_call_answer
 drawable ic_call_answer_low
 drawable ic_call_answer_video
@@ -105,6 +106,8 @@ drawable ic_call_decline
 drawable ic_call_decline_low
 drawable ic_launcher_background
 drawable ic_launcher_foreground
+drawable img
+drawable login_bild
 drawable notification_action_background
 drawable notification_bg
 drawable notification_bg_low
@@ -227,6 +230,7 @@ layout notification_template_icon_group
 layout notification_template_part_chronometer
 layout notification_template_part_time
 mipmap ic_launcher
+mipmap ic_launcher1
 mipmap ic_launcher_round
 string androidx_startup
 string app_name
