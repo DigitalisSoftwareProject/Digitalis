@@ -20,19 +20,18 @@ import java.util.Optional;
 
 @Controller
 public class UserController {
-
+ 
     @Autowired
     FormRepository formRepository;
-
+     
     @Autowired
     ObjectRepository objectRepository;
-
+    
     @Autowired
     NotificationboxRepository notificationboxRepository;
-
+    
     @Autowired
     UserRepository userRepository;
-
 
     // Returns the homepage of the user
     @GetMapping("/user/home")
@@ -41,7 +40,8 @@ public class UserController {
         List<HomepageObjects> homepageObjectsList = new ArrayList<>();
         homepageObjectsList.add(new HomepageObjects("/user/meldeformulare",
                 "Meldeformular einreichen"));
-        // WICHTIG: KLÄRE, OB ALLE OBJEKTE ODER OBJEKTE PRO MELDEFORMULAR. FALLS PRO MELDEFORMULAR
+        // WICHTIG: KLÄRE, OB ALLE OBJEKTE ODER OBJEKTE PRO MELDEFORMULAR. FALLS PRO
+        // MELDEFORMULAR
         // BRAUCHT MAN NOCH EINE ZUSÄTZLICHE URL, DIE ZWISCHENGESCHALTET WIRD!
         homepageObjectsList.add(new HomepageObjects("/user/objekte/meldeformulare",
                 "Objekte einsehen"));
@@ -50,40 +50,39 @@ public class UserController {
     }
 
     @GetMapping("/user/objekte/meldeformulare")
-    public String objectListForm(Model model){
+    public String objectListForm(Model model) {
         // list of forms with name attribute
         List<HomepageObjects> formList = new ArrayList<>();
         List<Form> formRepoList = (List<Form>) formRepository.findAll();
-        for (Form form : formRepoList){
-            String link = "/user/meldeformular/" + form.getName() +"/objekte/eigene";
+        for (Form form : formRepoList) {
+            String link = "/user/meldeformular/" + form.getName() + "/objekte/eigene";
             formList.add(new HomepageObjects(link, form.getName()));
         }
         model.addAttribute("items", formList);
         return "list";
     }
 
-     // Returns a list of all forms
-     @GetMapping("/user/meldeformulare")
-     public String listForm(Model model) {
+    // Returns a list of all forms
+    @GetMapping("/user/meldeformulare")
+    public String listForm(Model model) {
         model.addAttribute("items", formRepository.findAll());
         return "list";
      }
-
-
+    
     // Returns the page to fill a specific form
     @GetMapping("/user/meldeformulare/{name}")
     public String fillForm(@PathVariable String name, Model model) {
         /*
-        Optional<Form> maybeForm = formRepository.findByName(name);
-        if (maybeForm.isPresent()){
-            Form form = maybeForm.get();
-            model.addAttribute("form", form);
-            return "user-form";
-        } else {
-            model.addAttribute("error", "Meldeformular konnte nicht gefunden werden");
-            return "error";
-        }
-        */
+         * Optional<Form> maybeForm = formRepository.findByName(name);
+         * if (maybeForm.isPresent()){
+         * Form form = maybeForm.get();
+         * model.addAttribute("form", form);
+         * return "user-form";
+         * } else {
+         * model.addAttribute("error", "Meldeformular konnte nicht gefunden werden");
+         * return "error";
+         * }
+         */
         // example data for the web frontend to test
         String formName = name;
         List<ExampleAttribute> attributeList = new ArrayList<>();
@@ -107,16 +106,16 @@ public class UserController {
     public String userNotificationBox(Authentication authentication, Model model) {
         String username = authentication.getName();
         Optional<User> maybeUser = userRepository.findByUsername(username);
-        if (maybeUser.isPresent()){
+        if (maybeUser.isPresent()) {
             User user = maybeUser.get();
             Optional<List<UserNotification>> maybeNotifications = notificationboxRepository.findByGeneralUser(user);
-            if (maybeNotifications.isPresent()){
+            if (maybeNotifications.isPresent()) {
                 List<UserNotification> userNotificationList = maybeNotifications.get();
                 model.addAttribute("notifications", userNotificationList);
-                return "inbox";
+                return "overview";
             } else {
                 model.addAttribute("notifications", "Es gibt keine Nachrichten");
-                return "inbox";
+                return "overview";
             }
         } else {
             model.addAttribute("error", "Es gab Probleme beim Usertoken");
@@ -132,11 +131,11 @@ public class UserController {
         if (maybeUser.isPresent()) {
             User user = maybeUser.get();
             Optional<List<DataObject>> maybeUserObjects = objectRepository.findByUser(user);
-            if (maybeUserObjects.isPresent()){
+            if (maybeUserObjects.isPresent()) {
                 List<DataObject> userObjects = maybeUserObjects.get();
                 List<DataObject> userFormObjects = new ArrayList<>();
                 for (DataObject dataObject : userObjects) {
-                    if (name.equals(dataObject.getForm().getName())){
+                    if (name.equals(dataObject.getForm().getName())) {
                         userFormObjects.add(dataObject);
                     }
                 }
@@ -156,10 +155,10 @@ public class UserController {
     @GetMapping("/user/meldeformular/{name}/objekte/oeffentlich")
     public String releasedObjects(@PathVariable String name, Model model) {
         Optional<Form> maybeForm = formRepository.findByName(name);
-        if (maybeForm.isPresent()){
+        if (maybeForm.isPresent()) {
             Form form = maybeForm.get();
             Optional<List<DataObject>> maybeObjects = objectRepository.findByForm(form);
-            if (maybeObjects.isPresent()){
+            if (maybeObjects.isPresent()) {
                 List<DataObject> dataObjectList = maybeObjects.get();
                 model.addAttribute("objects", dataObjectList);
                 return "overview";
@@ -177,7 +176,7 @@ public class UserController {
     @GetMapping("/user/objekt/{objektID}/revision")
     public String fillRevision(@PathVariable Long objektID, Model model) {
         Optional<DataObject> maybeObject = objectRepository.findById(objektID);
-        if (maybeObject.isPresent()){
+        if (maybeObject.isPresent()) {
             DataObject dataObject = maybeObject.get();
             model.addAttribute("object", dataObject);
             return "user-form";
@@ -191,17 +190,17 @@ public class UserController {
     @GetMapping("/user/einstellungen")
     public String userSettingsGet(Authentication authentication, Model model) {
         /*
-        String username = authentication.getName();
-        Optional<User> maybeUser = userRepository.findByUsername(username);
-        if (maybeUser.isPresent()){
-            User user = maybeUser.get();
-            model.addAttribute("user", user);
-            return "settings";
-        } else {
-            model.addAttribute("error", "Etwas ist beim Usertoken schief gelaufen");
-            return "error";
-        }
-        */
+         * String username = authentication.getName();
+         * Optional<User> maybeUser = userRepository.findByUsername(username);
+         * if (maybeUser.isPresent()){
+         * User user = maybeUser.get();
+         * model.addAttribute("user", user);
+         * return "settings";
+         * } else {
+         * model.addAttribute("error", "Etwas ist beim Usertoken schief gelaufen");
+         * return "error";
+         * }
+         */
         // example data for web frontend to test
         Date birthDate = java.sql.Date.valueOf(LocalDate.of(2000, 1, 1));
         ExampleUser testUser = new ExampleUser(1L, "testbenutzer", "Lorenor", "Zorro", "Teststraße 1, 12345 Testort",

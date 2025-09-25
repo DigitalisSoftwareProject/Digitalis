@@ -5,13 +5,15 @@ import de.sopro.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.ArrayList;
+import org.springframework.web.bind.annotation.RequestParam;
 import java.util.Optional;
-import de.sopro.service.XMLFormat;
-import org.springframework.http.*;
+import de.sopro.service.*;
 
 @Controller
 public class AdminController {
@@ -38,7 +40,7 @@ public class AdminController {
         List<HomepageObjects> homepageObjectsList = new ArrayList<>();
         homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare/konfigurieren",
                 "neues Meldeformular konfigurieren"));
-        homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare",
+        homepageObjectsList.add(new HomepageObjects("/admin/objektfreigabe",
                 "Objekte einsehen"));
         homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare",
                 "Meldeformular einsehen"));
@@ -48,7 +50,7 @@ public class AdminController {
 
     // returns the html page to configure a form
     @GetMapping("/admin/meldeformulare/konfigurieren")
-    public String configureForm(Model model) {
+        public String configureForm(Model model) {
         return "create-form";
     }
 
@@ -56,8 +58,14 @@ public class AdminController {
     @PostMapping("/admin/meldeformulare/new")
     public String releaseForm(@RequestBody Form form, Model model) {
         try {
-            formRepository.save(form);
-            return "redirect:/admin/home";
+            Optional<Form> maybeForm = formRepository.findByName(form.getName());
+            if (maybeForm.isEmpty()) {
+                formRepository.save(form);
+                return "redirect:/admin/home";
+            } else {
+                model.addAttribute("error", "Formular gibt es bereits");
+                return "error";
+            }
         } catch (Exception e) {
             model.addAttribute("error", "Formular konnte nicht gespeichert werden");
             return "error";
@@ -67,13 +75,45 @@ public class AdminController {
     // Returns a list of all forms to choose one for object release
     @GetMapping("/admin/objektfreigabe")
     public String allForms(Model model) {
-        // model.addAttribute("items",formRepository.findAll());
+        /*
+        List<Form> formList = (List<Form>) formRepository.findAll();
+        List<HomepageObjects> websiteObjects = new ArrayList<>();
+        for (Form form : formList){
+            String link = "admin/objektfreigabe/meldeformular/" + form.getName();
+            websiteObjects.add(new HomepageObjects(link, form.getName()));
+        }
+        model.addAttribute("items", websiteObjects);
+        */
         // Example data for the web frontend to test html
         List<HomepageObjects> homepageObjectsList = new ArrayList<>();
         homepageObjectsList.add(new HomepageObjects("/testlink1", "Formular 1"));
         homepageObjectsList.add(new HomepageObjects("/testlink2", "Formular 2"));
         homepageObjectsList.add(new HomepageObjects("/testlink3", "Formular 3"));
         model.addAttribute("items", homepageObjectsList);
+        return "list";
+    }
+
+    // Show dataobjects to
+    @GetMapping("/admin/objektfreigabe/meldeformular/{name}")
+    public String showObjectofForm(@PathVariable String name, Model model) {
+        Optional<Form> maybeForm = formRepository.findByName(name);
+        if (maybeForm.isPresent()) {
+            Form form = maybeForm.get();
+            Optional<List<DataObject>> maybeDataObjectList = objectRepository.findByForm(form);
+            if (maybeDataObjectList.isPresent()){
+                List<DataObject> dataObjectList = maybeDataObjectList.get();
+                List<HomepageObjects> websiteObjects = new ArrayList<>();
+                for (DataObject dataObject : dataObjectList) {
+                    if (dataObject.getStatus() != Status.RELEASED) {
+                        // String for Put Request to change status
+                        String link = "/admin/objekt/status-ändern/" + dataObject.getObjectID().toString();
+                        websiteObjects.add(new HomepageObjects(link, dataObject.getObjectID().toString()));
+                    }
+                }
+                model.addAttribute("items", websiteObjects);
+                return "list";
+            }
+        }
         return "list";
     }
 
@@ -88,10 +128,10 @@ public class AdminController {
             if (maybeNotifications.isPresent()) {
                 List<UserNotification> notifications = maybeNotifications.get();
                 model.addAttribute("notifications", notifications);
-                return "overview";
+                return "inbox";
             } else {
                 model.addAttribute("notifications", "Es gibt keine Nachrichten");
-                return "overview";
+                return "inbox";
             }
         } else {
             model.addAttribute("error", "Es gab Probleme mit dem Admin Token");
@@ -104,25 +144,62 @@ public class AdminController {
     public String formImportGet(Model model) {
         return "import-form";
     }
-    /*
-    // XML-Stuff
-    public
 
+    // XML-Stuff
+
+    private final XMLFormat xmlFormat;
+
+    public AdminController(XMLFormat xmlFormat) {
+        this.xmlFormat = xmlFormat;
+    }
+
+    // Importing the new form.
+
+    @PostMapping("/admin/meldeformulare/import")
+    // call Service
+    public ResponseEntity<Long> formImportPost(@RequestBody String xml) { // raw Text from Spring via @RequestBody
+        var saved = xmlFormat.saveForm(xml); // saves in DB
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved.getFormId());
+    }
+
+    // Export existing form into an xml-schema
+    @GetMapping("/admin/formular-export/{name}") // read & export
+    @ResponseBody // http-response for @Controller
+    public ResponseEntity<String> formExportById(@PathVariable String name) { // methode-param: name and String = XML
+        Optional<Form> maybeForm = formRepository.findByName(name);
+        if (maybeForm.isPresent()) {// Form is available
+            // fetch Object from DB, convert to XML and gives XML-String back.
+            try {
+                Form form = maybeForm.get();
+                Long id = form.getFormId();
+                String xml = xmlFormat.createXML(id);
+                return ResponseEntity.ok(xml);// 200 ok answer
+
+                // error with xmlMapper etc. 500 Internal Error
+            } catch (Exception e) {
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                        .body("Fehler beim XML-Umwandeln:" + e.getMessage());
+            }
+
+        } else // Form was not found maybeForm.isEmpty()
+
+        {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("Das Formular \"" + name + "\" wurde nicht gefunden.");
+        }
+
+    }
+
+    // Funktioniert nicht mehr
     /*
-     * Fehlende Implementierung der XMLFormat Klasse
-     * // Importing the new form. After that the admin is sent back to the homepage
-     * 
-     * @PostMapping("/admin/meldeformulare/import")
      * public String formImportPost(@RequestBody XMLFormat xmlFile, Model model) {
      * xmlFile.saveInDB();
      * return "homepage";
      * }
-     * 
-     * 
-     * Funktioniert noch nicht, da Repository noch fehlerhaft
-     * // Export existing form into an xml-schema
-     * 
-     * @PutMapping("/admin/formular-export/{name}")
+     */
+
+    /*
+     * @PutMapping("/admin/formular-export/{name}",)
      * 
      * @ResponseBody
      * public String formExport(@RequestParam String name, Model model) {
@@ -132,10 +209,11 @@ public class AdminController {
      * }
      * return xmlFile;
      * }
-     * 
      */
+
     // Changes the status of an object
-    @PutMapping("/admin/objekt/status-ändern/{objektID}") public String changeObjectStatus(@PathVariable Long objektID,
+    @PutMapping("/admin/objekt/status-ändern/{objektID}")
+    public String changeObjectStatus(@PathVariable Long objektID,
             @RequestParam Status status, Model model) {
         try {
             Optional<DataObject> maybeObject = objectRepository.findById(objektID);

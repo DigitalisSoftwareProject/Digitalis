@@ -6,79 +6,103 @@ import de.sopro.repository.NotificationboxRepository;
 import de.sopro.repository.ObjectRepository;
 import de.sopro.repository.UserRepository;
 import de.sopro.security.JwtUtil;
-import java.util.Map;
-import java.util.Optional;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import de.sopro.model.DataObject;
+import org.springframework.http.MediaType;
+
+import java.util.Map;
+import java.util.Optional;
+import org.springframework.security.core.Authentication;
+
 
 import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 public class UserRestController {
+    @Autowired
+    FormRepository formRepository;
 
-  @Autowired
-  PasswordEncoder passwordEncoder;
+    @Autowired
+    ObjectRepository objectRepository;
 
-  @Autowired
-  FormRepository formRepository;
+    @Autowired
+    NotificationboxRepository notificationboxRepository;
 
-  @Autowired
-  ObjectRepository objectRepository;
+    @Autowired
+    UserRepository userRepository;
 
-  @Autowired
-  NotificationboxRepository notificationboxRepository;
+    @Autowired
+    PasswordEncoder passwordEncoder;
 
-  @Autowired
-  UserRepository userRepository;
+    // User sends his login data to the backend and it returns a token
+    @PostMapping(value = "/api/login", 
+                consumes = MediaType.APPLICATION_JSON_VALUE,
+                produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, Object>> loginUser(@RequestBody LoginRequest request) {
+        try {
+            System.out.println("Login attempt for username: " + request.getUsername());
+            
+            Optional<User> optionalUser = userRepository.findByUsername(request.getUsername());
 
-  /* App baut selber Homescreen
-  // Returns the user homepage for the app
-  @GetMapping("/api/user/home")
-  public String userHomepage(Model model) {
-    return "homepage";
-  }
-   */
+            if (optionalUser.isPresent()) {
+                User user = optionalUser.get();
 
-     //Braucht man anscheinend wegen Security Klassen nicht 
-    //   -> aber das gilt nur für Web-Formulare nicht für Mobile-APPS mit JWT.
-
-    // User sends his login data to the backend and it returns the homepage
-    //sends a JSON-response with TOKEN ,no html.
-    @PostMapping("/api/login")
-    public Map<String, String> loginUser(@RequestBody GeneralUser request) {
-
-        // Suche User in der Datenbank nach Username
-        Optional<User> optionalUser = userRepository.findByUsername(request.getUsername());
-
-        if (optionalUser.isPresent()) {
-            User user = optionalUser.get();
-
-            // Passwort prüfen (BCryptPasswordEncoder)
-            if (passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-
-                // JWT generieren
-                String token = JwtUtil.generateToken(user);
-
-                // Token als JSON zurückgeben
-                return Map.of("token", token);
+                if (passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+                    String token = JwtUtil.generateToken(user);
+                    
+                    Map<String, Object> response = Map.of(
+                        "token", token, 
+                        "status", "success",
+                        "message", "Login successful",
+                        "userId", user.getUserId(),
+                        "username", user.getUsername()
+                    );
+                    
+                    System.out.println("Login successful for user: " + user.getUsername());
+                    return ResponseEntity.ok()
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .body(response);
+                }
             }
-        }
-        throw new RuntimeException("Invalid username or password");
-    }
 
-  // Returns a list of all forms for the app
+            Map<String, Object> errorResponse = Map.of(
+                "error", "Invalid username or password", 
+                "status", "error",
+                "message", "Authentication failed"
+            );
+            
+            System.out.println("Login failed for username: " + request.getUsername());
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(errorResponse);
+
+        } catch (Exception e) {
+            System.err.println("Login error: " + e.getMessage());
+            e.printStackTrace();
+            
+            Map<String, Object> errorResponse = Map.of(
+                "error", "Login failed: " + e.getMessage(), 
+                "status", "error",
+                "message", "Internal server error"
+            );
+            
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(errorResponse);
+        }
+    }
+    
+
+   // Returns a list of all forms for the app
   @GetMapping("/api/user/meldeformulare")
   public ResponseEntity<List<Form>> listOfForms() {
     List<Form> formList = (List<Form>) formRepository.findAll();
@@ -98,7 +122,7 @@ public class UserRestController {
   }
 
     // User sends object and backend saves
-  @PostMapping("/user/meldeformulare/{name}")
+  @PostMapping("api/user/meldeformulare/{name}")
   public String sendObject(@RequestBody DataObject dataObject, @PathVariable String name) {
     try {
       objectRepository.save(dataObject);
@@ -235,7 +259,7 @@ public class UserRestController {
   }
 
   // User send the revision and backend updates his DB
-  @PutMapping("/user/objekt/revision/{objektID}")
+  @PutMapping("api/user/objekt/revision/{objektID}")
   public String sendRevision(@RequestBody DataObject dataObject, @RequestParam Long objektID) {
     try{
       objectRepository.deleteByObjectID(objektID);
@@ -254,12 +278,6 @@ public class UserRestController {
     return "settings";
   }
 
-  /*
-   * Still not clear how to implement this in the DB
-   * 
-   * @PostMapping("/user/settings")
-   * public String userSettingsPost(Model model){
-   * return
-   * }
    */
 }
+

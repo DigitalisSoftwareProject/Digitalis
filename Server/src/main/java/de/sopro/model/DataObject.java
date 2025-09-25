@@ -106,4 +106,9 @@ public class DataObject {
     public Status getStatus() {
         return status;
     }
+
+    public Long getObjectID() {
+        return ObjectID;
+    }
+
 }
