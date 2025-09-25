@@ -1,14 +1,14 @@
 package de.sopro.model;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.DiscriminatorColumn;
-import jakarta.persistence.Entity;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.List;
-import jakarta.persistence.DiscriminatorValue;
+
+import org.springframework.format.annotation.DateTimeFormat;
+
+import de.sopro.model.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -19,7 +19,7 @@ import java.util.Date; //for birthdate
 @Entity
 @Getter
 @Setter
-@DiscriminatorValue("User")
+//@DiscriminatorValue("User")
 public class User extends GeneralUser {
 
     @NotBlank
@@ -40,10 +40,6 @@ public class User extends GeneralUser {
 
     private List<DataObject> dataObjects = new ArrayList<>(); // the list can not be null.
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-
-    private List<UserNotification> userNotifications = new ArrayList<>();
-
     // Default
     public User() {
     }
@@ -61,5 +57,4 @@ public class User extends GeneralUser {
         this.address = address;
 
     }
-
 }

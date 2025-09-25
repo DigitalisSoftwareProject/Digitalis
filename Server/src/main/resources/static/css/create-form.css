@@ -1,0 +1,121 @@
+div.content {
+    position: fixed;
+    left: 50vw;
+    transform: translate(-50%);
+    display: grid;
+    align-content: center;
+    /* margin: 2rem; */
+    gap: 1rem;
+    max-width: 60rem;
+    width: 80vw;
+    overflow-y: scroll;
+}
+
+h1 {
+    text-align: center;
+}
+
+input#meldeformular-name {
+    padding: 0.5rem;
+    text-align: center;
+}
+
+input#meldeformular-name::placeholder {
+    text-align: center;
+}
+
+/* TABLE */
+
+table#table {
+    border: 1px solid black;
+    /* padding: 0.5rem; */
+    border-radius: 0.3rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+th {
+    text-align: center;
+    /* border: 1px solid lime; */
+}
+
+td {
+    /* display: grid;
+    justify-content: center; */
+    text-align: center;
+    padding: 0.4rem;
+    border-top: 1px solid #cdcdcd;
+}
+
+tr#table-header {
+    background-color: grey;
+}
+
+div.content>button {
+    /* max-width: 20rem; */
+    padding: 0.4rem;
+}
+
+select,
+option {
+    text-align: center;
+}
+
+/* POPUP */
+div#popup {
+    position: fixed;
+    left: 50vw;
+    top: 50vh;
+    transform: translate(-50%, -50%) scale(0);
+    background-color: #d5d5e7;
+    padding: 2rem;
+    border-radius: 1rem;
+    display: grid;
+    justify-content: center;
+}
+
+div#popup.active {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+div#popup>div.header>h2 {
+    /* display: flex;
+    width: fit-content;
+    white-space: nowrap;
+    align-items: center;
+    gap: 5rem; */
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+button#close-popup {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+}
+
+div#popup>div.trigger-selection {
+    padding: 1rem;
+    border: 1px solid black;
+    border-radius: 0.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    /* align-items: center; */
+    /* width: 100%; */
+    width: max-content;
+    justify-self: center;
+}
+
+/* div.popup>div.trigger-selection>span {
+    color: green;
+    display: flex;
+    justify-content: center;
+} */
+
+td.trigger-column>div>div {
+    font-size: 0.8rem;
+    /* color: beige; */
+}
