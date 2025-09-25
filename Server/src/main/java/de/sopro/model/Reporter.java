@@ -11,7 +11,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-@DiscriminatorValue("REPORTER")
+//@DiscriminatorValue("Reporter")
 public class Reporter extends GeneralUser {
 
     @NotNull
@@ -22,7 +22,7 @@ public class Reporter extends GeneralUser {
     }
 
     // for comfort, we dont need it
-    public Reporter(String username, String password, Integer serviceNr) {
+    public Reporter(Long userId, String username, String password, Integer serviceNr) {
         // userId will be generated automatically from GeneralUser. Access after save
         super(username, password); // calls the constructor of th GeneralUser to initialize those fields.
         this.serviceNr = serviceNr;

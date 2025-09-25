@@ -8,13 +8,13 @@ import de.sopro.model.Reporter;
 
 import java.util.Optional;
 
-public interface ReporterRepository extends CrudRepository<Reporter, Integer> {
+public interface ReporterRepository extends CrudRepository<Reporter, Long> {
     Optional<Reporter> findByUsername(String username);
 
     
-    boolean existsByUsername(String username); 
+    //Optional<Reporter> findById(Integer userId);
     
-    Optional<Reporter> findById(Integer userId);
+    boolean existsByUsername(String username); 
 }
 
 

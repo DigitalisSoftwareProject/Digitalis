@@ -6,12 +6,14 @@ div.popup {
     position: fixed;
     left: 50vw;
     top: 50vh;
-    width: 28rem; /* etwas breiter für 5 Eingabefelder */
-    height: 38rem; /* höher für alle Felder */
-    background-color: rgb(150, 174, 217);
+    width: 25rem;
+    height: 40rem;
+    background-color: rgba(30, 40, 60, 0.702);
     transform: translate(-50%, -50%);
     border-radius: 1rem;
-    border: 1px solid grey;
+    /* border: 1px solid grey; */
+    box-shadow: 1rem;
+
 }
 
 div.popup>div.header {
@@ -22,21 +24,25 @@ div.popup>div.header {
 div.header>h2 {
     text-align: center;
     font-weight: bolder;
-    font-size: 1.8rem;
-    color: whitesmoke;
-    margin-bottom: 0.7rem;
+    font-size: 1.7rem;
+    color: #ced4da;
+    /* border-bottom: 1px solid black; */
+    margin-bottom: 0.1rem;
 }
 
+/* 
 div.line {
     width: 5rem;
     border-top: 2px solid #474747;
-    justify-self: center;
-}
+    justify-self: center; */
+
 
 div.header>h3 {
     text-align: center;
-    font-weight: bolder;
-    color: whitesmoke;
+    font-weight: 400;
+    font-size: 1rem;
+    color: #ced4da;
+    margin-bottom: 0.7rem;
 }
 
 form {
@@ -48,45 +54,129 @@ form>div {
     justify-content: center;
 }
 
-form>div>input {
-    padding: 0.5rem;
+form>input {
+    padding: 0.7rem 1rem;
+    justify-self: center;
     margin: 0.5rem;
-    width: 60%; /* etwas breiter für längere Eingaben */
-    border-radius: 0.3rem;
-    border: 1px solid blue;
+    width: 60%;
+    border-radius: 0.5rem;
+    border: 1.5px solid rgb(30, 40, 60);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
 }
 
-form>div>input::placeholder {
+form>input::placeholder {
+    text-align: center;
+    color: #555a63;
+}
+
+/* Grundlayout: Text im Date-Input zentrieren */
+input[type="date"] {
+    text-align: center;
+}
+
+/* Placeholder: sichtbar nur wenn Feld leer und nicht fokussiert */
+input[type="date"]:required:invalid::before {
+    content: attr(placeholder);
+    color: #555a63;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+/* Bei Fokus oder gültigem Datum verschwindet der Pseudo-Text */
+input[type="date"]:focus:required:invalid::before,
+input[type="date"]:valid::before {
+    content: "";
+}
+
+input[type="date"] {
+    position: relative;
+    text-align: center;
+
+}
+
+/* Wert unsichtbar solange leer */
+input[type="date"]:required:invalid {
+    color: transparent;
+    text-align: center;
+}
+
+/* Wert sichtbar bei Fokus ODER nach Auswahl */
+input[type="date"]:focus,
+input[type="date"]:valid {
+    color: black;
     text-align: center;
 }
 
 form>input[type="submit"] {
-    margin-top: 2rem;
-    padding: 0.5rem 2rem;
-    justify-self: center;
-    background-color: white;
-    border: 1px solid grey;
-    border-radius: 0.3rem;
+    display: block;
+    width: 50%;
+    margin: 1rem auto 0;
+    padding: 0.7rem;
+    background: rgb(44, 64, 104);
+    /* Primärblau */
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
+form>input[type="submit"]:hover {
+    background: #1458CC;
+    /* dunkleres Blau beim Hover */
+    transform: scale(1.02);
+    /* leichter "Lift"-Effekt */
+}
+
+form>input[type="submit"]:active {
+    transform: scale(0.98);
+    /* Feedback beim Klicken */
+}
+
+
 body {
-    background-image: url("../images/Gemälde_FIngerhutfeld.png");
-    background-size: cover;
+    margin: 0;
+    background-image: url("../images/Gemälde_dunkel.png");
+    background-size: 100% 100%;
     background-repeat: no-repeat;
-    height: 100vh;
+    min-height: 100vh;
 }
 
 div.popup>div.register {
-    width: 100%;
+    text-align: center;
+    margin-top: 1rem;
 }
 
-div.popup>div>a {
-    color: grey;
+div.popup>div.register>a {
+    color: #ced4da;
     text-align: center;
+    font-size: 0.9rem;
+    text-decoration: none;
+}
+
+div.popup>div.register>a:hover {
+    text-decoration: underline;
+    color: #FFFFFF
+}
+
+.logo {
+    display: block;
+    width: 56px;
+    /* oder 120px */
+    height: auto;
+    margin: 1rem auto 0.1rem auto;
+    /* zentrieren: 0 auto 0.8rem auto */
+    /* optional: */
+    /* filter: drop-shadow(0 2px 4px rgba(0,0,0,.3)); */
 }
 
 /* Optional: Erfolg- und Fehlermeldungen */
-div.error {
+/* div.error {
     color: red;
     text-align: center;
     margin-top: 1rem;
@@ -96,4 +186,4 @@ div.success {
     color: green;
     text-align: center;
     margin-top: 1rem;
-}
+} */

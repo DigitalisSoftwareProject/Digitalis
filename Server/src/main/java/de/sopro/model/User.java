@@ -1,9 +1,6 @@
 package de.sopro.model;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.DiscriminatorColumn;
-import jakarta.persistence.Entity;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.util.ArrayList;
@@ -19,7 +16,7 @@ import java.util.Date; //for birthdate
 @Entity
 @Getter
 @Setter
-@DiscriminatorValue("User")
+//@DiscriminatorValue("User")
 public class User extends GeneralUser {
 
     @NotBlank
@@ -39,10 +36,6 @@ public class User extends GeneralUser {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
 
     private List<DataObject> dataObjects = new ArrayList<>(); // the list can not be null.
-
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
-
-    private List<UserNotification> userNotifications = new ArrayList<>();
 
     // Default
     public User() {

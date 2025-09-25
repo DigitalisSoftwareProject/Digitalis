@@ -39,13 +39,12 @@ public class UserNotification {
 
     @ManyToOne(optional = false)
     @JsonIgnore
-    private User user;
+    private GeneralUser generalUser;
 
     @ManyToOne(optional = false)
     @JsonIgnore
     private DataObject dataObject;
-
-    // Default
+ // Default
     public UserNotification() {
 
     }

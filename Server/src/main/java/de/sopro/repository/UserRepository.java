@@ -8,8 +8,8 @@ import java.util.Date;
 
 
 
-public interface UserRepository extends CrudRepository<User, Integer> {
-
+public interface UserRepository extends CrudRepository<User, Long> {
+    Optional<User> findByUserId(Long userId);
     // Suche nach Username 
     Optional<User> findByUsername(String username);
 

@@ -16,7 +16,7 @@ interface DataObjectRepository {
 
     //funktionen die das Repository hat, wie man daten empfangen schicken kann
     fun getAllDataObjects(): Flow<List<DataObject>>
-    fun getDataObjectById(id: Int): Flow<DataObject?>
+    fun getDataObjectById(id: Long): Flow<DataObject?>
     suspend fun syncAll()
 }
 
@@ -29,7 +29,7 @@ class DefaultDataObjectRepository(
     //Funktion ruft Dao um alle DatenObjekte aus der lokaler Datenbank aufzurufen
     override fun getAllDataObjects() = DataObjectDao.findAllDataObjects()
     //Funktion ruft Dao um ein DatenObjekt, nach der dataObjectId aus der lokaler Datenbank aufzurufen
-    override fun getDataObjectById(id: Int) = DataObjectDao.findDataObjectById(id)
+    override fun getDataObjectById(id: Long) = DataObjectDao.findDataObjectById(id)
 
     //
     override suspend fun syncAll() {
@@ -69,8 +69,8 @@ class FakeDataObjectRepository : DataObjectRepository {
                 formName = "Hund",
                 description = "Ein Hund",
                 attributeList = listOf(
-                    Attribute(name = "Name", required = true),
-                    Attribute(name = "Alter", required = true)
+                    Attribute(name = "Name", ValueType.StringValue(""), required = true),
+                    Attribute(name = "Alter", ValueType.StringValue(""),required = true)
                 )
             ),
             values = listOf(
@@ -86,8 +86,8 @@ class FakeDataObjectRepository : DataObjectRepository {
                 formName = "Hund",
                 description = "Ein Hund",
                 attributeList = listOf(
-                    Attribute(name = "Name", required = true),
-                    Attribute(name = "Alter", required = true)
+                    Attribute(name = "Name", ValueType.StringValue(""),required = true),
+                    Attribute(name = "Alter", ValueType.StringValue(""), required = true)
                 )
             ),
             values = listOf(
@@ -97,7 +97,7 @@ class FakeDataObjectRepository : DataObjectRepository {
         )
     )
     override fun getAllDataObjects(): Flow<List<DataObject>> = flowOf(allDataObjects)
-    override fun getDataObjectById(id: Int): Flow<DataObject?> {
+    override fun getDataObjectById(id: Long): Flow<DataObject?> {
         // Finde das Objekt in der Liste, das die gegebene Id hat.
         // `find` gibt das erste passende Element oder null zurück.
         val foundObject = allDataObjects.find { it.dataObjectId == id }
@@ -110,7 +110,7 @@ class FakeDataObjectRepository : DataObjectRepository {
 
 class EmptyDataObjectRepository : DataObjectRepository {
     override fun getAllDataObjects() = flowOf(emptyList<DataObject>())
-    override fun getDataObjectById(id: Int) = flowOf(null)
+    override fun getDataObjectById(id: Long) = flowOf(null)
     override suspend fun syncAll() {
         //not implemented
     }

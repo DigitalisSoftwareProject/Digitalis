@@ -11,7 +11,7 @@ import kotlinx.serialization.Transient
 @Serializable
 @Entity(tableName = "objects")
 data class DataObject (
-    @PrimaryKey val dataObjectId: Int,
+    @PrimaryKey val dataObjectId: Long,
     val userName: String,
     val form: Form,
     //liste an Pairs mit name und wert
