@@ -1,0 +1,25 @@
+Zielbestimmungen
+3.1 Muss-Kriterien
+•	Es wird sowohl eine Webanwendung als auch eine Android-App (funktionsfähig ab Android 11) bereitgestellt.
+•	Über die Anwendung können bereits erstellte Meldeformulare ausgewählt werden. Diese basieren auf vorgegebenen Standards nach XÖV.
+•	Meldeformulare können von Admins basierend auf dem Standardaustauschformat exportiert werden zum Datenaustausch zwischen verschiedenen Systemen. Außerdem können Admins Meldeformulare aus anderen Systemen importieren, wenn diese als XML-Datei nach dem Standard vorliegen.
+•	Admins können Meldeformulare über die Webpage konfigurieren. Attribute können dabei frei gewählt werden.
+•	User können Meldeformulare über App und Webpage auswählen, das Formular mit Objektdaten befüllen und diese abschicken. Außerdem ist es Usern möglich, bereits gemeldete Objekte zu ändern (Revision). Die Revision verweist dabei auf den Vorgänger.
+•	User können selbst angelegte und freigegebene Objekte der Kommune einsehen.
+•	Reporter können alle gemeldeten Objekte aller Arten einer Instanz einsehen.
+•	Das Gesamtsystem muss auf beliebigen geeigneten Systemen lauffähig sein. Dafür muss auf dem System Docker lauffähig sein.
+•	Admins können den Formularen Trigger hinzufügen. Die Trigger sorgen dafür, dass der Admin benachrichtigt oder die Meldung abgelehnt wird.
+•	Anmeldung und Registrierung ist über die Webanwendung und App möglich.
+3.2 Soll-Kriterien
+•	User werden vom System in Echtzeit benachrichtigt, wenn eine Meldung abgelehnt wurde.
+•	Benutzeroberflächen erlaubt die Filterung/Suche von Objekten und Formulare.
+•	Der eigene User braucht seine persönlichen Daten (Name, Geburtsdatum, Anschrift) bei einer Meldung nicht nochmal angeben. Diese werden vom System automatisch übernommen.
+3.3 Kann-Kriterien
+•	Reporter können Statistiken anhand gemeldeter Objekte visualisieren.
+•	Datenschutz wird berücksichtigt; nur berechtigte Anwender können bestimmte Daten einsehen.
+•	Es erfolgen Push-Benachrichtigungen über die App.
+•	Sicherer interner Transfer von Daten.
+3.4 Abgrenzungskriterien
+•	App soll nicht für die spezifischen Rollen der Admins und der Reporter implementiert werden, sondern nur für die Rolle der User.
+•	Kein Austausch von Objektdaten zwischen Kommunen. Nur der Austausch von Formularen nach dem definierten Standard wird implementiert über Export/Import.
+•	Keine direkte Vermittlung von Formulardaten zwischen den Ämtern. Dies müssen die Kommunen selbst veranlassen.
