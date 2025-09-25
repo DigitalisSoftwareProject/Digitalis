@@ -4,17 +4,16 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.core.userdetails.User;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationSuccessHandler;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.http.HttpMethod;
 
 // Für HTTP Request/Response:
 import jakarta.servlet.http.HttpServletRequest;
@@ -30,80 +29,99 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-
-            // Standard Web-Anfragen
-            .csrf(csrf -> csrf
-                .ignoringRequestMatchers("/api/**") // CSRF nur für Web, nicht für mobile  
-            )
-                
-            // Authorize requests
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**", "/h2-console/**"))
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests((requests) -> requests
-                // Allow public access to login, register, CSS and H2 console
+                // API-Endpunkte: Nur POST-Anfragen für Login/Register, Rest ist geschützt
+                .requestMatchers(HttpMethod.POST, "/api/login").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/registrieren").permitAll() // Benennung des API-Endpunkts korrigieren
+                .requestMatchers("/api/**").authenticated()
+
+                // Web-Interface:
                 .requestMatchers("/", "/login", "/register", "/css/**", "/h2-console/**").permitAll()
-                
-                // Only authenticated users can access /homepage
                 .requestMatchers("/home").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/reporter/**").hasRole("REPORTER")
                 .requestMatchers("/user/**").hasRole("USER")
-                // Any other request requires authentication
+
                 .anyRequest().authenticated()
             )
-            // Configure login form
             .formLogin((form) -> form
-                .loginPage("/login")                // custom login page
-                .successHandler(authenticationSuccessHandler()) // <-- dein Custom Handler
+                .loginPage("/login")
+                .successHandler(authenticationSuccessHandler())
                 .permitAll()
             )
-            // Configure logout
             .logout((logout) -> logout
-                .logoutSuccessUrl("/login?logout") // redirect to login page after logout
+                .logoutSuccessUrl("/login?logout")
                 .permitAll()
             )
-            // Disable CSRF for H2 console and allow frames (needed for H2 console)
-            .csrf(csrf -> csrf.ignoringRequestMatchers("/h2-console/**", "/api/login"))
-            .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.sameOrigin()));
+            .addFilterBefore(jwtAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class)
+            .headers(headers -> headers.frameOptions(frameOptions -> frameOptions.sameOrigin()))
+            .exceptionHandling(exceptions -> exceptions
+                .authenticationEntryPoint((request, response, authException) -> {
+                    String requestPath = request.getRequestURI();
+                    if (requestPath.startsWith("/api/")) {
+                        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                        response.setContentType("application/json;charset=UTF-8");
+                        response.getWriter().write(
+                            "{\"error\":\"Unauthorized\",\"status\":\"error\",\"message\":\"Authentication required\"}"
+                        );
+                    } else {
+                        response.sendRedirect("/login");
+                    }
+                })
+                .accessDeniedHandler((request, response, accessDeniedException) -> {
+                    String requestPath = request.getRequestURI();
+                    if (requestPath.startsWith("/api/")) {
+                        response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                        response.setContentType("application/json;charset=UTF-8");
+                        response.getWriter().write(
+                            "{\"error\":\"Access Denied\",\"status\":\"error\",\"message\":\"Insufficient permissions\"}"
+                        );
+                    } else {
+                        response.sendRedirect("/login?denied");
+                    }
+                })
+            );
 
         return http.build();
     }
-
+                
+                
+    @Bean
+    public AuthenticationSuccessHandler authenticationSuccessHandler() {
+        return new SimpleUrlAuthenticationSuccessHandler() {
+            @Override
+            public void onAuthenticationSuccess(HttpServletRequest request, 
+                                              HttpServletResponse response, 
+                                              Authentication authentication) throws IOException {
+                
+                String redirectUrl = "/user/home"; // Default
+                
+                // Prüfe die Rollen
+                for (GrantedAuthority authority : authentication.getAuthorities()) {
+                    String role = authority.getAuthority();
+                    if (role.equals("ROLE_ADMIN")) {
+                        redirectUrl = "/admin/home";
+                        break;
+                    } else if (role.equals("ROLE_REPORTER")) {
+                        redirectUrl = "/reporter/home";
+                        break;
+                    } else if (role.equals("ROLE_USER")) {
+                        redirectUrl = "/user/home";
+                        break;
+                    }
+                }
+                
+                System.out.println("Umleitung nach Login: " + redirectUrl);
+                getRedirectStrategy().sendRedirect(request, response, redirectUrl);
+            }
+        };
+    }
 
     @Bean
-public AuthenticationSuccessHandler authenticationSuccessHandler() {
-    return new SimpleUrlAuthenticationSuccessHandler() {
-        @Override
-        public void onAuthenticationSuccess(HttpServletRequest request, 
-                                          HttpServletResponse response, 
-                                          Authentication authentication) throws IOException {
-            
-            String redirectUrl = "/user/home"; // Default
-            
-            // Prüfe die Rollen
-            for (GrantedAuthority authority : authentication.getAuthorities()) {
-                String role = authority.getAuthority();
-                if (role.equals("ROLE_ADMIN")) {
-                    redirectUrl = "/admin/home";
-                    break;
-                } else if (role.equals("ROLE_REPORTER")) {
-                    redirectUrl = "/reporter/home";
-                    break;
-                } else if (role.equals("ROLE_USER")) {
-                    redirectUrl = "/user/home";
-                    break;
-                }
-            }
-            
-            System.out.println("Umleitung nach Login: " + redirectUrl);
-            getRedirectStrategy().sendRedirect(request, response, redirectUrl);
-        }
-    };
-}
-
-   
-
-	@Bean
-	public PasswordEncoder passwordEncoder() {
-    	return new BCryptPasswordEncoder();
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
     }
 
     @Bean

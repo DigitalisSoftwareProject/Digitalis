@@ -28,6 +28,9 @@ public class InitService {
     AdminRepository adminRepository;
 
     @Autowired
+    ReporterRepository reporterRepository;
+
+    @Autowired
     UserRepository userRepository;
 
     @Autowired
@@ -54,21 +57,17 @@ public class InitService {
             adminRepository.save(admin);
             System.out.println("Admin  erstellt");
         }
-        /*
-        if (!userRepository.existsByUsername("lisa")) {
-            Date birthdate1 = (Date) new SimpleDateFormat("dd.MM.yyyy").parse("15.08.1998");
-            userRepository.save(new User(2L,
-                    "lisa",
-                    passwordEncoder.encode("securePW1"),
-                    "Lisa",
-                    "Müller",
-                    birthdate1,
-                    "Sonnenweg 10"));
-            System.out.println("User 'lisa' erstellt");
+        
+        if (!reporterRepository.existsByUsername("reporter")) {
+            reporterRepository.save(new Reporter(2L,
+                    "reporter",
+                    passwordEncoder.encode("password"),
+                    1));
+            System.out.println("Reporter 'reporter' erstellt");
         }
 
         if (!userRepository.existsByUsername("user")) {
-            Date birthdate2 = (Date) new SimpleDateFormat("dd.MM.yyyy").parse("30.01.1992");
+            java.sql.Date birthdate2 = java.sql.Date.valueOf(LocalDate.of(1992, 1, 30));
             userRepository.save(new User(3L,
                     "user",
                     passwordEncoder.encode("password"),
@@ -78,7 +77,8 @@ public class InitService {
                     "Bergstraße 7"));
             System.out.println("User 'user' erstellt");
         }
-         */
+            
+         
         // Initialize Forms
         Optional<Form> maybeForm = formRepository.findByName("Bikebrennen");
         if (maybeForm.isEmpty()) {
