@@ -53,6 +53,9 @@ public class Attribute {
     @JacksonXmlProperty(isAttribute = true, localName = "attributeType") // can also be changed to a Tag
     private AttributeType attributeType;
 
+    @JacksonXmlText
+    private String value;
+
     @ManyToOne(optional = false)
     @JsonIgnore
     @JsonBackReference("attribute-form") // to avoid cycle error: @JsonManagedReference in form
