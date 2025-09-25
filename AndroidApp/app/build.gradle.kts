@@ -47,6 +47,18 @@ android {
 
 
 dependencies {
+    // Retrofit
+    implementation("com.squareup.retrofit2:retrofit:3.0.0")
+    implementation("com.squareup.retrofit2:converter-gson:3.0.0")
+// OkHttp
+    implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
+// Coroutines
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
+// ViewModel
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0")
+
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3")
 
 // Retrofit 3 + official Kotlinx-Converter (BOM)
     implementation(platform(libs.retrofit.bom))
@@ -69,7 +81,7 @@ dependencies {
     implementation(libs.androidx.compose.material3.window.size.class1)
     implementation(libs.androidx.runtime)
     implementation(libs.androidx.foundation)
-    implementation(libs.protolite.well.known.types)
+    implementation(libs.androidx.runtime.android)
     ksp(libs.room.compiler)
 
     // Navigation-Compose

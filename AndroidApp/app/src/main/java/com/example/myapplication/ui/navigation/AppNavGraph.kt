@@ -21,10 +21,12 @@ import com.example.myapplication.ui.home.HomeScreen
 import com.example.myapplication.ui.dataObjects.ShowDataObjectsScreen
 import com.example.myapplication.ui.loginRegistration.LoginRegistrationScreen
 import com.example.myapplication.ui.dataObjects.DataObjectDetailScreen
+import com.example.myapplication.ui.loginRegistration.LoginRegistrationViewModel
 
 @Composable
 fun AppNavHost (
     navController: NavHostController,
+    loginViewModel: LoginRegistrationViewModel,
     modifier: Modifier = Modifier
 ) {
     NavHost(
@@ -60,7 +62,9 @@ fun AppNavHost (
             route = RootGraph.LoginRegistration.route,
             startDestination = RootGraph.LoginRegistration.startingDestination.route
         ) {
-            composable(AppDestination.LoginRegistrationDestination.route) { LoginRegistrationScreen(navController)}
+            composable(AppDestination.LoginRegistrationDestination.route) {
+                LoginRegistrationScreen(navController, loginViewModel)
+            }
         }
 
         //eine navigatin für ein Objekt

@@ -1,76 +1,70 @@
 package com.example.myapplication.data
-import kotlinx.coroutines.flow.Flow
 
-import com.example.myapplication.persistence.dao.DataObjectDao
-import com.example.myapplication.network.api.DataObjectService
-import com.example.myapplication.model.Attribute
-import com.example.myapplication.model.DataObject
-import com.example.myapplication.model.Form
+import android.util.Log
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
-import com.example.myapplication.model.ValueType
-import com.example.myapplication.model.toValueType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-interface DataObjectRepository {
+import com.example.myapplication.persistence.dao.DataObjectDao
+import com.example.myapplication.network.api.DataObjectService
+import com.example.myapplication.model.DataObject
 
-    //funktionen die das Repository hat, wie man daten empfangen schicken kann
+interface DataObjectRepository {
+    // Funktionen die das Repository hat, wie man Daten empfangen/schicken kann
     fun getAllDataObjects(): Flow<List<DataObject>>
     fun getDataObjectById(id: Long): Flow<DataObject?>
     suspend fun syncAll()
 }
 
-
-//Repository in dem die DatenObjecte gespeichert werden
+// Repository in dem die DataObjects gespeichert werden
 class DefaultDataObjectRepository(
-    private val DataObjectDao: DataObjectDao,
-    private val DataObjectService: DataObjectService
+    private val dataObjectDao: DataObjectDao,
+    private val dataObjectService: DataObjectService
 ) : DataObjectRepository {
-    //Funktion ruft Dao um alle DatenObjekte aus der lokaler Datenbank aufzurufen
-    override fun getAllDataObjects() = DataObjectDao.findAllDataObjects()
-    //Funktion ruft Dao um ein DatenObjekt, nach der dataObjectId aus der lokaler Datenbank aufzurufen
-    override fun getDataObjectById(id: Long) = DataObjectDao.findDataObjectById(id)
-
-    //
-    override suspend fun syncAll() {
-        withContext(Dispatchers.IO) {
-            //finde alle DatenObjekte die ein Update brauchen
-            val pending = DataObjectDao.findPendingUpdates()
-            pending.forEach { dataObject ->
-                //update alle DatenObjekte die ein Update brauchen
-                DataObjectService.updateDataObject(
-                    dataObjectId = dataObject.dataObjectId,
-                    userName = dataObject.userName,
-                    form = dataObject.form,
-                    values = dataObject.values
-                )
-            }
-        }
-    }
-
-
 
     companion object {
         private const val TAG = "DefaultDataObjectRepository"
     }
+
+    // Funktion ruft DAO um alle DataObjects aus der lokalen Datenbank aufzurufen
+    override fun getAllDataObjects() = dataObjectDao.findAllDataObjects()
+
+    // Funktion ruft DAO um ein DataObject nach der dataObjectId aus der lokalen Datenbank aufzurufen
+    override fun getDataObjectById(id: Long) = dataObjectDao.findDataObjectById(id)
+
+    override suspend fun syncAll() {
+        withContext(Dispatchers.IO) {
+            try {
+                Log.d(TAG, "Syncing all data objects...")
+                val networkDataObjects = dataObjectService.getAllNetworkDataObjects()
+                Log.d(TAG, "Fetched ${networkDataObjects.size} data objects from the server.")
+
+                dataObjectDao.deleteAll()
+                dataObjectDao.insertAll(networkDataObjects)
+                Log.d(TAG, "Data objects synced successfully.")
+            } catch (e: Exception) {
+                Log.e(TAG, "Error syncing data objects: ${e.message}", e)
+                throw e
+            }
+        }
+    }
 }
 
-
-
-
-//für tests, hardgecodete Objecte
+/*
+// Für Tests, hardcodierte Objekte
 class FakeDataObjectRepository : DataObjectRepository {
     private val allDataObjects = listOf(
         DataObject(
-            dataObjectId = 1 ,
-            userName = "Hans",
+            dataObjectId = 1,
+            userName = "HansTest",
             form = Form(
                 formId = 1,
                 formName = "Hund",
                 description = "Ein Hund",
                 attributeList = listOf(
                     Attribute(name = "Name", ValueType.StringValue(""), required = true),
-                    Attribute(name = "Alter", ValueType.StringValue(""),required = true)
+                    Attribute(name = "Alter", ValueType.StringValue(""), required = true)
                 )
             ),
             values = listOf(
@@ -79,14 +73,14 @@ class FakeDataObjectRepository : DataObjectRepository {
             )
         ),
         DataObject(
-            dataObjectId = 2 ,
-            userName = "Peter",
+            dataObjectId = 2,
+            userName = "PeterTest",
             form = Form(
                 formId = 1,
                 formName = "Hund",
                 description = "Ein Hund",
                 attributeList = listOf(
-                    Attribute(name = "Name", ValueType.StringValue(""),required = true),
+                    Attribute(name = "Name", ValueType.StringValue(""), required = true),
                     Attribute(name = "Alter", ValueType.StringValue(""), required = true)
                 )
             ),
@@ -96,7 +90,9 @@ class FakeDataObjectRepository : DataObjectRepository {
             )
         )
     )
+
     override fun getAllDataObjects(): Flow<List<DataObject>> = flowOf(allDataObjects)
+
     override fun getDataObjectById(id: Long): Flow<DataObject?> {
         // Finde das Objekt in der Liste, das die gegebene Id hat.
         // `find` gibt das erste passende Element oder null zurück.
@@ -107,14 +103,12 @@ class FakeDataObjectRepository : DataObjectRepository {
 
     override suspend fun syncAll() {}
 }
+*/
 
 class EmptyDataObjectRepository : DataObjectRepository {
     override fun getAllDataObjects() = flowOf(emptyList<DataObject>())
     override fun getDataObjectById(id: Long) = flowOf(null)
     override suspend fun syncAll() {
-        //not implemented
+        // not implemented
     }
-
-    private fun notImplemented(): Nothing = throw NotImplementedError("Not used in preview")
-
 }

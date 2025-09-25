@@ -19,15 +19,15 @@ sealed class ValueType {
     @Serializable
     data class DateValue(val value: Long) : ValueType()
 
-    @Serializable
-    data class ObjectValue(val value: DataObject) : ValueType()
+    //@Serializable
+    //data class ObjectValue(val value: DataObject) : ValueType()
 }
 
 fun String.toValueType() = ValueType.StringValue(this)
 fun Int.toValueType() = ValueType.IntValue(this)
 fun Double.toValueType() = ValueType.DoubleValue(this)
 fun Date.toValueType() = ValueType.DateValue(this.time)
-fun DataObject.toValueType() = ValueType.ObjectValue(this)
+//fun DataObject.toValueType() = ValueType.ObjectValue(this)
 
 // OPTIONAL: Also add conversion back to actual values
 fun ValueType.toActualValue(): Any = when (this) {
@@ -35,5 +35,5 @@ fun ValueType.toActualValue(): Any = when (this) {
     is ValueType.IntValue -> value
     is ValueType.DoubleValue -> value
     is ValueType.DateValue -> Date(value)
-    is ValueType.ObjectValue -> value
+    //is ValueType.ObjectValue -> value
 }

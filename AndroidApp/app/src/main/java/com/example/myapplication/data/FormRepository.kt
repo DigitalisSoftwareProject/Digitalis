@@ -50,8 +50,8 @@ class FakeFormRepository : FormRepository {
             formName = "Hund",
             description = "Ein Hund",
             attributeList = listOf(
-                Attribute(name = "Name", ValueType.StringValue(""),  required = true),
-                Attribute(name = "Alter", ValueType.IntValue(0), required = true)
+                Attribute(name = "Name",  required = true),
+                Attribute(name = "Alter", required = true)
             )
         ),
         Form(
@@ -59,9 +59,9 @@ class FakeFormRepository : FormRepository {
             formName = "Pferd",
             description = "Ein Pferd",
             attributeList = listOf(
-                Attribute(name = "Name", ValueType.StringValue(""), required = true),
-                Attribute(name = "Alter", ValueType.IntValue(0), required = true),
-                Attribute(name = "Gewicht", ValueType.IntValue(0), required = false)
+                Attribute(name = "Name", required = true),
+                Attribute(name = "Alter", required = true),
+                Attribute(name = "Gewicht", required = false)
             )
 
         )
