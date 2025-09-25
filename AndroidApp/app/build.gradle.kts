@@ -41,6 +41,8 @@ android {
     buildFeatures {
         compose = true
     }
+    buildToolsVersion = "34.0.0"
+    ndkVersion = "29.0.14033849 rc4"
 }
 
 
@@ -67,6 +69,7 @@ dependencies {
     implementation(libs.androidx.compose.material3.window.size.class1)
     implementation(libs.androidx.runtime)
     implementation(libs.androidx.foundation)
+    implementation(libs.protolite.well.known.types)
     ksp(libs.room.compiler)
 
     // Navigation-Compose
