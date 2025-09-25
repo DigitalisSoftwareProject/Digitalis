@@ -56,8 +56,14 @@ public class AdminController {
     @PostMapping("/admin/meldeformulare/new")
     public String releaseForm(@RequestBody Form form, Model model) {
         try {
-            formRepository.save(form);
-            return "redirect:/admin/home";
+            Optional<Form> maybeForm = formRepository.findByName(form.getName());
+            if (maybeForm.isEmpty()) {
+                formRepository.save(form);
+                return "redirect:/admin/home";
+            } else {
+                model.addAttribute("error", "Formular gibt es bereits");
+                return "error";
+            }
         } catch (Exception e) {
             model.addAttribute("error", "Formular konnte nicht gespeichert werden");
             return "error";

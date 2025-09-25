@@ -113,10 +113,10 @@ public class UserController {
             if (maybeNotifications.isPresent()){
                 List<UserNotification> userNotificationList = maybeNotifications.get();
                 model.addAttribute("notifications", userNotificationList);
-                return "inbox";
+                return "overview";
             } else {
                 model.addAttribute("notifications", "Es gibt keine Nachrichten");
-                return "inbox";
+                return "overview";
             }
         } else {
             model.addAttribute("error", "Es gab Probleme beim Usertoken");
