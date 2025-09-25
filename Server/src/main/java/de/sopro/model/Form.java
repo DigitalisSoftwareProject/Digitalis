@@ -88,4 +88,8 @@ public class Form {
     public List<Attribute> getAttributes() {
         return attributes;
     }
+
+    public Long getFormId() {
+        return FormId;
+    }
 }

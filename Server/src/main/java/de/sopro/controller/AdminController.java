@@ -40,7 +40,7 @@ public class AdminController {
         List<HomepageObjects> homepageObjectsList = new ArrayList<>();
         homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare/konfigurieren",
                 "neues Meldeformular konfigurieren"));
-        homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare",
+        homepageObjectsList.add(new HomepageObjects("/admin/objektfreigabe",
                 "Objekte einsehen"));
         homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare",
                 "Meldeformular einsehen"));
@@ -75,13 +75,45 @@ public class AdminController {
     // Returns a list of all forms to choose one for object release
     @GetMapping("/admin/objektfreigabe")
     public String allForms(Model model) {
-        // model.addAttribute("items",formRepository.findAll());
+        /*
+        List<Form> formList = (List<Form>) formRepository.findAll();
+        List<HomepageObjects> websiteObjects = new ArrayList<>();
+        for (Form form : formList){
+            String link = "admin/objektfreigabe/meldeformular/" + form.getName();
+            websiteObjects.add(new HomepageObjects(link, form.getName()));
+        }
+        model.addAttribute("items", websiteObjects);
+        */
         // Example data for the web frontend to test html
         List<HomepageObjects> homepageObjectsList = new ArrayList<>();
         homepageObjectsList.add(new HomepageObjects("/testlink1", "Formular 1"));
         homepageObjectsList.add(new HomepageObjects("/testlink2", "Formular 2"));
         homepageObjectsList.add(new HomepageObjects("/testlink3", "Formular 3"));
         model.addAttribute("items", homepageObjectsList);
+        return "list";
+    }
+
+    // Show dataobjects to
+    @GetMapping("/admin/objektfreigabe/meldeformular/{name}")
+    public String showObjectofForm(@PathVariable String name, Model model) {
+        Optional<Form> maybeForm = formRepository.findByName(name);
+        if (maybeForm.isPresent()) {
+            Form form = maybeForm.get();
+            Optional<List<DataObject>> maybeDataObjectList = objectRepository.findByForm(form);
+            if (maybeDataObjectList.isPresent()){
+                List<DataObject> dataObjectList = maybeDataObjectList.get();
+                List<HomepageObjects> websiteObjects = new ArrayList<>();
+                for (DataObject dataObject : dataObjectList) {
+                    if (dataObject.getStatus() != Status.RELEASED) {
+                        // String for Put Request to change status
+                        String link = "/admin/objekt/status-ändern/" + dataObject.getObjectID().toString();
+                        websiteObjects.add(new HomepageObjects(link, dataObject.getObjectID().toString()));
+                    }
+                }
+                model.addAttribute("items", websiteObjects);
+                return "list";
+            }
+        }
         return "list";
     }
 
