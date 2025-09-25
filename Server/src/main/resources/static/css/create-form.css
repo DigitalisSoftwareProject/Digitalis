@@ -18,6 +18,8 @@ h1 {
 input#meldeformular-name {
     padding: 0.5rem;
     text-align: center;
+    border-radius: 0.5rem;
+    border: 1px solid black;
 }
 
 input#meldeformular-name::placeholder {
@@ -39,6 +41,7 @@ table#table {
 th {
     text-align: center;
     /* border: 1px solid lime; */
+    padding: 0.5rem;
 }
 
 td {
@@ -49,13 +52,22 @@ td {
     border-top: 1px solid #cdcdcd;
 }
 
+td>input {
+    text-align: center;
+}
+
 tr#table-header {
-    background-color: grey;
+    background-color: #a6a6a6;
 }
 
 div.content>button {
     /* max-width: 20rem; */
     padding: 0.4rem;
+    background-color: #5b74a5;
+    color: whitesmoke;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
 }
 
 select,
@@ -69,11 +81,13 @@ div#popup {
     left: 50vw;
     top: 50vh;
     transform: translate(-50%, -50%) scale(0);
-    background-color: #d5d5e7;
+    background-color: #ffffff;
     padding: 2rem;
     border-radius: 1rem;
     display: grid;
     justify-content: center;
+    z-index: 2;
+    gap: 1rem;
 }
 
 div#popup.active {
@@ -94,6 +108,25 @@ button#close-popup {
     position: absolute;
     right: 1rem;
     top: 1rem;
+    border: none;
+    background: none;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+div#popup>button,
+button#submit {
+    background-color: #2c4068;
+    width: 20rem;
+    justify-self: center;
+    border: none;
+    cursor: pointer;
+    border-radius: 0.5rem;
+    padding: 0.6rem;
+    color: whitesmoke;
+    font-size: 1.0rem;
+    margin-top: 2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 div#popup>div.trigger-selection {
@@ -118,4 +151,33 @@ div#popup>div.trigger-selection {
 td.trigger-column>div>div {
     font-size: 0.8rem;
     /* color: beige; */
+}
+
+
+div#back {
+    background-color: rgba(0, 0, 0, 0.614);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    transform: scale(0);
+    z-index: 1;
+}
+
+div#back.active {
+    transform: scale(1);
+}
+
+div#popup>div.trigger-selection>span {
+    align-content: center;
+}
+
+div#popup>div.trigger-selection>span>select,
+div#popup>div.trigger-selection>span>input {
+    padding: 0.6rem 0.8rem;
+}
+
+div#popup>div.trigger-selection>span>select>option {
+    padding: 1rem;
 }

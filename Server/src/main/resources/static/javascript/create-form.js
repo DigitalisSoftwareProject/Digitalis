@@ -76,6 +76,8 @@ function openPopup(index) {
     // open the popup
     const popup = document.getElementById("popup")
     popup.classList.add("active")
+    const back = document.getElementById("back")
+    back.classList.add("active")
 
     // set comparison type options
     const comparisonType = document.getElementById("comparison-type")
@@ -118,6 +120,8 @@ function openPopup(index) {
 function closePopup() {
     const popup = document.getElementById("popup")
     popup.classList.remove("active")
+    const back = document.getElementById("back")
+    back.classList.remove("active")
 }
 document.getElementById("close-popup").addEventListener("click", closePopup)
 
