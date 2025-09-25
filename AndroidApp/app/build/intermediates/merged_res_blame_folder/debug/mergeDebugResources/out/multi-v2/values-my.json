@@ -1,27 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.myapplication.app-mergeDebugResources-45:/values-my/values-my.xml",
+            "outputFile": "com.example.myapplication.app-mergeDebugResources-44:/values-my/values-my.xml",
             "map": [
                 {
-                    "source": "/home/t14/.gradle/caches/8.13/transforms/1ddf8aa412197521cb47ee27187ae125/transformed/core-1.17.0/res/values-my/values-my.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,158,262,365,467,572,678,797",
-                        "endColumns": "102,103,102,101,104,105,118,100",
-                        "endOffsets": "153,257,360,462,567,673,792,893"
-                    },
-                    "to": {
-                        "startLines": "3,4,5,6,7,8,9,83",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "184,287,391,494,596,701,807,8692",
-                        "endColumns": "102,103,102,101,104,105,118,100",
-                        "endOffsets": "282,386,489,591,696,802,921,8788"
-                    }
-                },
-                {
-                    "source": "/home/t14/.gradle/caches/8.13/transforms/441df375dd0a043ffc003903c22f1c9d/transformed/material3-release/res/values-my/values-my.xml",
+                    "source": "/home/t14/.gradle/caches/8.13/transforms/89d34ec8ba7bf781dceabee9ec42d7be/transformed/material3-release/res/values-my/values-my.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -38,7 +21,7 @@
                     }
                 },
                 {
-                    "source": "/home/t14/.gradle/caches/8.13/transforms/ec2c3494a7be6b277c8b2dbf7dcb0f41/transformed/foundation-release/res/values-my/values-my.xml",
+                    "source": "/home/t14/.gradle/caches/8.13/transforms/908f6ee4dc079d0592f355b90acb7b94/transformed/foundation-release/res/values-my/values-my.xml",
                     "from": {
                         "startLines": "2,3,4",
                         "startColumns": "4,4,4",
@@ -55,7 +38,24 @@
                     }
                 },
                 {
-                    "source": "/home/t14/.gradle/caches/8.13/transforms/13501e52dcb3509dc5264d2832b000ac/transformed/ui-release/res/values-my/values-my.xml",
+                    "source": "/home/t14/.gradle/caches/8.13/transforms/7bfd689bae7eec10d5165e130569c4fd/transformed/core-1.17.0/res/values-my/values-my.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,158,262,365,467,572,678,797",
+                        "endColumns": "102,103,102,101,104,105,118,100",
+                        "endOffsets": "153,257,360,462,567,673,792,893"
+                    },
+                    "to": {
+                        "startLines": "3,4,5,6,7,8,9,83",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "184,287,391,494,596,701,807,8692",
+                        "endColumns": "102,103,102,101,104,105,118,100",
+                        "endOffsets": "282,386,489,591,696,802,921,8788"
+                    }
+                },
+                {
+                    "source": "/home/t14/.gradle/caches/8.13/transforms/d5e7508d6820ecb7156f3e1f21c1bbaa/transformed/ui-release/res/values-my/values-my.xml",
                     "from": {
                         "startLines": "3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",

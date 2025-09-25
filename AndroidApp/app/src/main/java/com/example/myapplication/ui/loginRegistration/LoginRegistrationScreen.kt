@@ -4,8 +4,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -21,6 +23,8 @@ import com.example.myapplication.ui.navigation.navigateTopLevel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 
 import com.example.myapplication.ui.navigation.AppDestination
 
@@ -69,7 +73,7 @@ fun LoginRegistrationScreen(
             value = password,
             onValueChange = { password = it },
             label = { Text("Passwort") },
-            enabled = loginState !is LoginState.Loading
+            enabled = loginState !is LoginState.Loading,
             visualTransformation = PasswordVisualTransformation(), // Versteckt die Zeichen als Punkte
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password) // Optimiert die Tastatur
         )
