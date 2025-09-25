@@ -56,7 +56,6 @@ public class Form {
      * 
      * 
      */
-
     @OneToMany(mappedBy = "form")
     @JsonManagedReference("attribute-form") // to avoid cycle error: @JsonBackReference in Attribute
     @JacksonXmlElementWrapper(localName = "attributes") // Attribute-List-Wrapper
