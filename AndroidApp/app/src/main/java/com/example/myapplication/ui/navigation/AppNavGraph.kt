@@ -16,12 +16,13 @@ import androidx.navigation.navigation
 
 //Die Seiten auf die navigiert wird
 import com.example.myapplication.R
-import com.example.myapplication.ui.formFillout.FormFilloutScreen
+import com.example.myapplication.ui.formFillout.NameViewModel
 import com.example.myapplication.ui.home.HomeScreen
 import com.example.myapplication.ui.dataObjects.ShowDataObjectsScreen
 import com.example.myapplication.ui.loginRegistration.LoginRegistrationScreen
 import com.example.myapplication.ui.dataObjects.DataObjectDetailScreen
 import com.example.myapplication.ui.loginRegistration.LoginRegistrationViewModel
+import com.example.myapplication.ui.formFillout.FormFilloutScreen
 
 @Composable
 fun AppNavHost (
@@ -85,6 +86,11 @@ fun AppNavHost (
             }
         }
     }
+}
+
+@Composable
+fun FromFilloutScreen(x0: NavHostController) {
+    TODO("Not yet implemented")
 }
 
 

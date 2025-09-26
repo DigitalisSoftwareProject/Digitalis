@@ -14,7 +14,7 @@ interface FormRepository {
     fun getAllForms(): Flow<List<Form>>
     fun getFormById(id: Long): Flow<Form?>
     suspend fun syncAll()
-}
+
 
 
 //Repository in dem die DatenObjecte gespeichert werden
@@ -30,9 +30,6 @@ class DefaultFormRepository(
     override suspend fun syncAll() {
         //test
     }
-
-
-
 
     companion object {
         private const val TAG = "DefaultFormRepository"
@@ -86,5 +83,5 @@ class EmptyFormRepository : FormRepository {
     }
 
     private fun notImplemented(): Nothing = throw NotImplementedError("Not used in preview")
-
+}
 }
