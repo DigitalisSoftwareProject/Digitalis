@@ -27,7 +27,7 @@ interface AppContainer {
 
 class DefaultAppContainer(private val context: Context) : com.example.myapplication.di.AppContainer {
 
-    private val tokenManager = NetworkModule.provideTokenmanager(context)
+    private val tokenManager = NetworkModule.provideTokenManager(context)
     private val okHttpClient = NetworkModule.provideOkHttpClient(tokenManager)
     private val retrofit = NetworkModule.provideRetrofit(okHttpClient)
 

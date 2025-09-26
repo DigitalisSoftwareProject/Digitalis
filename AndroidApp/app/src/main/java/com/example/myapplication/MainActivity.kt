@@ -18,6 +18,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.compose.rememberNavController
+import com.example.myapplication.data.ConfigRepository
 import com.example.myapplication.data.TokenManager
 import com.example.myapplication.data.UserRepository
 import com.example.myapplication.network.NetworkModule
@@ -32,6 +33,7 @@ class MainActivity : ComponentActivity() {
 
     private lateinit var tokenManager: TokenManager
     private lateinit var userRepo: UserRepository
+    private lateinit var configRepository: ConfigRepository
     private lateinit var loginViewModel: LoginRegistrationViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -55,13 +57,14 @@ class MainActivity : ComponentActivity() {
         }
     }
     private fun setupDependencies() {
-        tokenManager = NetworkModule.provideTokenmanager(this)
+        configRepository = ConfigRepository(this)
+        tokenManager = NetworkModule.provideTokenManager(this)
         val okHttpClient = NetworkModule.provideOkHttpClient(tokenManager)
         val retrofit = NetworkModule.provideRetrofit(okHttpClient)
         val authService = NetworkModule.provideAuthService(retrofit)
         val userRepository = UserRepository(authService, tokenManager)
 
-        val factory = LoginViewModelFactory(userRepository)
+        val factory = LoginViewModelFactory(userRepository, configRepository)
         loginViewModel = ViewModelProvider(this, factory)[LoginRegistrationViewModel::class.java]
     }
 }
