@@ -14,9 +14,13 @@ dimen padding_extra_large
 dimen padding_large
 dimen padding_medium
 dimen padding_small
+drawable blume
 drawable ic_launcher_background
 drawable ic_launcher_foreground
+drawable img
+drawable login_bild
 mipmap ic_launcher
+mipmap ic_launcher1
 mipmap ic_launcher_round
 string app_name
 string dataObjectDetail_title
