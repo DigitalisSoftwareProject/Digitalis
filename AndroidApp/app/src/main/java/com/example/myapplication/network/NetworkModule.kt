@@ -1,6 +1,7 @@
 package com.example.myapplication.network
 
 import android.content.Context
+import com.example.myapplication.data.ConfigRepository
 import com.example.myapplication.data.TokenManager
 import com.example.myapplication.network.api.AuthService
 import com.example.myapplication.network.api.DataObjectService
@@ -11,7 +12,15 @@ import java.util.concurrent.TimeUnit
 import retrofit2.converter.gson.GsonConverterFactory
 
 object NetworkModule {
-    fun provideTokenmanager(context: Context): TokenManager {
+    private var retrofit: Retrofit? = null
+    private var currentBaseUrl: String? = null
+    private var configRepository: ConfigRepository? = null
+
+    fun initialize(context: Context) {
+        configRepository = ConfigRepository(context)
+    }
+
+    fun provideTokenManager(context: Context): TokenManager {
         return TokenManager(context)
     }
 
@@ -30,12 +39,23 @@ object NetworkModule {
     }
 
     fun provideRetrofit(okHttpClient: OkHttpClient): Retrofit {
-        return Retrofit.Builder()
-            .baseUrl("http://134.245.1.240:1100") //Uni Server
-            //.baseUrl("http://10.0.2.2:8080/") // Android Emulator → localhost
-            .client(okHttpClient)
-            .addConverterFactory(GsonConverterFactory.create())
-            .build()
+        val baseUrl = getBaseUrl()
+
+        // Only create new Retrofit instance if URL changed or doesn't exist
+        if (retrofit == null || currentBaseUrl != baseUrl) {
+            currentBaseUrl = baseUrl
+            retrofit = Retrofit.Builder()
+                .baseUrl(baseUrl)
+                .client(okHttpClient)
+                .addConverterFactory(GsonConverterFactory.create())
+                .build()
+        }
+
+        return retrofit!!
+    }
+
+    private fun getBaseUrl(): String {
+        return configRepository?.getBaseUrl() ?: "http://134.245.1.240:1100/"
     }
 
     fun provideAuthService(retrofit: Retrofit): AuthService {
@@ -45,5 +65,16 @@ object NetworkModule {
     fun provideDataObjectService(retrofit: Retrofit): DataObjectService {
         return retrofit.create(DataObjectService::class.java)
     }
-}
 
+    // Method to update base URL and recreate Retrofit instance
+    fun updateBaseUrl(newBaseUrl: String) {
+        configRepository?.updateBaseUrl(newBaseUrl)
+        // Force recreation of Retrofit instance
+        retrofit = null
+        currentBaseUrl = null
+    }
+
+    fun getCurrentBaseUrl(): String {
+        return getBaseUrl()
+    }
+}
