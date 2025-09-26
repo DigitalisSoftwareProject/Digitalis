@@ -26,14 +26,22 @@
             <tr th:each="row : ${items}">
                 <td th:each="item : ${row}" th:text="${item}">b</td>
 
+
                 <!-- action -->
-                <td class="action" th:if="${action} == "></td>
-                <td class="action" th:if="${action} == delete"></td>
-                <td class="action" th:if="${action} == accept"></td>
-                <td class="action" th:if="${action} == publish"></td>
+                <td class="action">
+                    <button th:if="${action.contains('reject')}"
+                        th:onclick="'rejectObject(' + ${row.id} + ')'">Ablehnen</button>
+                    <button th:if="${action.contains('delete')}"
+                        th:onclick="deleteObject(' + ${row.id} + ')">Löschen</button>
+                    <button th:if="${action.contains('accept')}"
+                        th:onclick="acceptObject(' + ${row.id} + ')">Annehmen</button>
+                    <button th:if="${action.contains('publish')}"
+                        th:onclick="publishObject(' + ${row.id} + ')">Veröffentlichen</button>
+                </td>
             </tr>
         </table>
     </div>
+    <script th:src="@{/javascript/overview.js}"></script>
 </body>
 
 </html>
