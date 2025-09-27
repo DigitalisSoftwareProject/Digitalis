@@ -12,8 +12,13 @@ import com.example.myapplication.model.DataObject
 
 interface DataObjectRepository {
     // Funktionen die das Repository hat, wie man Daten empfangen/schicken kann
+    //Alle öffentlichen Objekte
     fun getAllDataObjects(): Flow<List<DataObject>>
+    //Ein Objekt nach der Id
     fun getDataObjectById(id: Long): Flow<DataObject?>
+
+    //Alle meine Objekte
+    fun getAllMyDataObjects(name: String): Flow<List<DataObject>>
     suspend fun syncAll()
 }
 
@@ -32,6 +37,8 @@ class DefaultDataObjectRepository(
 
     // Funktion ruft DAO um ein DataObject nach der dataObjectId aus der lokalen Datenbank aufzurufen
     override fun getDataObjectById(id: Long) = dataObjectDao.findDataObjectById(id)
+
+    override fun getAllMyDataObjects(name: String) = dataObjectDao.findAllMyDataObjects(name)
 
     override suspend fun syncAll() {
         withContext(Dispatchers.IO) {
@@ -105,9 +112,12 @@ class FakeDataObjectRepository : DataObjectRepository {
 }
 */
 
+
+//Todo why?
 class EmptyDataObjectRepository : DataObjectRepository {
     override fun getAllDataObjects() = flowOf(emptyList<DataObject>())
     override fun getDataObjectById(id: Long) = flowOf(null)
+    override fun getAllMyDataObjects(name: String) = flowOf(emptyList<DataObject>())
     override suspend fun syncAll() {
         // not implemented
     }

@@ -29,6 +29,7 @@ class UserRepository(
 
             if (response.token.isNotEmpty() && response.status == "success") {
                 tokenManager.saveToken(response.token)
+                tokenManager.saveUserInfo(response.username, response.userId)
                 Log.d("UserRepository", "Token saved successfully - login SUCCESS")
                 true
             } else {
@@ -52,5 +53,9 @@ class UserRepository(
 
     fun getToken(): String? {
         return tokenManager.getToken()
+    }
+
+    fun getCurrentUsername(): String? {
+        return tokenManager.getUsername()
     }
 }

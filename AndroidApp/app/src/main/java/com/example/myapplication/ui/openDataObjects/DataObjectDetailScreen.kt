@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.dataObjects
+package com.example.myapplication.ui.openDataObjects
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -32,7 +32,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.myapplication.R
 import com.example.myapplication.model.DataObject
 import com.example.myapplication.model.DataValue
-import com.example.myapplication.model.ValueType
 
 @Composable
 fun DataObjectDetailScreen(
@@ -61,6 +60,7 @@ fun DataObjectDetailScreen(
         DataObjectDetailContent(
             dataObject = dataObject,
             navigateBack = navigateBack,
+            username = vm.getCurrentUsername(),
             modifier = modifier
         )
     } else {
@@ -82,6 +82,7 @@ fun DataObjectDetailScreen(
 @Composable
 private fun DataObjectDetailContent(
     dataObject: DataObject,
+    username: String,
     navigateBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -137,6 +138,16 @@ private fun DataObjectDetailContent(
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
+            }
+        }
+
+        //Edit Button if Its your DataObject
+        if(dataObject.userName == username) {
+            Button(
+                onClick = {/* TODO Handle edit button click */},
+                modifier = Modifier.align(Alignment.CenterHorizontally)
+            ) {
+                Text("Edit")
             }
         }
 

@@ -126,6 +126,15 @@ fun HomeScreen(
                 ) {
                     Text("Show DataObjects")
                 }
+
+                Button(
+                    onClick = {
+                        navController.navigateTopLevel(AppDestination.ShowMyDataObjectsDestination)
+                    }
+                ) {
+                    Text("Show my Objects")
+                }
+
                 Button(
                     onClick = {
                         navController.navigateTopLevel(AppDestination.FormFilloutDestination)

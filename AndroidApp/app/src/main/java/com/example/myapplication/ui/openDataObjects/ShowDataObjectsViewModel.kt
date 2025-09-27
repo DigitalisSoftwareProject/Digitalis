@@ -1,6 +1,4 @@
-package com.example.myapplication.ui.dataObjects
-
-import com.example.myapplication.data.EmptyDataObjectRepository
+package com.example.myapplication.ui.openDataObjects
 
 import com.example.myapplication.data.DataObjectRepository
 import com.example.myapplication.model.DataObject

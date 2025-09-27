@@ -16,6 +16,7 @@ data class DataObject (
     val userName: String,
     val form: Form,
     val values: List<DataValue>,
+    val state: String
 )
 
 data class DataValue(

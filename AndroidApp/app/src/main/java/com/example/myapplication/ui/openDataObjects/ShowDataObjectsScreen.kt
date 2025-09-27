@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.dataObjects
+package com.example.myapplication.ui.openDataObjects
 
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Arrangement
@@ -6,14 +6,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,8 +35,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.example.myapplication.model.DataObject
 import com.example.myapplication.ui.navigation.AppDestination
-import com.example.myapplication.ui.navigation.RootGraph
-import com.example.myapplication.ui.navigation.navigateTopLevel
 
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Scaffold

@@ -18,10 +18,11 @@ import androidx.navigation.navigation
 import com.example.myapplication.R
 import com.example.myapplication.ui.formFillout.FormFilloutScreen
 import com.example.myapplication.ui.home.HomeScreen
-import com.example.myapplication.ui.dataObjects.ShowDataObjectsScreen
+import com.example.myapplication.ui.openDataObjects.ShowDataObjectsScreen
 import com.example.myapplication.ui.loginRegistration.LoginRegistrationScreen
-import com.example.myapplication.ui.dataObjects.DataObjectDetailScreen
+import com.example.myapplication.ui.openDataObjects.DataObjectDetailScreen
 import com.example.myapplication.ui.loginRegistration.LoginRegistrationViewModel
+import com.example.myapplication.ui.myDataObjects.ShowMyDataObjectsScreen
 
 @Composable
 fun AppNavHost (
@@ -84,6 +85,16 @@ fun AppNavHost (
                 )
             }
         }
+
+        //Naviaiton für die ShowMyDataObjects Seite
+        navigation(
+            route = RootGraph.ShowMyDataObjects.route,
+            startDestination = RootGraph.ShowMyDataObjects.startingDestination.route
+        ) {
+            composable(AppDestination.ShowMyDataObjectsDestination.route) {
+                ShowMyDataObjectsScreen(navController)
+            }
+        }
     }
 }
 
@@ -97,8 +108,9 @@ sealed class RootGraph(
     data object ShowDataObjects : RootGraph("showDataObjects_graph", AppDestination.ShowDataObjectsDestination)
     data object FormFillout : RootGraph("formFillout_graph", AppDestination.FormFilloutDestination)
     data object LoginRegistration : RootGraph("loginRegistration_graph", AppDestination.LoginRegistrationDestination)
-    data object DataObjectDetail : RootGraph("dataObjectDetail_graph", AppDestination.ShowDataObjectsDestination)}
-
+    data object DataObjectDetail : RootGraph("dataObjectDetail_graph", AppDestination.ShowDataObjectsDestination)
+    data object ShowMyDataObjects : RootGraph("showMyDataObjects_graph", AppDestination.ShowMyDataObjectsDestination)
+}
 
 //TODO Anpassen
 object RouteArgs {const val DATAOBJECT_ID = "dataObjectId"}
@@ -128,6 +140,7 @@ sealed class AppDestination(
         const val ARG_ID = "dataObjectId"
         fun createRoute(id: Long) = "dataObject/$id"
     }
+    data object ShowMyDataObjectsDestination : NavMenuDestination("showMyDataObjects", R.string.showMyDataObjects_title)
 }
 
 private fun NavDestination?.isInGraph(graphRoute: String): Boolean =
@@ -139,6 +152,7 @@ fun AppDestination.NavMenuDestination.toGraphRoute(): String = when (this) {
     AppDestination.ShowDataObjectsDestination -> RootGraph.ShowDataObjects.route
     AppDestination.FormFilloutDestination -> RootGraph.FormFillout.route
     AppDestination.LoginRegistrationDestination -> RootGraph.LoginRegistration.route
+    AppDestination.ShowMyDataObjectsDestination -> RootGraph.ShowMyDataObjects.route
 }
 
 
