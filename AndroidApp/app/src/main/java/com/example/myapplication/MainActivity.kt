@@ -57,12 +57,14 @@ class MainActivity : ComponentActivity() {
         }
     }
     private fun setupDependencies() {
+        // Initialize NetworkModule
+        NetworkModule.initialize(this)
+
         configRepository = ConfigRepository(this)
         tokenManager = NetworkModule.provideTokenManager(this)
-        val okHttpClient = NetworkModule.provideOkHttpClient(tokenManager)
-        val retrofit = NetworkModule.provideRetrofit(okHttpClient)
-        val authService = NetworkModule.provideAuthService(retrofit)
-        val userRepository = UserRepository(authService, tokenManager)
+
+        // Create UserRepository with context so it can get fresh services
+        val userRepository = UserRepository(this, tokenManager)  // NEW WAY - pass context
 
         val factory = LoginViewModelFactory(userRepository, configRepository)
         loginViewModel = ViewModelProvider(this, factory)[LoginRegistrationViewModel::class.java]

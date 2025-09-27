@@ -1,18 +1,28 @@
 package com.example.myapplication.data
 
+import android.content.Context
 import android.util.Log
 import com.example.myapplication.model.LoginRequest
+import com.example.myapplication.network.NetworkModule
 import com.example.myapplication.network.api.AuthService
 
 class UserRepository(
-    private val apiService: AuthService,
+    private val context: Context,  // Add context parameter
     private val tokenManager: TokenManager
 ) {
+    // Remove the apiService parameter since we're getting fresh services
+
     suspend fun login(username: String, password: String): Boolean {
         return try {
-            Log.d("UserRepository", "Starting login for user: $username")
+            // Debug current URL before making request
+            Log.d("UserRepository", "Current NetworkModule URL: ${NetworkModule.getCurrentBaseUrl()}")
 
-            val response = apiService.login(LoginRequest(username, password))
+            // Get a fresh AuthService every time
+            val authService = NetworkModule.getFreshAuthService(context)
+
+            Log.d("UserRepository", "Starting login for user: $username")
+            val response = authService.login(LoginRequest(username, password))
+
             Log.d("UserRepository", "Login response: $response")
             Log.d("UserRepository", "Token: ${response.token}")
             Log.d("UserRepository", "Status: ${response.status}")
