@@ -41,6 +41,22 @@ class UserRepository(
         }
     }
 
+    suspend fun register(username: String, password: String): Boolean {
+        return try {
+            val authService = NetworkModule.getFreshAuthService(context)
+            val response = authService.register(LoginRequest(username, password))
+
+            if(response.token.isNotEmpty() && response.status == "success") {
+                tokenManager.saveToken(response.token)
+                true
+            } else {
+                false
+            }
+        } catch (e: Exception) {
+            false
+        }
+    }
+
     fun logout() {
         tokenManager.clearTokens()
         Log.d("UserRepository", "User logged out")

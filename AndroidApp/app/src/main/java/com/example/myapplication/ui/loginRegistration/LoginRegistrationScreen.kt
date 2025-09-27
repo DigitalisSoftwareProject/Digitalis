@@ -95,6 +95,18 @@ fun LoginRegistrationScreen(
                 }
             }
 
+            Button(
+                onClick = { viewModel.register(username, password) },
+                modifier = Modifier.padding(16.dp),
+                enabled = loginState !is LoginState.Loading && baseUrl.isNotBlank()
+            ) {
+                if (loginState is LoginState.Loading) {
+                    CircularProgressIndicator(color = Color.White)
+                } else {
+                    Text("Register")
+                }
+            }
+
             // Show error message if login failed
             if (loginState is LoginState.Error) {
                 Text(

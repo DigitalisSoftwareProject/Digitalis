@@ -33,6 +33,24 @@ class LoginRegistrationViewModel(
         }
     }
 
+    fun register(username: String, password: String) {
+        if (username.isBlank() || password.isBlank()) {
+            loginState.value = LoginState.Error
+            return
+        }
+
+        viewModelScope.launch {
+            loginState.value = LoginState.Loading
+            try {
+                val success = repository.register(username, password)
+                loginState.value = if (success) LoginState.Success else LoginState.Error
+            } catch (e: Exception) {
+                loginState.value = LoginState.Error
+            }
+        }
+
+    }
+
     //function to logout (not used currently)
     fun logout() {
         repository.logout()
