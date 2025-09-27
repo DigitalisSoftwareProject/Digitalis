@@ -111,4 +111,15 @@ public class DataObject {
         return ObjectID;
     }
 
+    public List<ObjectAttribute> getObjectAttributes() {
+        return objectAttributes;
+    }
+
+    public @NotNull Date getCreationDate() {
+        return creationDate;
+    }
+
+    public @NotNull User getUser() {
+        return user;
+    }
 }

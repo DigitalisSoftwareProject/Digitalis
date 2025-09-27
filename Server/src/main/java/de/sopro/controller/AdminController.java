@@ -33,6 +33,50 @@ public class AdminController {
     @Autowired
     UserRepository userRepository;
 
+    // Method to ask for all forms
+    public List<HomepageObjects> allForms(String newlink) {
+        List<Form> formList = (List<Form>) formRepository.findAll();
+        List<HomepageObjects> websiteObjects = new ArrayList<>();
+        for (Form form : formList) {
+            String link = newlink + form.getName();
+            websiteObjects.add(new HomepageObjects(link, form.getName()));
+        }
+        return websiteObjects;
+    }
+
+    // Method to create a 2D-List of objects for a table
+    public List<List<String>> tableOfObjects(Status status, String name) {
+        Optional<Form> maybeForm = formRepository.findByName(name);
+        if (maybeForm.isPresent()) {
+            Form form = maybeForm.get();
+            Optional<List<DataObject>> maybeObjects = objectRepository.findByForm(form);
+            if (maybeObjects.isPresent()) {
+                List<DataObject> dataObjectList = maybeObjects.get();
+                // Frontend needs a 2D-List: first rows (all objects), then columns (object attributes)
+                List<List<String>> objects = new ArrayList<>();
+                for (DataObject dataObject : dataObjectList) {
+                    if (dataObject.getStatus() == status) {
+                        List<String> objectattributes = new ArrayList<>();
+                        objectattributes.add(dataObject.getObjectID().toString());
+                        objectattributes.add(dataObject.getCreationDate().toString());
+                        objectattributes.add(dataObject.getUser().getUserId().toString());
+                        List<ObjectAttribute> objectAttributeList = dataObject.getObjectAttributes();
+                        for (ObjectAttribute objectAttribute : objectAttributeList) {
+                            objectattributes.add(objectAttribute.getValue());
+                        }
+                        objects.add(objectattributes);
+                    }
+                }
+                return objects;
+            } else {
+                return null;
+            }
+        } else {
+            return null;
+        }
+    }
+
+
     // Returns the homepage for the admin
     @GetMapping("/admin/home")
     public String adminHomepage(Model model) {
@@ -40,17 +84,19 @@ public class AdminController {
         List<HomepageObjects> homepageObjectsList = new ArrayList<>();
         homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare/konfigurieren",
                 "neues Meldeformular konfigurieren"));
-        homepageObjectsList.add(new HomepageObjects("/admin/objektfreigabe",
-                "Objekte einsehen"));
-        homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare",
-                "Meldeformular einsehen"));
+        homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare/veroeffentlichteobjekte",
+                "veröffentlichte Objekte einsehen"));
+        homepageObjectsList.add(new HomepageObjects("/admin/formular-export",
+                "Meldeformular exportieren"));
+        homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare/import",
+                "Meldeformular importieren"));
         model.addAttribute("items", homepageObjectsList);
         return "homepage";
     }
 
     // returns the html page to configure a form
     @GetMapping("/admin/meldeformulare/konfigurieren")
-        public String configureForm(Model model) {
+    public String configureForm(Model model) {
         return "create-form";
     }
 
@@ -73,26 +119,55 @@ public class AdminController {
     }
 
     // Returns a list of all forms to choose one for object release
-    @GetMapping("/admin/objektfreigabe")
-    public String allForms(Model model) {
-        /*
-        List<Form> formList = (List<Form>) formRepository.findAll();
-        List<HomepageObjects> websiteObjects = new ArrayList<>();
-        for (Form form : formList){
-            String link = "admin/objektfreigabe/meldeformular/" + form.getName();
-            websiteObjects.add(new HomepageObjects(link, form.getName()));
-        }
+    @GetMapping("/admin/meldeformulare/veroeffentlichteobjekte")
+    public String allFormsReleasedObjects(Model model) {
+        List<HomepageObjects> websiteObjects = allForms("/admin/meldeformulare/veroeffentlichteobjekte/");
         model.addAttribute("items", websiteObjects);
-        */
-        // Example data for the web frontend to test html
-        List<HomepageObjects> homepageObjectsList = new ArrayList<>();
-        homepageObjectsList.add(new HomepageObjects("/testlink1", "Formular 1"));
-        homepageObjectsList.add(new HomepageObjects("/testlink2", "Formular 2"));
-        homepageObjectsList.add(new HomepageObjects("/testlink3", "Formular 3"));
-        model.addAttribute("items", homepageObjectsList);
         return "list";
     }
 
+    // Shows a table of all objects with their attributes that are released
+    @GetMapping("/admin/meldeformulare/veroeffentlichteobjekte/{name}")
+    public String releasedObjectOfForm(@PathVariable String name, Model model){
+
+        Optional<Form> maybeForm = formRepository.findByName(name);
+        if (maybeForm.isPresent()) {
+            Form form = maybeForm.get();
+            // Frontend needs an attriute description for the table
+            List<String> strings = new ArrayList<>();
+            strings.add("Objekt-ID"); strings.add("Erstelldatum"); strings.add("User-ID");
+            List<Attribute> attributes = form.getAttributes();
+            for (Attribute attribute : attributes){
+                strings.add(attribute.getName());
+            }
+            model.addAttribute("attributes", strings);
+            // Frontend needs a 2D-List: first rows (all objects), then columns (object attributes)
+            List<List<String>> objects = tableOfObjects(Status.RELEASED, name);
+            if (objects != null) {
+                model.addAttribute("items", objects);
+                return "overview";
+            } else {
+                model.addAttribute("error", "Ein Fehler bei der Suche nach dem Formular oder Objekten ist aufgetreten");
+                return "error";
+            }
+                /* NOT NEEDED; WRONG IMPLEMENTATION
+                List<HomepageObjects> websiteObjects = new ArrayList<>();
+                for (DataObject dataObject : dataObjectList) {
+                    if (dataObject.getStatus() == Status.RELEASED) {
+                        String link = "/admin/meldeformulare/veroeffentlichteobjekte/{name}/" + dataObject.getObjectID();
+                        websiteObjects.add(new HomepageObjects(link, dataObject.getObjectID().toString()));
+                    }
+                }
+                model.addAttribute("items", websiteObjects);
+                return "list";
+                 */
+        } else {
+            model.addAttribute("error", "Formular konnte nicht gefunden werden");
+            return "error";
+        }
+    }
+
+    /* Anderer API Call
     // Show dataobjects to
     @GetMapping("/admin/objektfreigabe/meldeformular/{name}")
     public String showObjectofForm(@PathVariable String name, Model model) {
@@ -116,10 +191,13 @@ public class AdminController {
         }
         return "list";
     }
+     */
 
-    // Get page with all notifications for the admin
+    // Get page with all notifications for the admin and objects to accept, deny and release
     @GetMapping("/admin/postfach")
     public String adminNotificationBox(Authentication authentication, Model model) {
+        
+        /* Alte Implementierung mithilfe von notifications
         String username = authentication.getName();
         Optional<Admin> maybeAdmin = adminRepository.findByUsername(username);
         if (maybeAdmin.isPresent()) {
@@ -137,6 +215,7 @@ public class AdminController {
             model.addAttribute("error", "Es gab Probleme mit dem Admin Token");
             return "error";
         }
+         */
     }
 
     // Get page for importing a form
@@ -160,6 +239,14 @@ public class AdminController {
     public ResponseEntity<Long> formImportPost(@RequestBody String xml) { // raw Text from Spring via @RequestBody
         var saved = xmlFormat.saveForm(xml); // saves in DB
         return ResponseEntity.status(HttpStatus.CREATED).body(saved.getFormId());
+    }
+
+    // List of forms to choose for export
+    @GetMapping("/admin/formular-export")
+    public String listOfFormsExport(Model model){
+        List<HomepageObjects> websiteObjects = allForms("/admin/formular-export/");
+        model.addAttribute("items", websiteObjects);
+        return "list";
     }
 
     // Export existing form into an xml-schema

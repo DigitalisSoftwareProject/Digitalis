@@ -78,11 +78,10 @@ public class InitService {
             System.out.println("User 'user' erstellt");
         }
             
-         
+        /*
         // Initialize Forms
         Optional<Form> maybeForm = formRepository.findByName("Bikebrennen");
         if (maybeForm.isEmpty()) {
-            System.out.println("Test");
             Form form = new Form();
             form.setName("Bikebrennen");
             form.setDescription("Bikebrennen melden");
@@ -105,5 +104,6 @@ public class InitService {
                 objectRepository.save(dataObject);
             }
         }
+         */
     }
 }

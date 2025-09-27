@@ -32,6 +32,9 @@ public class ObjectAttribute {
     @JacksonXmlProperty(localName = "name")
     private String name;
 
+    @NotBlank
+    private String value;
+
     @ManyToOne
     @NotNull
     @JsonIgnore
@@ -48,4 +51,7 @@ public class ObjectAttribute {
 
     }
 
+    public @NotBlank String getValue() {
+        return value;
+    }
 }

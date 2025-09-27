@@ -70,4 +70,8 @@ public class Attribute {
     public void setForm(Form form) {
         this.form = form;
     }
+
+    public @NotBlank String getName() {
+        return name;
+    }
 }

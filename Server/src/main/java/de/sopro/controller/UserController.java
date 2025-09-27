@@ -33,6 +33,16 @@ public class UserController {
     @Autowired
     UserRepository userRepository;
 
+    public List<HomepageObjects> allForms(String link){
+        List<HomepageObjects> formList = new ArrayList<>();
+        List<Form> formRepoList = (List<Form>) formRepository.findAll();
+        for (Form form : formRepoList) {
+            String newlink = link + form.getName();
+            formList.add(new HomepageObjects(newlink, form.getName()));
+        }
+        return formList;
+    }
+
     // Returns the homepage of the user
     @GetMapping("/user/home")
     public String userHomepage(Model model) {
@@ -44,7 +54,9 @@ public class UserController {
         // MELDEFORMULAR
         // BRAUCHT MAN NOCH EINE ZUSÄTZLICHE URL, DIE ZWISCHENGESCHALTET WIRD!
         homepageObjectsList.add(new HomepageObjects("/user/objekte/meldeformulare",
-                "Objekte einsehen"));
+                "öffentliche Objekte einsehen"));
+        homepageObjectsList.add(new HomepageObjects("/user/eigeneobjekte/meldeformulare",
+                "eigene Objekte einsehen"));
         model.addAttribute("items", homepageObjectsList);
         return "homepage";
     }
@@ -65,24 +77,24 @@ public class UserController {
     // Returns a list of all forms
     @GetMapping("/user/meldeformulare")
     public String listForm(Model model) {
-        model.addAttribute("items", formRepository.findAll());
+        List<HomepageObjects> websiteObjects = allForms("/user/meldeformulare/");
+        model.addAttribute("items", websiteObjects);
         return "list";
-     }
+    }
     
     // Returns the page to fill a specific form
     @GetMapping("/user/meldeformulare/{name}")
     public String fillForm(@PathVariable String name, Model model) {
+        Optional<Form> maybeForm = formRepository.findByName(name);
+        if (maybeForm.isPresent()){
+            Form form = maybeForm.get();
+            model.addAttribute("form", form);
+            return "user-form";
+        } else {
+            model.addAttribute("error", "Meldeformular konnte nicht gefunden werden");
+            return "error";
+        }
         /*
-         * Optional<Form> maybeForm = formRepository.findByName(name);
-         * if (maybeForm.isPresent()){
-         * Form form = maybeForm.get();
-         * model.addAttribute("form", form);
-         * return "user-form";
-         * } else {
-         * model.addAttribute("error", "Meldeformular konnte nicht gefunden werden");
-         * return "error";
-         * }
-         */
         // example data for the web frontend to test
         String formName = name;
         List<ExampleAttribute> attributeList = new ArrayList<>();
@@ -99,6 +111,7 @@ public class UserController {
         model.addAttribute("attributes", attributeList);
         model.addAttribute("trigger", triggerList);
         return "user-form";
+         */
     }
 
     // Returns the notificationbox of the user
