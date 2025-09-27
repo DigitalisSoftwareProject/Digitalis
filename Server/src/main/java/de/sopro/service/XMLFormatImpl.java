@@ -30,18 +30,10 @@ import de.sopro.model.Form;
 public class XMLFormatImpl implements XMLFormat {
 
     private final AdminController adminController;
-
-    private final AdminController adminController;
     @Autowired
     FormRepository formRepository;
 
     @Autowired
-    XmlMapper xmlMapper;
-
-    XMLFormatImpl(AdminController adminController) {
-        this.adminController = adminController;
-    } // we get it from @Bean in XmlConfig
-
     XmlMapper xmlMapper;
 
     XMLFormatImpl(AdminController adminController) {
