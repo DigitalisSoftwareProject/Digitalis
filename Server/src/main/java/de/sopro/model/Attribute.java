@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
@@ -50,9 +52,6 @@ public class Attribute {
     @Enumerated(EnumType.STRING)
     @JacksonXmlProperty(isAttribute = true, localName = "attributeType") // can also be changed to a Tag
     private AttributeType attributeType;
-
-    @JacksonXmlText
-    private String value;
 
     @ManyToOne(optional = false)
     @JsonIgnore
