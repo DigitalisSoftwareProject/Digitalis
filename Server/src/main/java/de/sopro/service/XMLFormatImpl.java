@@ -23,8 +23,7 @@ import de.sopro.model.Attribute;
 import de.sopro.model.Form;
 
 @Service
-// @RequiredArgsConstructor
-// @RequiredArgsConstructor
+
 @Transactional
 
 public class XMLFormatImpl implements XMLFormat {
@@ -41,7 +40,6 @@ public class XMLFormatImpl implements XMLFormat {
     } // we get it from @Bean in XmlConfig
 
     // EXPORT!!!!!---------------------------
-    // EXPORT!!!!!---------------------------
     @Override
     @Transactional(readOnly = true)
     // Form exported from DB
@@ -51,32 +49,10 @@ public class XMLFormatImpl implements XMLFormat {
 
         /*
          * Evtl unnötig da eigtl kein lazyloading implementiert habe
-         * Evtl unnötig da eigtl kein lazyloading implementiert habe
          * if (form.getAttributes() != null)
          * form.getAttributes().size(); // PROBLEM GETTER Fehlt
          */
 
-        // Form converted to DTO-Object (just name and all attributes; no Id)
-        FormDefinitionDTO dto = new FormDefinitionDTO();
-        dto.displayName = form.getName(); // displayName = name of the form
-
-        if (form.getAttributes() != null) { // not empty list of attributes
-            /*
-             * for every attribute of the list create a DTO-Attribute.
-             * There we set the field-name to the name of the entity.
-             * The same with type(enum) and required (boolean)
-             * 
-             */
-            for (Attribute a : form.getAttributes()) {
-                AttributeDTO attributeDTO = new AttributeDTO();
-                attributeDTO.name = a.getName();
-                attributeDTO.type = mapEnumToXMLType(a.getAttributeType()); // because we use Enums they need to be
-                                                                            // converted to Strings.
-                attributeDTO.required = a.getRequired();
-                // the new DTO-Attribute get's added to the List of Attributes for this form.
-                dto.attributes.add(attributeDTO);
-            }
-        }
         // DTO-Object converted to XML-String
         // Form converted to DTO-Object (just name and all attributes; no Id)
         FormDefinitionDTO dto = new FormDefinitionDTO();
@@ -101,7 +77,7 @@ public class XMLFormatImpl implements XMLFormat {
         }
         // DTO-Object converted to XML-String
         try {
-            return xmlMapper.writeValueAsString(form);
+            return xmlMapper.writeValueAsString(dto);
         } catch (Exception e) {
             throw new IllegalStateException("XML export failed", e);
         }
@@ -133,7 +109,7 @@ public class XMLFormatImpl implements XMLFormat {
     @Override
     public Form saveForm(String xml) {
         // XML converted to DTO
-        // XML converted to DTO
+
         try {
 
             // reads the xml(string) and build an object from type FormDefinitionDTO
@@ -143,7 +119,7 @@ public class XMLFormatImpl implements XMLFormat {
             Form form = new Form();
             form.setName(dto.displayName);
             form.setDescription("(imported)");// PLACEHOLDER
-            ArrayList<Attribute> attribute = new ArrayList<>();
+            ArrayList<Attribute> attributes = new ArrayList<>();
 
             if (dto.attributes != null) {
                 for (AttributeDTO attributeDTO : dto.attributes) {
@@ -152,15 +128,14 @@ public class XMLFormatImpl implements XMLFormat {
                     a.setRequired(attributeDTO.required != null ? attributeDTO.required : false);
                     a.setAttributeType(mapXMLTypeToEnum(attributeDTO.type));
                     a.setForm(form);
-                    a.add(attribute);
+                    attributes.add(a);
                 }
 
             }
-            form.setAttributes(attribute);
+            form.setAttributes(attributes);
 
             // PAUSE es fehlen die beziehung und das speichern mit DTO erneuerung
 
-            form.setAttributes(null);
             // relationships needs to be implemented/restored (bidirectional)
             if (form.getAttributes() != null) {
                 form.getAttributes().forEach(a -> a.setForm(form));
@@ -171,4 +146,28 @@ public class XMLFormatImpl implements XMLFormat {
             throw new IllegalArgumentException("XML import failed", e);
         }
     }
+
+    // "help-mapper :) as private method"
+    // need it to change XMLType to Enum
+    private de.sopro.model.AttributeType String;
+
+    mapXMLToEnumType(String type) {
+        if (type == null)
+            return null; // if there is no enum, XML will show no type-Attribute
+        switch (type.toLowerCase()) { // checks what value the enum type has.
+            case "string":
+                return de.sopro.model.AttributeType.STRING;
+            case "integer":
+                return de.sopro.model.AttributeType.INTEGER;
+            case "double":
+                return de.sopro.model.AttributeType.DOUBLE;
+            case "date":
+                return de.sopro.model.AttributeType.DATE;
+            case "reference":
+                return de.sopro.model.AttributeType.REFERENCE;
+            default:
+                throw new IllegalArgumentException("Unknown attribute type:" + type) 
+        }
+    }
+
 }
