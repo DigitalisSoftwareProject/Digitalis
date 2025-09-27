@@ -119,7 +119,7 @@ public class XMLFormatImpl implements XMLFormat {
     // need it to use type (enum) as dto-object. Changes the enum to a string
     private String mapEnumToXMLType(de.sopro.model.AttributeType type) {
         if (type == null)
-            return null; // if there is no enum, XML will probably show no type-Attribute
+            return null; // if there is no enum, XML will show no type-Attribute
         switch (type) { // checks what value the enum type has.
             case STRING:
                 return "string";
@@ -165,6 +165,8 @@ public class XMLFormatImpl implements XMLFormat {
 
             }
             form.setAttributes(attribute);
+
+            // PAUSE es fehlen die beziehung und das speichern mit DTO erneuerung
 
             form.setAttributes(null);
             // relationships needs to be implemented/restored (bidirectional)
