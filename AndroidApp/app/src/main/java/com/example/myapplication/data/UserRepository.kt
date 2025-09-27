@@ -21,12 +21,14 @@ class UserRepository(
             val authService = NetworkModule.getFreshAuthService(context)
 
             Log.d("UserRepository", "Starting login for user: $username")
+            // Make the login request
             val response = authService.login(LoginRequest(username, password))
 
             Log.d("UserRepository", "Login response: $response")
             Log.d("UserRepository", "Token: ${response.token}")
             Log.d("UserRepository", "Status: ${response.status}")
 
+            // Save the token if it's successful
             if (response.token.isNotEmpty() && response.status == "success") {
                 tokenManager.saveToken(response.token)
                 Log.d("UserRepository", "Token saved successfully - login SUCCESS")
@@ -43,9 +45,12 @@ class UserRepository(
 
     suspend fun register(username: String, password: String): Boolean {
         return try {
+            // Get a fresh AuthService every time
             val authService = NetworkModule.getFreshAuthService(context)
+            // Make the register request
             val response = authService.register(LoginRequest(username, password))
 
+            // Save the Login-token if it's successful
             if(response.token.isNotEmpty() && response.status == "success") {
                 tokenManager.saveToken(response.token)
                 true
