@@ -1,14 +1,35 @@
 <!DOCTYPE html>
 <html lang="en">
 
+<!-- expects -->
+<!-- list of all inputfields ${items}  -->
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title th:text="${title}">Document</title>
+    <link rel="stylesheet" th:href="@{/css/userForm.css}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/userForm.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
 </head>
 
 <body>
-    test
+    <div class="content">
+        <div class="header">
+            <h1 th:text="${title}"></h1>
+            <h2>Bitte füllen Sie das Meldeformular aus</h2>
+        </div>
+        <form action="">
+            <div class="form-input" th:each="item : ${items}">
+                <label th:for="${item.name}">
+                    <div>1</div>
+                    <div th:text="${item.datatype}" class="input-datatype">2</div>
+                </label>
+                <input type="text" th:name="${item.name}" th:id="${item.name}">
+            </div>
+        </form>
+    </div>
 </body>
 
 </html>
