@@ -122,7 +122,7 @@ public class UserRestController {
   }
 
     // User sends object and backend saves
-  @PostMapping("api/user/meldeformulare/{name}")
+  @PostMapping("/api/user/meldeformulare/{name}")
   public String sendObject(@RequestBody DataObject dataObject, @PathVariable String name) {
     try {
       objectRepository.save(dataObject);
@@ -154,7 +154,7 @@ public class UserRestController {
   // Returns all objects of the user of an specific form for the app
   // Jan möchte alle eigene Objekte, nicht pro Meldeformular
   @GetMapping("/api/user/objekte/eigene")
-  public ResponseEntity<List<DataObject>> ownObjects(@PathVariable String name, Authentication authentication) {
+  public ResponseEntity<List<DataObject>> ownObjects(Authentication authentication) {
     String username = authentication.getName();
     Optional<User> maybeUser = userRepository.findByUsername(username);
     if (maybeUser.isPresent()){
@@ -175,8 +175,7 @@ public class UserRestController {
   // Jan möchte: alle Objekte, ohne Angabe des Meldeformulars
   // Muss noch geändert werden auf ResponseEntity<List<DataObject>>
   @GetMapping("/api/user/objekte/oeffentlich")
-  public String releasedObjects() {
-    /*
+  public ResponseEntity<List<DataObject>> releasedObjects() {
     List<DataObject> dataObjectList = (List<DataObject>) objectRepository.findAll();
     List<DataObject> releasedObjects = new ArrayList<>();
     for (DataObject dataObject : dataObjectList){
@@ -185,7 +184,7 @@ public class UserRestController {
         }
     }
     return ResponseEntity.ok(releasedObjects);
-    */
+    /*
     // example data for app to test
     String json = """
         [
@@ -228,6 +227,7 @@ public class UserRestController {
     return json;
     // model.addAttribute("objects", objectRepository.findByForm(name));
     // return "overview";
+     */
   }
 
   /* App baut selber Oberfläche

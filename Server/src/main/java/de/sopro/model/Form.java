@@ -1,15 +1,10 @@
 package de.sopro.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
@@ -42,21 +37,19 @@ public class Form {
     @JacksonXmlProperty(localName = "description")
     private String description;
 
-    /*
-     * // Returns a List of all triggers that belong to the attributes of this form.
-     * public List<Trigger> getTriggers() {
-     * List<Trigger> list = new ArrayList<>();
-     * for (Attribute a : attributes) {
-     * if (a.getTrigger() != null) {
-     * list.addAll(a.getTrigger());
-     * }
-     * }
-     * return list;
-     * }
-     * 
-     * 
-     */
-    @OneToMany(mappedBy = "form")
+
+     // Returns a List of all triggers that belong to the attributes of this form.
+     public List<Trigger> getTriggers() {
+        List<Trigger> list = new ArrayList<>();
+        for (Attribute a : attributes) {
+            if (a.getTrigger() != null) {
+                list.addAll(a.getTrigger());
+            }
+        }
+        return list;
+     }
+
+    @OneToMany(mappedBy = "form", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference("attribute-form") // to avoid cycle error: @JsonBackReference in Attribute
     @JacksonXmlElementWrapper(localName = "attributes") // Attribute-List-Wrapper
     @JacksonXmlProperty(localName = "attribute")
@@ -83,6 +76,10 @@ public class Form {
 
     public void setDescription(@NotBlank String description) {
         this.description = description;
+    }
+
+    public void setAttributes(List<Attribute> attributes) {
+        this.attributes = attributes;
     }
 
     public List<Attribute> getAttributes() {

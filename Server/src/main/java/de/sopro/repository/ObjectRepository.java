@@ -13,12 +13,20 @@ import de.sopro.model.User;
 //Geändert LG Kathi ps: will keine fremden Kommentare löschen
 public interface ObjectRepository extends CrudRepository<DataObject, Long> {
     Optional<List<DataObject>> findByUser(User user);
+
     Optional<List<DataObject>> findByForm(Form form);
-    //Optional<DataObject> findByObjectID(Long objectID);
-    default void deleteByObjectID(Long objectID){
+    // Optional<DataObject> findByObjectID(Long objectID);
+
+    // Für die Revision: damit man das aktuelle findet
+    //Optional<List<DataObject>> findByRootIDAndIsCurrentTrue(Long rootID);
+
+    // Für die Revision: hier wir die Revisionnummer absteigend sortiert
+    //List<DataObject> findByRootIDOrderByRevisionNoDsc(Long rootID);
+
+    default void deleteByObjectID(Long objectID) {
         Optional<DataObject> maybeObject = findById(objectID);
         if (maybeObject.isPresent()) {
-            delete(maybeObject.get());  // CrudRepository.delete()
+            delete(maybeObject.get()); // CrudRepository.delete()
         } else {
             throw new EntityNotFoundException("Kein Objekt mit ID " + objectID);
         }

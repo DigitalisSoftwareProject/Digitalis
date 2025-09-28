@@ -12,6 +12,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import de.sopro.model.DataObject;
 
+import javax.xml.crypto.Data;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
@@ -33,6 +34,84 @@ public class UserController {
     @Autowired
     UserRepository userRepository;
 
+    public List<HomepageObjects> allForms(String link){
+        List<HomepageObjects> formList = new ArrayList<>();
+        List<Form> formRepoList = (List<Form>) formRepository.findAll();
+        for (Form form : formRepoList) {
+            String newlink = link + form.getName();
+            formList.add(new HomepageObjects(newlink, form.getName()));
+        }
+        return formList;
+    }
+
+    // Method to create a 2D-List of objects for a table
+    public List<List<String>> tableOfObjects(Status status, String name) {
+        Optional<Form> maybeForm = formRepository.findByName(name);
+        if (maybeForm.isPresent()) {
+            Form form = maybeForm.get();
+            Optional<List<DataObject>> maybeObjects = objectRepository.findByForm(form);
+            if (maybeObjects.isPresent()) {
+                List<DataObject> dataObjectList = maybeObjects.get();
+                // Frontend needs a 2D-List: first rows (all objects), then columns (object attributes)
+                List<List<String>> objects = new ArrayList<>();
+                for (DataObject dataObject : dataObjectList) {
+                    if (dataObject.getStatus() == status) {
+                        List<String> objectattributes = new ArrayList<>();
+                        objectattributes.add(dataObject.getObjectID().toString());
+                        objectattributes.add(dataObject.getCreationDate().toString());
+                        objectattributes.add(dataObject.getUser().getUserId().toString());
+                        List<ObjectAttribute> objectAttributeList = dataObject.getObjectAttributes();
+                        for (ObjectAttribute objectAttribute : objectAttributeList) {
+                            objectattributes.add(objectAttribute.getValue());
+                        }
+                        objects.add(objectattributes);
+                    }
+                }
+                return objects;
+            } else {
+                return null;
+            }
+        } else {
+            return null;
+        }
+    }
+
+    public List<List<String>> tableOfOwnObjects(String formName, String username){
+        Optional<Form> maybeForm = formRepository.findByName(formName);
+        if (maybeForm.isPresent()){
+            Form form = maybeForm.get();
+            Optional<User> maybeUser = userRepository.findByUsername(username);
+            if (maybeUser.isPresent()){
+                User user = maybeUser.get();
+                Optional<List<DataObject>> maybeObjects = objectRepository.findByUser(user);
+                if (maybeObjects.isPresent()){
+                    List<DataObject> dataObjectList = maybeObjects.get();
+                    // Frontend needs a 2D-List: first rows (all objects), then columns (object attributes)
+                    List<List<String>> objects = new ArrayList<>();
+                    for (DataObject dataObject : dataObjectList) {
+                        List<String> objectattributes = new ArrayList<>();
+                        objectattributes.add(dataObject.getObjectID().toString());
+                        objectattributes.add(dataObject.getCreationDate().toString());
+                        objectattributes.add(dataObject.getUser().getUserId().toString());
+                        List<ObjectAttribute> objectAttributeList = dataObject.getObjectAttributes();
+                        for (ObjectAttribute objectAttribute : objectAttributeList) {
+                            objectattributes.add(objectAttribute.getValue());
+                        }
+                        objects.add(objectattributes);
+                    }
+                    return objects;
+                } else {
+                    List<List<String>> objects = new ArrayList<>();
+                    return objects;
+                }
+            } else {
+                return null;
+            }
+        } else {
+            return null;
+        }
+    }
+
     // Returns the homepage of the user
     @GetMapping("/user/home")
     public String userHomepage(Model model) {
@@ -44,61 +123,50 @@ public class UserController {
         // MELDEFORMULAR
         // BRAUCHT MAN NOCH EINE ZUSÄTZLICHE URL, DIE ZWISCHENGESCHALTET WIRD!
         homepageObjectsList.add(new HomepageObjects("/user/objekte/meldeformulare",
-                "Objekte einsehen"));
+                "öffentliche Objekte einsehen"));
+        homepageObjectsList.add(new HomepageObjects("/user/eigeneobjekte/meldeformulare",
+                "eigene Objekte einsehen"));
         model.addAttribute("items", homepageObjectsList);
         return "homepage";
     }
 
     @GetMapping("/user/objekte/meldeformulare")
     public String objectListForm(Model model) {
-        // list of forms with name attribute
-        List<HomepageObjects> formList = new ArrayList<>();
-        List<Form> formRepoList = (List<Form>) formRepository.findAll();
-        for (Form form : formRepoList) {
-            String link = "/user/meldeformular/" + form.getName() + "/objekte/eigene";
-            formList.add(new HomepageObjects(link, form.getName()));
-        }
-        model.addAttribute("items", formList);
+        List<HomepageObjects> websiteObjects = allForms("/user/meldeformular/objekte/öffentlich/");
+        model.addAttribute("items", websiteObjects);
+        return "list";
+    }
+
+    @GetMapping("/user/eigeneobjekte/meldeformulare")
+    public String ownObjectListForm(Model model){
+        List<HomepageObjects> websiteObjects = allForms("/user/meldeformular/objekte/eigene/");
+        model.addAttribute("items", websiteObjects);
         return "list";
     }
 
     // Returns a list of all forms
     @GetMapping("/user/meldeformulare")
     public String listForm(Model model) {
-        model.addAttribute("items", formRepository.findAll());
+        List<HomepageObjects> websiteObjects = allForms("/user/meldeformulare/");
+        model.addAttribute("items", websiteObjects);
         return "list";
-     }
+    }
     
     // Returns the page to fill a specific form
     @GetMapping("/user/meldeformulare/{name}")
     public String fillForm(@PathVariable String name, Model model) {
-        /*
-         * Optional<Form> maybeForm = formRepository.findByName(name);
-         * if (maybeForm.isPresent()){
-         * Form form = maybeForm.get();
-         * model.addAttribute("form", form);
-         * return "user-form";
-         * } else {
-         * model.addAttribute("error", "Meldeformular konnte nicht gefunden werden");
-         * return "error";
-         * }
-         */
-        // example data for the web frontend to test
-        String formName = name;
-        List<ExampleAttribute> attributeList = new ArrayList<>();
-        ExampleAttribute attribute1 = new ExampleAttribute("Attribute 1", "Int", true);
-        ExampleAttribute attribute2 = new ExampleAttribute("Attribute 2", "String", false);
-        attributeList.add(attribute1);
-        attributeList.add(attribute2);
-        List<ExampleTrigger> triggerList = new ArrayList<>();
-        ExampleTrigger trigger1 = new ExampleTrigger(Conditiontype.EQUAL, "Testwert", Action.NOTIFICATION);
-        ExampleTrigger trigger2 = new ExampleTrigger(Conditiontype.EQUAL, "50", Action.REJECTION);
-        triggerList.add(trigger1);
-        triggerList.add(trigger2);
-        model.addAttribute("name", formName);
-        model.addAttribute("attributes", attributeList);
-        model.addAttribute("trigger", triggerList);
-        return "user-form";
+        Optional<Form> maybeForm = formRepository.findByName(name);
+        if (maybeForm.isPresent()){
+            Form form = maybeForm.get();
+            model.addAttribute("formName", form.getName());
+            List<Attribute> attributes = form.getAttributes();
+            //INNERHALB DER ATTRIBUTES SIND BEREITS DIE TRIGGER
+            model.addAttribute("attributes", attributes);
+            return "user-form";
+        } else {
+            model.addAttribute("error", "Meldeformular konnte nicht gefunden werden");
+            return "error";
+        }
     }
 
     // Returns the notificationbox of the user
@@ -124,47 +192,60 @@ public class UserController {
     }
 
     // Returns all own objects of an specific form
-    @GetMapping("/user/meldeformular/{name}/objekte/eigene")
+    @GetMapping("/user/meldeformular/objekte/eigene/{name}")
     public String ownObjects(@PathVariable String name, Authentication authentication, Model model) {
         String username = authentication.getName();
-        Optional<User> maybeUser = userRepository.findByUsername(username);
-        if (maybeUser.isPresent()) {
-            User user = maybeUser.get();
-            Optional<List<DataObject>> maybeUserObjects = objectRepository.findByUser(user);
-            if (maybeUserObjects.isPresent()) {
-                List<DataObject> userObjects = maybeUserObjects.get();
-                List<DataObject> userFormObjects = new ArrayList<>();
-                for (DataObject dataObject : userObjects) {
-                    if (name.equals(dataObject.getForm().getName())) {
-                        userFormObjects.add(dataObject);
-                    }
-                }
-                model.addAttribute("objects", userFormObjects);
+        Optional<Form> maybeForm = formRepository.findByName(name);
+        if (maybeForm.isPresent()) {
+            Form form = maybeForm.get();
+            // Frontend needs an attriute description for the table
+            List<String> strings = new ArrayList<>();
+            strings.add("Objekt-ID");
+            strings.add("Erstelldatum");
+            strings.add("User-ID");
+            List<Attribute> attributes = form.getAttributes();
+            for (Attribute attribute : attributes) {
+                strings.add(attribute.getName());
+            }
+            model.addAttribute("attributes", strings);
+            List<List<String>> objects = tableOfOwnObjects(form.getName(), username);
+            if (objects != null) {
+                model.addAttribute("items", objects);
                 return "overview";
             } else {
-                model.addAttribute("objects", "Keine eigenen Objekte");
-                return "overview";
+                model.addAttribute("error", "Bei der Datenbank sind Fehler aufgetreten");
+                return "error";
             }
         } else {
-            model.addAttribute("error", "Es gab einen Fehler beim Usertoken");
+            model.addAttribute("error", "Formular konnte nicht gefunden werden");
             return "error";
         }
     }
 
     // Returns a list of a specific form of all released objects
-    @GetMapping("/user/meldeformular/{name}/objekte/oeffentlich")
-    public String releasedObjects(@PathVariable String name, Model model) {
+    @GetMapping("/user/meldeformular/objekte/öffentlich/{name}")
+    public String releasedObjects (@PathVariable String name, Model model){
         Optional<Form> maybeForm = formRepository.findByName(name);
         if (maybeForm.isPresent()) {
             Form form = maybeForm.get();
-            Optional<List<DataObject>> maybeObjects = objectRepository.findByForm(form);
-            if (maybeObjects.isPresent()) {
-                List<DataObject> dataObjectList = maybeObjects.get();
-                model.addAttribute("objects", dataObjectList);
+            // Frontend needs an attriute description for the table
+            List<String> strings = new ArrayList<>();
+            strings.add("Objekt-ID");
+            strings.add("Erstelldatum");
+            strings.add("User-ID");
+            List<Attribute> attributes = form.getAttributes();
+            for (Attribute attribute : attributes) {
+                strings.add(attribute.getName());
+            }
+            model.addAttribute("attributes", strings);
+            // Frontend needs a 2D-List: first rows (all objects), then columns (object attributes)
+            List<List<String>> table = tableOfObjects(Status.RELEASED, name);
+            if (table != null) {
+                model.addAttribute("items", table);
                 return "overview";
             } else {
-                model.addAttribute("objects", "Es gibt keine Objekte");
-                return "overview";
+                model.addAttribute("error", "Ein Fehler bei der Suche nach dem Formular oder Objekten ist aufgetreten");
+                return "error";
             }
         } else {
             model.addAttribute("error", "Formular konnte nicht gefunden werden");
