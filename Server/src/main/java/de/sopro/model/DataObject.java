@@ -35,7 +35,8 @@ import lombok.Setter;
 @JacksonXmlRootElement(localName = "dataobject")
 
 // damit es pro rootID nicht mehrere gleiche revisionsnumbern gibt.
-@Table(name = "DataObject", uniqueConstraints = { @UniqueConstraint(columnNames = { "rootID", "revisionNo" }) })
+@Table(name = "DataObject", uniqueConstraints = { @UniqueConstraint(name = "rootIDRevision" columnNames = { "rootID", "revisionNo" }),
+                    @UniqueConstraint(name = "rootIDCurrent", columnNames = {"rootID"}, condition = "isCurrent = true") })
 
 // Im Klassendiagramm NUR Object !!!
 public class DataObject {
@@ -43,7 +44,7 @@ public class DataObject {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @JacksonXmlProperty(isAttribute = true, localName = "id")
-    private Long ObjectID;
+    private Long objectID;
 
     @NotNull
     @JacksonXmlProperty(localName = "creationDate")
@@ -88,10 +89,11 @@ public class DataObject {
     private DataObject predecessor;
 
     @Column(nullable = false)
-    private int revisionNo; // Revisionsnummer
+    @NotNull
+    private Integer revisionNo; // Revisionsnummer
 
     @Column(nullable = false)
-    private Boolean isCurrent; // aktuelle Version, nur 1 darf true sein pro Object
+    private Boolean isCurrent = false; // aktuelle Version, nur 1 darf true sein pro Object
 
     public void setStatus(Status status) {
         this.status = status;
