@@ -1,5 +1,5 @@
 package de.sopro.service;
- /* 
+
 import de.sopro.model.Form;
 
 public interface XMLFormat {
@@ -10,4 +10,3 @@ public interface XMLFormat {
     Form saveForm(String xml);
 
 }
-*/

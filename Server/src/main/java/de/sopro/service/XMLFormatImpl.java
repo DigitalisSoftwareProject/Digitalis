@@ -1,5 +1,5 @@
 package de.sopro.service;
- /* 
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -41,7 +41,7 @@ public class XMLFormatImpl implements XMLFormat {
     @Transactional(readOnly = true)
     // Form exported from DB
     public String createXML(Long formId) {
-        /* 
+
         Form form = formRepository.findById(formId)
                 .orElseThrow(() -> new IllegalArgumentException("Form not found: " + formId));
 
@@ -167,5 +167,5 @@ public class XMLFormatImpl implements XMLFormat {
         }
     }
 }
-            */
+
 

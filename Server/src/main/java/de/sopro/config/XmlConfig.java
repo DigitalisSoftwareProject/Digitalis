@@ -4,7 +4,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Bean;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 
-//@Configuration // Spring-Konfiguration
+@Configuration // Spring-Konfiguration
 public class XmlConfig {
 
 
@@ -14,12 +14,11 @@ public class XmlConfig {
      * replaceable in tests :)
      */
 
-     /* 
+
     @Bean
-    
     public XmlMapper xmlMapper() {
         return new XmlMapper(); // Jackson-XML Mapper :)
     }
-    */   
+
 }
 
