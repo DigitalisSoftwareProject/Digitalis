@@ -44,7 +44,7 @@ public class InitService {
 
         // Prüfe jeden Benutzer einzeln
         // Initialisiere einen ADMIN und zwei USER accounts
-        /*
+
         Optional<Admin> optionalAdmin = adminRepository.findByUsername("admin");
         if (optionalAdmin.isPresent()){
             Admin admin = optionalAdmin.get();
@@ -79,10 +79,10 @@ public class InitService {
                     "Bergstraße 7"));
             System.out.println("User 'user' erstellt");
         }
-        */
+
 
         // Initialize Forms
-        /*
+
         Optional<Form> maybeForm = formRepository.findByName("Bikebrennen");
         if (maybeForm.isEmpty()) {
             Form form = new Form();
@@ -141,42 +141,10 @@ public class InitService {
             attributes.add(attribute7);
             form.setAttributes(attributes);
             formRepository.save(form);
-        } else {
-            Form form = maybeForm.get();
-            formRepository.delete(form);
-            /*
-            Optional<List<DataObject>> dataObjectList = objectRepository.findByForm(form);
-            if (dataObjectList.isPresent()){
-                List<DataObject> dataObjectList1 = dataObjectList.get();
-                for (DataObject dataObject : dataObjectList1){
-                    objectRepository.delete(dataObject);
-                }
-            }
-            formRepository.delete(form);
-            */
-        //}
-        // Initialize Object for Bikebrennen
-
-        /*
-        Optional<Form> optionalForm = formRepository.findByName("Bikebrennen");
-        if (optionalForm.isPresent()){
-            Form bikeForm = optionalForm.get();
-            DataObject dataObject = new DataObject();
-            dataObject.setForm(bikeForm);
-            dataObject.setStatus(Status.OPEN);
-            Date date = java.sql.Date.valueOf(LocalDate.of(2025, 1, 1));
-            dataObject.setCreationDate(date);
-            Optional<User> maybeUser = userRepository.findByUsername("user");
-            if (maybeUser.isPresent()) {
-                User user = maybeUser.get();
-                dataObject.setUser(user);
-                objectRepository.save(dataObject);
-            }
         }
-         */
 
         // Beispielobjekte für Bikebrennen
-        /*
+
         Optional<User> maybeUser = userRepository.findByUsername("user");
         if (maybeUser.isPresent()) {
             User user = maybeUser.get();
@@ -184,9 +152,9 @@ public class InitService {
             dataObject1.setUser(user);
             java.sql.Date date = java.sql.Date.valueOf(LocalDate.of(2025,1,1));
             dataObject1.setCreationDate(date);
-            Optional<Form> maybeForm = formRepository.findByName("Bikebrennen");
-            if (maybeForm.isPresent()) {
-                Form form = maybeForm.get();
+            Optional<Form> maybeForm1 = formRepository.findByName("Bikebrennen");
+            if (maybeForm1.isPresent()) {
+                Form form = maybeForm1.get();
                 dataObject1.setForm(form);
             }
             ObjectAttribute objectAttribute1 = new ObjectAttribute();
@@ -236,14 +204,12 @@ public class InitService {
             objectRepository.save(dataObject1);
         }
 
-         */
-        /*
         Optional<DataObject> maybeObject = objectRepository.findById(16102L);
         if (maybeObject.isPresent()){
             DataObject dataObject = maybeObject.get();
             dataObject.setStatus(Status.RELEASED);
             objectRepository.save(dataObject);
         }
-         */
+
     }
 }
