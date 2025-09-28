@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Eigene Objekte</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 0.5rem;
+            text-align: left;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+        tr:nth-child(even) {
+            background-color: #fafafa;
+        }
+    </style>
+</head>
+<body>
+<h1>Eigene Objekte</h1>
+
+<!-- Wenn Fehler im Model -->
+<div th:if="${error}">
+    <p th:text="${error}" style="color:red;"></p>
+</div>
+
+<!-- Tabelle nur anzeigen, wenn es Items gibt -->
+<div th:if="${items}">
+    <table>
+        <thead>
+        <tr>
+            <!-- Spaltenüberschriften -->
+            <th th:each="attr : ${attributes}" th:text="${attr}"></th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- Jede innere Liste = eine Tabellenzeile -->
+        <tr th:each="row : ${items}">
+            <!-- Jedes Element in der inneren Liste = eine Zelle -->
+            <td th:each="cell : ${row}" th:text="${cell}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Falls keine Items gefunden wurden -->
+<div th:if="${#lists.isEmpty(items)}">
+    <p>Keine Objekte gefunden.</p>
+</div>
+
+<hr/>
+
+<!-- Extra-Bereich: Anzeige aller Attribute mit Details -->
+<h2>Attribut-Definitionen</h2>
+<div th:if="${form != null}">
+    <table>
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Pflichtfeld?</th>
+            <th>Typ</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="attr : ${form.attributes}">
+            <td th:text="${attr.name}"></td>
+            <td th:text="${attr.required} ? 'Ja' : 'Nein'"></td>
+            <td th:text="${attr.attributeType}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

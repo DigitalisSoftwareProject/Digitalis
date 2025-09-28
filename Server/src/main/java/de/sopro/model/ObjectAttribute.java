@@ -34,7 +34,7 @@ public class ObjectAttribute {
 
     @NotBlank
     @JacksonXmlProperty(localName = "name")
-    private String value;
+    private String attributevalue;
 
     @ManyToOne
     @NotNull
@@ -52,4 +52,23 @@ public class ObjectAttribute {
 
     }
 
+    public @NotBlank String getValue() {
+        return attributevalue;
+    }
+
+    public void setName(@NotBlank String name) {
+        this.name = name;
+    }
+
+    public void setAttributevalue(@NotBlank String attributevalue) {
+        this.attributevalue = attributevalue;
+    }
+
+    public void setDataObject(@NotNull DataObject dataObject) {
+        this.dataObject = dataObject;
+    }
+
+    public void setAttributeType(AttributeType attributeType) {
+        this.attributeType = attributeType;
+    }
 }

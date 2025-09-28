@@ -1,11 +1,6 @@
 package de.sopro.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
 import java.util.ArrayList;
@@ -23,8 +18,6 @@ import lombok.Setter;
 
 //Additional Imports:
 import jakarta.validation.constraints.NotBlank;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
 
 @Entity
 @Getter
@@ -58,7 +51,7 @@ public class Attribute {
     @JsonBackReference("attribute-form") // to avoid cycle error: @JsonManagedReference in form
     private Form form;
 
-    @OneToMany(mappedBy = "attribute")
+    @OneToMany(mappedBy = "attribute", cascade = CascadeType.ALL, orphanRemoval = true)
 
     @JsonManagedReference("attribute-trigger") // is a pair with trigger
     private List<Trigger> trigger = new ArrayList<>();
@@ -67,4 +60,43 @@ public class Attribute {
 
     }
 
+    public @NotBlank String getName() {
+        return name;
+    }
+
+    public @NotNull Boolean getRequired() {
+        return required;
+    }
+
+    public @NotNull AttributeType getAttributeType() {
+        return attributeType;
+    }
+
+    public Form getForm() {
+        return form;
+    }
+
+    public List<Trigger> getTrigger() {
+        return trigger;
+    }
+
+    public void setForm(Form form) {
+        this.form = form;
+    }
+
+    public void setName(@NotBlank String name) {
+        this.name = name;
+    }
+
+    public void setRequired(@NotNull Boolean required) {
+        this.required = required;
+    }
+
+    public void setAttributeType(@NotNull AttributeType attributeType) {
+        this.attributeType = attributeType;
+    }
+
+    public void setTrigger(List<Trigger> trigger) {
+        this.trigger = trigger;
+    }
 }

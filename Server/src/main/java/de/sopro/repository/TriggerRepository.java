@@ -13,6 +13,6 @@ import java.util.List;
 
 public interface TriggerRepository extends JpaRepository<Trigger, Long> {
     // fetch all triggers of all attributes with this FormId
-    List<Trigger> findByAttribute_Form_FormId(Long formId);
+    //List<Trigger> findByAttribute_Form_FormId(Long formId);
 
 }

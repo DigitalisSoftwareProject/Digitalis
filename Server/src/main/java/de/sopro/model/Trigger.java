@@ -53,4 +53,20 @@ public class Trigger {
     @JsonBackReference("attribute-trigger") // is a pair with attribute
     @JacksonXmlProperty(localName = "attribute")
     private Attribute attribute;
+
+    public void setConditiontype(@NotNull Conditiontype conditiontype) {
+        this.conditiontype = conditiontype;
+    }
+
+    public void setRightCondition(@NotNull String rightCondition) {
+        this.rightCondition = rightCondition;
+    }
+
+    public void setAction(@NotNull Action action) {
+        this.action = action;
+    }
+
+    public void setAttribute(Attribute attribute) {
+        this.attribute = attribute;
+    }
 }

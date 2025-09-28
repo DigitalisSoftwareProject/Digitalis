@@ -22,16 +22,19 @@ import de.sopro.model.Form;
 
 public class XMLFormatImpl implements XMLFormat {
 
-    private final AdminController adminController;
+
+    //private final AdminController adminController;
     @Autowired
     FormRepository formRepository;
 
     @Autowired
     XmlMapper xmlMapper;
-
+    /*
     XMLFormatImpl(AdminController adminController) {
         this.adminController = adminController;
     } // we get it from @Bean in XmlConfig
+    */
+
 
     // EXPORT!!!!!---------------------------
     @Override
@@ -45,7 +48,7 @@ public class XMLFormatImpl implements XMLFormat {
          * Evtl unnötig da eigtl kein lazyloading implementiert habe
          * if (form.getAttributes() != null)
          * form.getAttributes().size(); // PROBLEM GETTER Fehlt
-         */
+        */
 
         // DTO-Object converted to XML-String
         // Form converted to DTO-Object (just name and all attributes; no Id)
@@ -57,8 +60,8 @@ public class XMLFormatImpl implements XMLFormat {
              * for every attribute of the list create a DTO-Attribute.
              * There we set the field-name to the name of the entity.
              * The same with type(enum) and required (boolean)
-             * 
              */
+
             for (Attribute a : form.getAttributes()) {
                 AttributeDTO attributeDTO = new AttributeDTO();
                 attributeDTO.name = a.getName();
@@ -161,5 +164,4 @@ public class XMLFormatImpl implements XMLFormat {
                 throw new IllegalArgumentException("Unknown attribute type:" + type);
         }
     }
-
 }

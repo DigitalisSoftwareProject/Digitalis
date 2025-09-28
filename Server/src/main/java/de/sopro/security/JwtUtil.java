@@ -21,10 +21,10 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 public class JwtUtil {
 
     // Secret key for signing JWTs (use a secure random key in production)
-    // private static final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256);
+    private static final Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256);
 
     // Token validity: 30 minutes
-    // private static final long EXPIRATION_MS = 30 * 60 * 1000;
+    private static final long EXPIRATION_MS = 30 * 60 * 1000;
 
     /**
      * Generate a JWT token for a given user.

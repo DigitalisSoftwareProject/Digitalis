@@ -18,10 +18,10 @@ public interface ObjectRepository extends CrudRepository<DataObject, Long> {
     // Optional<DataObject> findByObjectID(Long objectID);
 
     // Für die Revision: damit man das aktuelle findet
-    Optional<List<DataObject>> findByRootIDAndIsCurrentTrue(Long rootID);
+    //Optional<List<DataObject>> findByRootIDAndIsCurrentTrue(Long rootID);
 
     // Für die Revision: hier wir die Revisionnummer absteigend sortiert
-    List<DataObject> findByRootIDOrderByRevisionNoDsc(Long rootID);
+    //List<DataObject> findByRootIDOrderByRevisionNoDsc(Long rootID);
 
     default void deleteByObjectID(Long objectID) {
         Optional<DataObject> maybeObject = findById(objectID);

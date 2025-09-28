@@ -3,14 +3,14 @@ package de.sopro.controller;
 import de.sopro.model.*;
 import de.sopro.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.*;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.ArrayList;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -229,9 +229,11 @@ public class AdminController {
 
     private final XMLFormat xmlFormat;
 
+
     public AdminController(XMLFormat xmlFormat) {
         this.xmlFormat = xmlFormat;
     }
+
 
     // Importing the new form.
 
@@ -242,6 +244,8 @@ public class AdminController {
         return ResponseEntity.status(HttpStatus.CREATED).body(saved.getFormId());
     }
 
+
+
     // List of forms to choose for export
     @GetMapping("/admin/formular-export")
     public String listOfFormsExport(Model model){
@@ -250,11 +254,12 @@ public class AdminController {
         return "list";
     }
 
+
     // Export existing form into an xml-schema
     @GetMapping("/admin/formular-export/{name}") // read & export
     @ResponseBody // http-response for @Controller
 
-    public ResponseEntity<String> formExportById(@PathVariable String name) { // methode-param: name and String = XML
+    public ResponseEntity<byte[]> formExportById(@PathVariable String name) { // methode-param: name and String = XML
         Optional<Form> maybeForm = formRepository.findByName(name);
         if (maybeForm.isPresent()) {// Form is available
             // fetch Object from DB, convert to XML and gives XML-String back.
@@ -262,19 +267,30 @@ public class AdminController {
                 Form form = maybeForm.get();
                 Long id = form.getFormId();
                 String xml = xmlFormat.createXML(id);
-                return ResponseEntity.ok(xml);// 200 ok answer
+                // Byte-Array aus dem String machen
+                byte[] xmlBytes = xml.getBytes(StandardCharsets.UTF_8);
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_XML);
+                headers.setContentDisposition(
+                        ContentDisposition.attachment()
+                                .filename(name + ".xml", StandardCharsets.UTF_8) // z. B. "Bikebrennen.xml"
+                                .build()
+                );
+                //return ResponseEntity.ok(xml);// 200 ok answer
+                return new ResponseEntity<>(xmlBytes, headers, HttpStatus.OK);
 
                 // error with xmlMapper etc. 500 Internal Error
             } catch (Exception e) {
                 return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                        .body("Fehler beim XML-Umwandeln:" + e.getMessage());
+                        .body(("Fehler beim XML-Umwandeln:" + e.getMessage()).getBytes(StandardCharsets.UTF_8));
             }
 
         } else // Form was not found maybeForm.isEmpty()
 
         {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body("Das Formular \"" + name + "\" wurde nicht gefunden.");
+                    .body(("Das Formular \"" + name + "\" wurde nicht gefunden.").getBytes());
         }
 
     }

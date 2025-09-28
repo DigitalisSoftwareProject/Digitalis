@@ -58,4 +58,23 @@ public class User extends GeneralUser {
 
     }
 
+    public @NotBlank String getFirstname() {
+        return firstname;
+    }
+
+    public @NotBlank String getLastname() {
+        return lastname;
+    }
+
+    public @NotNull Date getBirthdate() {
+        return birthdate;
+    }
+
+    public @NotBlank String getAddress() {
+        return address;
+    }
+
+    public List<DataObject> getDataObjects() {
+        return dataObjects;
+    }
 }
