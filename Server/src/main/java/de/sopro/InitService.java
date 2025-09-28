@@ -201,15 +201,8 @@ public class InitService {
             objectAttributeList.add(objectAttribute6);
             objectAttributeList.add(objectAttribute7);
             dataObject1.setObjectAttributes(objectAttributeList);
+            dataObject1.setStatus(Status.RELEASED);
             objectRepository.save(dataObject1);
         }
-
-        Optional<DataObject> maybeObject = objectRepository.findById(16102L);
-        if (maybeObject.isPresent()){
-            DataObject dataObject = maybeObject.get();
-            dataObject.setStatus(Status.RELEASED);
-            objectRepository.save(dataObject);
-        }
-
     }
 }
