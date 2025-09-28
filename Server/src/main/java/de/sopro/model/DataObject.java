@@ -35,8 +35,8 @@ import lombok.Setter;
 @JacksonXmlRootElement(localName = "dataobject")
 
 // damit es pro rootID nicht mehrere gleiche revisionsnumbern gibt.
-@Table(name = "DataObject", uniqueConstraints = { @UniqueConstraint(name = "rootIDRevision" columnNames = { "rootID", "revisionNo" }),
-                    @UniqueConstraint(name = "rootIDCurrent", columnNames = {"rootID"}, condition = "isCurrent = true") })
+@Table(name = "dataObject", uniqueConstraints = {
+        @UniqueConstraint(name = "rootIDRevision", columnNames = { "rootID", "revisionNo" }) })
 
 // Im Klassendiagramm NUR Object !!!
 public class DataObject {
