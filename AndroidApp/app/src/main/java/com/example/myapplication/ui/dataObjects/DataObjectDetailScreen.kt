@@ -16,6 +16,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -30,6 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 import com.example.myapplication.R
 import com.example.myapplication.model.DataObject
+import com.example.myapplication.model.DataValue
 import com.example.myapplication.model.ValueType
 
 @Composable
@@ -40,14 +42,21 @@ fun DataObjectDetailScreen(
     navigateBack: () -> Unit,
     vm: DataObjectDetailViewModel = viewModel(factory = DataObjectDetailViewModel.createFactory(dataObjectId))
 ) {
+    //synchronize dataObjects on start
+    LaunchedEffect(Unit) {
+        vm.synchronizeDataObjects()
+    }
+
     val uiState by if (LocalInspectionMode.current) {
         vm.uiState.collectAsState()
     } else {
         vm.uiState.collectAsStateWithLifecycle()
     }
 
+    //get the currently needed DataObjecz
     val dataObject = uiState.dataObjects.find { it.dataObjectId == dataObjectId }
 
+    //check if the Object Exists
     if (dataObject != null) {
         DataObjectDetailContent(
             dataObject = dataObject,
@@ -55,6 +64,7 @@ fun DataObjectDetailScreen(
             modifier = modifier
         )
     } else {
+        //does not exist
         Column(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.Center,
@@ -142,7 +152,7 @@ private fun DataObjectDetailContent(
 
 @Composable
 private fun ValueItem(
-    valueItem: Pair<String, ValueType>,
+    valueItem: DataValue,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -156,20 +166,13 @@ private fun ValueItem(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = valueItem.first,
+                text = valueItem.key,
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.weight(1f)
             )
             Spacer(Modifier.width(16.dp))
             Text(
-                text = when (val value = valueItem.second) {
-                    is ValueType.StringValue -> value.value
-                    is ValueType.IntValue -> value.value.toString()
-                    is ValueType.DoubleValue -> value.value.toString()
-                    is ValueType.DateValue -> value.value.toString()
-                    is ValueType.ObjectValue -> value.value.toString()
-                    else -> value.toString()
-                },
+                text = valueItem.value.toString(),
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.End

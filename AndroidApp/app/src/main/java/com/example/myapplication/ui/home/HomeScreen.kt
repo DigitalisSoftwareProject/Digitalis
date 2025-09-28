@@ -75,7 +75,6 @@ fun HomeScreen(
             )
         )
     }
-    var baseUrl by remember { mutableStateOf("https://api.example.com") } //base URL by standard
     var showEditDialog by remember { mutableStateOf(false) }
 
     ModalNavigationDrawer(
@@ -83,7 +82,6 @@ fun HomeScreen(
         drawerContent = {
             UserDrawerContent(
                 user = user,
-                baseUrl = baseUrl,
                 onEditClick = { showEditDialog = true },
                 onCloseDrawer = {
                     scope.launch {
@@ -142,10 +140,8 @@ fun HomeScreen(
     if (showEditDialog) {
         EditUserDialog(
             user = user,
-            baseUrl = baseUrl, // Pass the baseUrl
-            onSave = { updatedUser, updatedBaseUrl -> // Accept both parameters
+            onSave = { updatedUser ->
                 user = updatedUser
-                baseUrl = updatedBaseUrl // Update the baseUrl state
                 showEditDialog = false
             },
             onDismiss = { showEditDialog = false }
@@ -156,7 +152,6 @@ fun HomeScreen(
 @Composable
 fun UserDrawerContent(
     user: User,
-    baseUrl: String,
     onEditClick: () -> Unit,
     onCloseDrawer: () -> Unit,
     modifier: Modifier = Modifier
@@ -216,7 +211,6 @@ fun UserDrawerContent(
             UserField("Last Name", user.lastName)
             UserField("Birthdate", SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(user.birthdate))
             UserField("Address", user.address)
-            UserField("Server URL", baseUrl)
 
             Spacer(modifier = Modifier.weight(1f))
 
@@ -260,8 +254,7 @@ fun UserField(
 @Composable
 fun EditUserDialog(
     user: User,
-    baseUrl: String,
-    onSave: (User, String) -> Unit,
+    onSave: (User) -> Unit,
     onDismiss: () -> Unit
 ) {
     var userName by remember { mutableStateOf(user.userName) }
@@ -269,7 +262,6 @@ fun EditUserDialog(
     var lastName by remember { mutableStateOf(user.lastName) }
     var birthdate by remember { mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(user.birthdate)) }
     var address by remember { mutableStateOf(user.address) }
-    var editableBaseUrl by remember { mutableStateOf(baseUrl) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -308,13 +300,6 @@ fun EditUserDialog(
                     label = { Text("Address") },
                     singleLine = true
                 )
-                OutlinedTextField(
-                    value = editableBaseUrl,
-                    onValueChange = { editableBaseUrl = it },
-                    label = { Text("Server Base URL") },
-                    placeholder = { Text("https://api.example.com") },
-                    singleLine = true
-                )
             }
         },
         confirmButton = {
@@ -336,7 +321,7 @@ fun EditUserDialog(
                             birthdate = parsedDate,
                             address = address
                         )
-                    onSave(updatedUser, editableBaseUrl)
+                    onSave(updatedUser)
                 }
             ) {
                 Text("Save")

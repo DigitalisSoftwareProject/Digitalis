@@ -12,40 +12,46 @@ import com.example.myapplication.persistence.dao.DataObjectDao
 import com.example.myapplication.model.DataObject
 import com.example.myapplication.model.Form
 import com.example.myapplication.model.Attribute
+import com.example.myapplication.model.DataValue
 import com.example.myapplication.model.ValueType
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 
 
 //Typeconvertes damit die Daten in die Datenbank geschrieben werden können (benötigt für alle datentypen die genutzt werden)
 class Converters {
-    private val json = Json {
-        ignoreUnknownKeys = true
-        encodeDefaults = true
+    private val gson = Gson()
+
+    @TypeConverter
+    fun formToString(form: Form): String = gson.toJson(form)
+
+    @TypeConverter
+    fun stringToForm(s: String): Form = gson.fromJson(s, Form::class.java)
+
+    @TypeConverter
+    fun attributeListToString(a: List<Attribute>): String = gson.toJson(a)
+
+    @TypeConverter
+    fun stringToAttributeList(s: String): List<Attribute> {
+        return gson.fromJson(s, object : TypeToken<List<Attribute>>() {}.type)
     }
 
     @TypeConverter
-    fun formToString(form: Form): String = json.encodeToString(form)
+    fun fromDataValueList(value: List<DataValue>): String {
+        return gson.toJson(value)
+    }
 
     @TypeConverter
-    fun stringToForm(s: String): Form = json.decodeFromString(s)
-
-    @TypeConverter
-    fun attributeListToString(a: List<Attribute>): String = json.encodeToString(a)
-
-    @TypeConverter
-    fun stringToAttributeList(s: String): List<Attribute> = json.decodeFromString(s)
-
-    @TypeConverter
-    fun valuesToString(values: List<Pair<String, ValueType>>): String = json.encodeToString(values)
-
-    @TypeConverter
-    fun stringToValues(s: String): List<Pair<String, ValueType>> = json.decodeFromString(s)
+    fun toDataValueList(value: String): List<DataValue> {
+        return gson.fromJson(value, object : TypeToken<List<DataValue>>() {}.type)
+    }
 }
 
 
 //definition der Datenbank
 @Database(
     entities = [DataObject::class],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 

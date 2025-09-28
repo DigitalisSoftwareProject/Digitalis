@@ -1,5 +1,5 @@
 package de.sopro.service;
-
+ /* 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -15,7 +15,7 @@ import java.util.ArrayList;
 
 //Experiment:
 import de.sopro.model.Form;
-
+ 
 @Service
 
 @Transactional
@@ -41,6 +41,7 @@ public class XMLFormatImpl implements XMLFormat {
     @Transactional(readOnly = true)
     // Form exported from DB
     public String createXML(Long formId) {
+        /* 
         Form form = formRepository.findById(formId)
                 .orElseThrow(() -> new IllegalArgumentException("Form not found: " + formId));
 
@@ -78,6 +79,7 @@ public class XMLFormatImpl implements XMLFormat {
         } catch (Exception e) {
             throw new IllegalStateException("XML export failed", e);
         }
+            
     }
 
     // "help-mapper :) as private method"
@@ -165,3 +167,5 @@ public class XMLFormatImpl implements XMLFormat {
         }
     }
 }
+            */
+

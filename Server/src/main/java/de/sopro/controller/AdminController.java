@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.ArrayList;
 import org.springframework.web.bind.annotation.RequestParam;
 import java.util.Optional;
-import de.sopro.service.*;
+//import de.sopro.service.*;
 
 @Controller
 public class AdminController {
@@ -226,7 +226,7 @@ public class AdminController {
     }
 
     // XML-Stuff
-
+/* 
     private final XMLFormat xmlFormat;
 
 
