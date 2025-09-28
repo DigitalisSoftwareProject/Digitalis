@@ -7,11 +7,11 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 
 import jakarta.validation.constraints.NotNull;
-import jakarta.xml.bind.annotation.XmlRootElement;
 
 import java.sql.Date;
 import java.util.ArrayList;
@@ -22,6 +22,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
+import jakarta.persistence.UniqueConstraint;
+import jakarta.persistence.Column;
+import jakarta.persistence.Table;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -31,13 +34,17 @@ import lombok.Setter;
 @Setter
 @JacksonXmlRootElement(localName = "dataobject")
 
+// damit es pro rootID nicht mehrere gleiche revisionsnumbern gibt.
+@Table(name = "dataObject", uniqueConstraints = {
+        @UniqueConstraint(name = "rootIDRevision", columnNames = { "rootID", "revisionNo" }) })
+
 // Im Klassendiagramm NUR Object !!!
 public class DataObject {
 
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @JacksonXmlProperty(isAttribute = true, localName = "id")
-    private Long ObjectID;
+    private Long objectID;
 
     @NotNull
     @JacksonXmlProperty(localName = "creationDate")
@@ -72,17 +79,31 @@ public class DataObject {
     public DataObject() {
     }
 
-    // Self-Refernce
-    // Predecessor (=Vorgänger), can be null for the first version
+    /*
+    // REVISION !!!!!
+    @Column(nullable = false)
+    private Long rootID;// ID der Revision, wird im service = objectID gesetzt, aber erst nach dem
+                        // speichern
+
+
+     */
     @ManyToOne
-    @JsonIgnore
+    @JoinColumn(name = "predecessorID") // (=Vorgänger)???
     private DataObject predecessor;
 
-    // successor (=Nachfolger),all direct revisions that reference this object as
-    // their predecessor
-    @OneToMany(mappedBy = "predecessor")
-    private List<DataObject> successors = new ArrayList<>();
+    /*
+    @Column(nullable = false)
+    @NotNull
+    private Integer revisionNo; // Revisionsnummer
 
+
+     */
+    /*
+    @Column(name = "current", nullable = false)
+    private Boolean isCurrent = false; // aktuelle Version, nur 1 darf true sein pro Object
+
+
+     */
     public void setStatus(Status status) {
         this.status = status;
     }
@@ -108,7 +129,26 @@ public class DataObject {
     }
 
     public Long getObjectID() {
-        return ObjectID;
+        return objectID;
     }
 
+    public List<ObjectAttribute> getObjectAttributes() {
+        return objectAttributes;
+    }
+
+    public @NotNull Date getCreationDate() {
+        return creationDate;
+    }
+
+    public @NotNull User getUser() {
+        return user;
+    }
+
+    public void setObjectAttributes(List<ObjectAttribute> objectAttributes) {
+        this.objectAttributes = objectAttributes;
+    }
+
+    public void setPredecessor(DataObject predecessor) {
+        this.predecessor = predecessor;
+    }
 }

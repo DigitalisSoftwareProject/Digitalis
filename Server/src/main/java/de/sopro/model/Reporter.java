@@ -9,7 +9,7 @@ import lombok.Setter;
 @Entity
 @Getter
 @Setter
-//@DiscriminatorValue("Reporter")
+// @DiscriminatorValue("REPORTER")
 public class Reporter extends GeneralUser {
 
     @NotNull
