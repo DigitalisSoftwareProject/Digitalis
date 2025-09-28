@@ -16,9 +16,6 @@ import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import lombok.Setter;
 
-//Additional Imports:
-import jakarta.validation.constraints.NotBlank;
-
 @Entity
 @Getter
 @Setter

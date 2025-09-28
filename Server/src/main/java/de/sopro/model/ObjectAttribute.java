@@ -33,6 +33,7 @@ public class ObjectAttribute {
     private String name;
 
     @NotBlank
+    @JacksonXmlProperty(localName = "name")
     private String value;
 
     @ManyToOne
@@ -51,7 +52,4 @@ public class ObjectAttribute {
 
     }
 
-    public @NotBlank String getValue() {
-        return value;
-    }
 }

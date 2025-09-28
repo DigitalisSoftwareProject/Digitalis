@@ -9,7 +9,7 @@ public class XmlConfig {
     /*
      * @Bean reports to the container: Please manage this INSTANCE as a Singleton
      * and give it to me when I need an Xml Mapper. Usefull for foreign classes and
-     * replaceable in tests
+     * replaceable in tests :)
      */
     @Bean
     public XmlMapper xmlMapper() {
