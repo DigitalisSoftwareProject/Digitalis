@@ -5,8 +5,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.Inheritance;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.persistence.Column;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,7 +18,6 @@ import java.util.List;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size; //specifies the size, (min/max)
-import jakarta.persistence.InheritanceType; //to define how our entities are mapped in the database
 import jakarta.persistence.OneToMany;
 
 @Entity
@@ -45,6 +45,7 @@ public abstract class GeneralUser implements Serializable {
      */
 
     @NotBlank
+    @Column(unique = true, nullable = false) // needs to be unique
     private String username;
 
     @NotBlank

@@ -1,7 +1,6 @@
 package de.sopro.model;
 
 import jakarta.persistence.CascadeType;
-import jakarta.persistence.DiscriminatorColumn;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 import jakarta.validation.constraints.NotBlank;
@@ -11,10 +10,8 @@ import java.util.List;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
-import de.sopro.model.*;
 import lombok.Getter;
 import lombok.Setter;
-import org.springframework.format.annotation.DateTimeFormat;
 
 //Additional Imports:
 import java.util.Date; //for birthdate

@@ -5,19 +5,13 @@ import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import de.sopro.controller.AdminController;
-import de.sopro.controller.AdminController;
 import de.sopro.repository.FormRepository;
 import de.sopro.service.dto.FormDefinitionDTO;
-import de.sopro.service.dto.FormDefinitionDTO;
 //import jakarta.transaction.Transactional;
-import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
-import de.sopro.service.dto.FormDefinitionDTO;
 import de.sopro.service.dto.AttributeDTO;
 import de.sopro.model.Attribute;
-import de.sopro.service.dto.FormDefinitionDTO;
-import de.sopro.service.dto.AttributeDTO;
-import de.sopro.model.Attribute;
+import java.util.ArrayList;
 
 //Experiment:
 import de.sopro.model.Form;
@@ -149,9 +143,7 @@ public class XMLFormatImpl implements XMLFormat {
 
     // "help-mapper :) as private method"
     // need it to change XMLType to Enum
-    private de.sopro.model.AttributeType String;
-
-    mapXMLToEnumType(String type) {
+    private de.sopro.model.AttributeType mapXMLTypeToEnum(String type) {
         if (type == null)
             return null; // if there is no enum, XML will show no type-Attribute
         switch (type.toLowerCase()) { // checks what value the enum type has.
@@ -166,7 +158,7 @@ public class XMLFormatImpl implements XMLFormat {
             case "reference":
                 return de.sopro.model.AttributeType.REFERENCE;
             default:
-                throw new IllegalArgumentException("Unknown attribute type:" + type) 
+                throw new IllegalArgumentException("Unknown attribute type:" + type);
         }
     }
 
