@@ -4,23 +4,16 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
-
-
-
+import java.util.Date
 
 
 @Entity(tableName = "objects")
 data class DataObject (
     @PrimaryKey
     val dataObjectId: Long,
-    val userName: String,
+    val creationDate: Date,
+    val user: User,
     val form: Form,
-    val values: List<DataValue>,
-    val state: String
+    val objectAttributes: List<DataObjectAttribute>,
+    val status: Status
 )
-
-data class DataValue(
-    val key: String,
-    val value: Any,
-)
-

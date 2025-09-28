@@ -22,7 +22,7 @@ import com.example.myapplication.ui.openDataObjects.ShowDataObjectsScreen
 import com.example.myapplication.ui.loginRegistration.LoginRegistrationScreen
 import com.example.myapplication.ui.openDataObjects.DataObjectDetailScreen
 import com.example.myapplication.ui.loginRegistration.LoginRegistrationViewModel
-import com.example.myapplication.ui.myDataObjects.ShowMyDataObjectsScreen
+import com.example.myapplication.ui.openDataObjects.ShowMyDataObjectsScreen
 
 @Composable
 fun AppNavHost (

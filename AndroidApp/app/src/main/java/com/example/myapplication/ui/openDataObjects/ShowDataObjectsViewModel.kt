@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.myapplication.DigitalisApplication
+import com.example.myapplication.data.FakeDataObjectRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -64,9 +65,13 @@ class ShowDataObjectsViewModel (
 
         val Factory = viewModelFactory {
             initializer {
+
                 val application = this[AndroidViewModelFactory.APPLICATION_KEY] as DigitalisApplication             //uncomment for actual Repository
                 val dataObjectRepository = application.container.dataObjectRepository
                 ShowDataObjectsViewModel(dataObjectRepository)
+
+                //val fakeDataObjectRepository = FakeDataObjectRepository()
+                //ShowDataObjectsViewModel(fakeDataObjectRepository)
             }
         }
     }

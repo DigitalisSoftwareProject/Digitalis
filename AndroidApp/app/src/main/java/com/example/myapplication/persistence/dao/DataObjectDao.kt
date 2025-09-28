@@ -12,7 +12,7 @@ import com.example.myapplication.model.User
 @Dao
 interface DataObjectDao {
     //Definieren von Anfragen an die interne Datenbank (als Funktionen)
-    @Query("SELECT * FROM objects WHERE state = 'oeffentlich'")
+    @Query("SELECT * FROM objects WHERE status = 'OPEN'")
     fun findAllDataObjects(): Flow<List<DataObject>>
 
     @Query("Select * FROM objects WHERE dataObjectId = :id")

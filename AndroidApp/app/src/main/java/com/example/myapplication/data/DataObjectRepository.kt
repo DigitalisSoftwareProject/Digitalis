@@ -1,6 +1,7 @@
 package com.example.myapplication.data
 
 import android.util.Log
+import com.example.myapplication.model.Attribute
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.Dispatchers
@@ -9,6 +10,10 @@ import kotlinx.coroutines.withContext
 import com.example.myapplication.persistence.dao.DataObjectDao
 import com.example.myapplication.network.api.DataObjectService
 import com.example.myapplication.model.DataObject
+import com.example.myapplication.model.DataValue
+import com.example.myapplication.model.Status
+import com.example.myapplication.model.Form
+import com.example.myapplication.model.ValueType
 
 interface DataObjectRepository {
     // Funktionen die das Repository hat, wie man Daten empfangen/schicken kann
@@ -18,7 +23,7 @@ interface DataObjectRepository {
     fun getDataObjectById(id: Long): Flow<DataObject?>
 
     //Alle meine Objekte
-    fun getAllMyDataObjects(name: String): Flow<List<DataObject>>
+    fun getDataObjectsByUserName(name: String): Flow<List<DataObject>>
     suspend fun syncAll()
 }
 
@@ -38,7 +43,7 @@ class DefaultDataObjectRepository(
     // Funktion ruft DAO um ein DataObject nach der dataObjectId aus der lokalen Datenbank aufzurufen
     override fun getDataObjectById(id: Long) = dataObjectDao.findDataObjectById(id)
 
-    override fun getAllMyDataObjects(name: String) = dataObjectDao.findAllMyDataObjects(name)
+    override fun getDataObjectsByUserName(name: String) = dataObjectDao.findAllMyDataObjects(name)
 
     override suspend fun syncAll() {
         withContext(Dispatchers.IO) {
@@ -58,7 +63,7 @@ class DefaultDataObjectRepository(
     }
 }
 
-/*
+
 // Für Tests, hardcodierte Objekte
 class FakeDataObjectRepository : DataObjectRepository {
     private val allDataObjects = listOf(
@@ -71,13 +76,14 @@ class FakeDataObjectRepository : DataObjectRepository {
                 description = "Ein Hund",
                 attributeList = listOf(
                     Attribute(name = "Name", ValueType.StringValue(""), required = true),
-                    Attribute(name = "Alter", ValueType.StringValue(""), required = true)
+                    Attribute(name = "Alter", ValueType.IntValue(0), required = true)
                 )
             ),
             values = listOf(
-                Pair("Name", "Bello".toValueType()),
-                Pair("Alter", 5.toValueType())
-            )
+                DataValue("Name", "Bello"),
+                DataValue("Alter", 8)
+            ),
+            status = Status.OPEN
         ),
         DataObject(
             dataObjectId = 2,
@@ -88,13 +94,32 @@ class FakeDataObjectRepository : DataObjectRepository {
                 description = "Ein Hund",
                 attributeList = listOf(
                     Attribute(name = "Name", ValueType.StringValue(""), required = true),
-                    Attribute(name = "Alter", ValueType.StringValue(""), required = true)
+                    Attribute(name = "Alter", ValueType.IntValue(0), required = true)
                 )
             ),
             values = listOf(
-                Pair("Name", "Max".toValueType()),
-                Pair("Alter", 7.toValueType())
-            )
+                DataValue("Name", "Peters Hund"),
+                DataValue("Alter", 4)
+            ),
+            status = Status.OPEN
+        ),
+        DataObject(
+            dataObjectId = 3,
+            userName = "user",
+            form = Form(
+                formId = 1,
+                formName = "Hund",
+                description = "Ein Hund",
+                attributeList = listOf(
+                    Attribute(name = "Name", ValueType.StringValue(""), required = true),
+                    Attribute(name = "Alter", ValueType.IntValue(0), required = true)
+                )
+            ),
+            values = listOf(
+                DataValue("Name", "User Hund"),
+                DataValue("Alter", 12)
+            ),
+            status = Status.OPEN
         )
     )
 
@@ -108,16 +133,20 @@ class FakeDataObjectRepository : DataObjectRepository {
         return flowOf(foundObject)
     }
 
+    override fun getDataObjectsByUserName(name: String): Flow<List<DataObject>> {
+        val foundObjects = allDataObjects.filter {it.userName == name}
+        return flowOf(foundObjects)
+    }
+
     override suspend fun syncAll() {}
 }
-*/
 
 
 //Todo why?
 class EmptyDataObjectRepository : DataObjectRepository {
     override fun getAllDataObjects() = flowOf(emptyList<DataObject>())
     override fun getDataObjectById(id: Long) = flowOf(null)
-    override fun getAllMyDataObjects(name: String) = flowOf(emptyList<DataObject>())
+    override fun getDataObjectsByUserName(name: String) = flowOf(emptyList<DataObject>())
     override suspend fun syncAll() {
         // not implemented
     }

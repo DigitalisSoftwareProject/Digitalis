@@ -9,7 +9,11 @@ import kotlinx.serialization.Serializable
 data class Attribute (
     //val - fester wert
     //var - veränderbar
-    @PrimaryKey val name: String,
-    val required: Boolean
+    @PrimaryKey
+    val attributeId: Long,
+    val name: String,
+    val required: Boolean,
+    val type: AttributeType
+
 )
 

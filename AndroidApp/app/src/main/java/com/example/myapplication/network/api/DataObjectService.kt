@@ -16,6 +16,9 @@ interface DataObjectService {
     @GET("api/dataObject/search/{id}")
     suspend fun getDataObjectsById(@Path("id") id: Int): DataObject
 
+    @GET("api/user/objekte/{userName}")
+    suspend fun getDataObjectsByUserName(@Path("username") username: String): List<DataObject>
+
 
 //APi calls für den Fromfill out
     @PUT("api/dataObject/{id}")

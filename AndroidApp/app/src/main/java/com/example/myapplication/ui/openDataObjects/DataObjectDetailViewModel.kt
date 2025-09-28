@@ -9,6 +9,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.myapplication.DigitalisApplication
 import com.example.myapplication.data.DataObjectRepository
+import com.example.myapplication.data.FakeDataObjectRepository
 import com.example.myapplication.data.TokenManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -82,6 +83,7 @@ class DataObjectDetailViewModel(
                     DataObjectDetailViewModel(
                         savedStateHandle = savedStateHandle,
                         dataObjectRepository = application.container.dataObjectRepository,
+                        //dataObjectRepository = FakeDataObjectRepository(),
                         tokenManager = NetworkModule.provideTokenManager(application.applicationContext)
                     )
                 }

@@ -1,8 +1,6 @@
-package com.example.myapplication.ui.myDataObjects
+package com.example.myapplication.ui.openDataObjects
 
 import androidx.compose.foundation.lazy.items
-import com.example.myapplication.ui.openDataObjects.ShowDataObjectsScreenUiState
-import com.example.myapplication.ui.openDataObjects.ShowDataObjectsViewModel
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -39,7 +37,6 @@ import androidx.navigation.NavHostController
 import com.example.myapplication.model.DataObject
 import com.example.myapplication.ui.navigation.AppDestination
 
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.LaunchedEffect
 
@@ -49,7 +46,7 @@ import androidx.compose.runtime.LaunchedEffect
 fun ShowMyDataObjectsScreen(
     navController: NavHostController,
     modifier: Modifier = Modifier,
-    vm: ShowMyDataObjectsViewModel = viewModel(factory = ShowMyDataObjectsViewModel.Factory)
+    vm: ShowMyDataObjectsViewModel = viewModel(factory = ShowMyDataObjectsViewModel.Companion.Factory)
 ) {
     //synchronize dataObjects on start
     LaunchedEffect(Unit) {
@@ -184,7 +181,7 @@ private fun MyDataObjectItem(
                 )
                 Spacer(Modifier.width(16.dp))
                 Text(
-                    text = dataObject.state,
+                    text = dataObject.status.toString(),
                     style = MaterialTheme.typography.titleMedium
                 )
             }

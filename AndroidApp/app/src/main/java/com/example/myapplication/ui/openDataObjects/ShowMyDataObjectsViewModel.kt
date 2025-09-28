@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.myDataObjects
+package com.example.myapplication.ui.openDataObjects
 
 import com.example.myapplication.data.DataObjectRepository
 import com.example.myapplication.model.DataObject
@@ -11,9 +11,8 @@ import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.myapplication.DigitalisApplication
+import com.example.myapplication.data.FakeDataObjectRepository
 import com.example.myapplication.data.TokenManager
-import com.example.myapplication.data.UserRepository
-import com.example.myapplication.model.User
 import com.example.myapplication.network.NetworkModule
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -71,10 +70,14 @@ class ShowMyDataObjectsViewModel (
         private const val TIMEOUT_MILLIS = 5_000L
         val Factory = viewModelFactory {
             initializer {
+
                 val application = this[AndroidViewModelFactory.APPLICATION_KEY] as DigitalisApplication
                 val dataObjectRepository = application.container.dataObjectRepository
                 val tokenManager = NetworkModule.provideTokenManager(application.applicationContext)
                 ShowMyDataObjectsViewModel(dataObjectRepository, tokenManager)
+
+                //val fakeDataObjectRepository = FakeDataObjectRepository()
+                //ShowMyDataObjectsViewModel(fakeDataObjectRepository, tokenManager)
             }
         }
     }
