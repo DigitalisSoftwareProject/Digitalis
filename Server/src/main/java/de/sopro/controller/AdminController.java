@@ -2,6 +2,7 @@ package de.sopro.controller;
 
 import de.sopro.model.*;
 import de.sopro.repository.*;
+import de.sopro.service.XMLFormat;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 import org.springframework.security.core.Authentication;
@@ -226,7 +227,7 @@ public class AdminController {
     }
 
     // XML-Stuff
-/* 
+
     private final XMLFormat xmlFormat;
 
 
