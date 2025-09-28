@@ -1,0 +1,28 @@
+div.content {
+    border: 1px solid lime;
+    display: grid;
+    justify-content: center;
+    gap: 1rem;
+}
+
+div.content>* {
+    /* width: fit-content; */
+}
+
+table#table {
+    border: 1px solid black;
+    border-radius: 0.3rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
+
+th {
+    background-color: grey;
+}
+
+th,
+td {
+    padding: 0.3rem;
+}
