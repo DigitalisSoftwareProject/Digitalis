@@ -9,6 +9,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+
+import java.net.URI;
 import java.util.List;
 import java.util.ArrayList;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -196,8 +198,7 @@ public class AdminController {
     // Get page with all notifications for the admin and objects to accept, deny and release
     @GetMapping("/admin/postfach")
     public String adminNotificationBox(Authentication authentication, Model model) {
-        
-        /* Alte Implementierung mithilfe von notifications
+        // Alte Implementierung mithilfe von notifications => überlege neue Strategie
         String username = authentication.getName();
         Optional<Admin> maybeAdmin = adminRepository.findByUsername(username);
         if (maybeAdmin.isPresent()) {
@@ -215,7 +216,7 @@ public class AdminController {
             model.addAttribute("error", "Es gab Probleme mit dem Admin Token");
             return "error";
         }
-         */
+
     }
 
     // Get page for importing a form
@@ -300,7 +301,7 @@ public class AdminController {
 
     // Changes the status of an object
     @PutMapping("/admin/objekt/status-ändern/{objektID}")
-    public String changeObjectStatus(@PathVariable Long objektID,
+    public ResponseEntity<Void> changeObjectStatus(@PathVariable Long objektID,
             @RequestParam Status status, Model model) {
         try {
             Optional<DataObject> maybeObject = objectRepository.findById(objektID);
@@ -308,14 +309,12 @@ public class AdminController {
                 DataObject object = maybeObject.get();
                 object.setStatus(status);
                 objectRepository.save(object);
-                return "redirect:/admin/home";
+                return ResponseEntity.status(HttpStatus.SEE_OTHER).location(URI.create("/admin/home")).build();
             } else {
-                model.addAttribute("error", "Gemeldetes Objekt konnte nicht gefunden werden");
-                return "error";
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
             }
         } catch (Exception e) {
-            model.addAttribute("error", "Statusänderung ist fehlgeschlagen");
-            return "error";
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 

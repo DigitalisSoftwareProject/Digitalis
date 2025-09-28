@@ -1,5 +1,6 @@
 package de.sopro.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -55,14 +56,11 @@ public class Attribute {
     @JsonBackReference("attribute-form") // to avoid cycle error: @JsonManagedReference in form
     private Form form;
 
-    /*
-     * @OneToMany(mappedBy = "attribute")
-     * 
-     * @JsonManagedReference("attribute-trigger")//is a pair with trigger
-     * private List<Trigger> trigger = new ArrayList<>();
-     * 
-     * 
-     */
+
+    @OneToMany(mappedBy = "attribute")
+    @JsonManagedReference("attribute-trigger")//is a pair with trigger
+    private List<Trigger> trigger = new ArrayList<>();
+
     public Attribute() {
 
     }
@@ -73,5 +71,17 @@ public class Attribute {
 
     public @NotBlank String getName() {
         return name;
+    }
+
+    public @NotNull AttributeType getAttributeType() {
+        return attributeType;
+    }
+
+    public @NotNull Boolean getRequired() {
+        return required;
+    }
+
+    public List<Trigger> getTrigger() {
+        return trigger;
     }
 }
