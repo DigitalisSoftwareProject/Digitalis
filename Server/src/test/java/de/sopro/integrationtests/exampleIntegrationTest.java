@@ -17,11 +17,10 @@ public class exampleIntegrationTest {
     private MockMvc mockMvc;
 
     @Test
-    public void exampleIntegrationTest() throws Exception {
+    public void exampleTest() throws Exception {
         mockMvc.perform(MockMvcRequestBuilders.get("/login"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType("text/html;charset=UTF-8"))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Digitalis")));
     }
-
 }
