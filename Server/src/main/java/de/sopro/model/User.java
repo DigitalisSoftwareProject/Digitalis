@@ -79,5 +79,24 @@ public class User extends GeneralUser {
     public List<DataObject> getDataObjects() {
         return dataObjects;
     }
-   
+
+    public void setFirstname(@NotBlank String firstname) {
+        this.firstname = firstname;
+    }
+
+    public void setLastname(@NotBlank String lastname) {
+        this.lastname = lastname;
+    }
+
+    public void setBirthdate(@NotNull Date birthdate) {
+        this.birthdate = birthdate;
+    }
+
+    public void setAddress(@NotBlank String address) {
+        this.address = address;
+    }
+
+    public void setDataObjects(List<DataObject> dataObjects) {
+        this.dataObjects = dataObjects;
+    }
 }
