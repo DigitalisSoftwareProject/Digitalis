@@ -224,4 +224,57 @@ public ResponseEntity<Map<String, Object>> registerUser(@RequestBody RegisterReq
             return "Revision konnte nicht gespeichert werden";
         }
     }
+       // Returns a list of all forms for the app
+  @GetMapping("/api/user/meldeformulare")
+  public ResponseEntity<String> listOfForms() throws Exception {
+    List<Form> formList = (List<Form>) formRepository.findAll();
+      String json = new ObjectMapper().writeValueAsString(formList);
+      return ResponseEntity.ok().header("Content-Type", "application/json").body(json);
+  }
+
+  // Returns the page to fill a form for the app
+  @GetMapping("/api/user/meldeformulare/{name}")
+  public ResponseEntity<String> findbyName(@PathVariable String name) throws Exception {
+    Optional<Form> maybeForm = formRepository.findByName(name);
+    if (maybeForm.isPresent()){
+      Form form = maybeForm.get();
+      String json = new ObjectMapper().writeValueAsString(form);
+      return ResponseEntity.ok().header("Content-Type", "application/json").body(json);
+    } else {
+      return ResponseEntity.notFound().build();
+    }
+  }
+
+    // User sends object and backend saves
+  @PostMapping("/api/user/meldeformulare/{name}")
+  public String sendObject(@RequestBody DataObject dataObject, @PathVariable String name) {
+    try {
+      objectRepository.save(dataObject);
+      return "Objekt wurde gemeldet";
+    } catch (Exception e){
+      return "Objekt konnte nicht gemeldet werden";
+    }
+  }
+
+        // Returns the notificationbox of the user for the app
+  @GetMapping("/api/user/postfach")
+  public ResponseEntity<List<UserNotification>> userNotificationBox(Authentication authentication) {
+    String username = authentication.getName();
+    Optional<User> maybeUser = userRepository.findByUsername(username);
+    if (maybeUser.isPresent()){
+        User user = maybeUser.get();
+        Optional<List<UserNotification>> maybeNotifications = notificationboxRepository.findByGeneralUser(user);
+        if (maybeNotifications.isPresent()){
+          List<UserNotification> userNotificationList = maybeNotifications.get();
+          return ResponseEntity.ok(userNotificationList);
+        } else {
+          return ResponseEntity.noContent().build();
+        }
+    } else {
+      return ResponseEntity.notFound().build();
+    }
+  }
+
+
+
 }

@@ -54,7 +54,7 @@ public class HomeController {
         return "login";
     }
 
-    @GetMapping("/registrieren")
+    @GetMapping("/register")
     public String register(Model model) {
         model.addAttribute("user", new User());
         return "register";
