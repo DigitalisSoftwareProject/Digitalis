@@ -1,5 +1,6 @@
 package de.sopro.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 
@@ -23,7 +24,7 @@ import jakarta.validation.constraints.NotBlank;
 @Getter
 @Setter
 @JacksonXmlRootElement(localName = "attribute")
-
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Attribute {
 
     @Id

@@ -6,6 +6,7 @@ import de.sopro.service.XMLFormat;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.*;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -104,20 +105,56 @@ public class AdminController {
     }
 
     // admin sends his new configured form to the backend to save it in the DB
-    @PostMapping("/admin/meldeformulare/new")
-    public String releaseForm(@RequestBody Form form, Model model) {
+    @PostMapping(value = "/admin/meldeformulare/new", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseBody
+    public ResponseEntity<?> releaseForm(@RequestBody Form form) {
         try {
+            /*
+            System.out.println("=== RECEIVED FORM DTO ===");
+            System.out.println("Name: " + formDTO.getName());
+            System.out.println("Description: " + formDTO.getDescription());
+            System.out.println("Attributes count: " + formDTO.getAttributes().size());
+            // DTO in Entity umwandeln
+            Form form = new Form();
+            form.setName(formDTO.getName());
+            form.setDescription(formDTO.getDescription());
+
+            List<Attribute> attributes = new ArrayList<>();
+            for (AttributeDTOJSON attrDTO : formDTO.getAttributes()) {
+                Attribute attr = new Attribute();
+                attr.setName(attrDTO.getName());
+                attr.setRequired(attrDTO.getRequired());
+                attr.setAttributeType(AttributeType.valueOf(attrDTO.getAttributeType()));
+                attr.setForm(form);
+
+                // Trigger hinzufügen falls vorhanden
+                List<Trigger> triggers = new ArrayList<>();
+                for (TriggerDTO trigDTO : attrDTO.getTrigger()) {
+                    Trigger trigger = new Trigger();
+                    trigger.setConditiontype(Conditiontype.valueOf(trigDTO.getConditiontype()));
+                    trigger.setRightCondition(trigDTO.getRightCondition());
+                    trigger.setAction(Action.valueOf(trigDTO.getAction()));
+                    trigger.setAttribute(attr);
+                    triggers.add(trigger);
+                }
+                attr.setTrigger(triggers);
+                attributes.add(attr);
+            }
+            form.setAttributes(attributes);
+             */
+            System.out.println("Received form: " + form.getName());
+
             Optional<Form> maybeForm = formRepository.findByName(form.getName());
             if (maybeForm.isEmpty()) {
                 formRepository.save(form);
-                return "redirect:/admin/home";
+                return ResponseEntity.ok("Formular erfolgreich gespeichert");
             } else {
-                model.addAttribute("error", "Formular gibt es bereits");
-                return "error";
+                return ResponseEntity.badRequest().body("Formular gibt es bereits");
             }
         } catch (Exception e) {
-            model.addAttribute("error", "Formular konnte nicht gespeichert werden");
-            return "error";
+            System.out.println(e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Formular konnte nicht gespeichert werden");
         }
     }
 
@@ -258,7 +295,7 @@ public class AdminController {
 
 
     // Export existing form into an xml-schema
-    @GetMapping("/admin/formular-export/{name}") // read & export
+    @GetMapping(value = "/admin/formular-export/{name}", produces = MediaType.APPLICATION_XML_VALUE) // read & export
     @ResponseBody // http-response for @Controller
 
     public ResponseEntity<byte[]> formExportById(@PathVariable String name) { // methode-param: name and String = XML
