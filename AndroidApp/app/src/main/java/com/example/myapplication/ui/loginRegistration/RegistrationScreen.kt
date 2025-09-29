@@ -112,6 +112,7 @@ fun RegistrationScreen(
                 value = birthdate,
                 onValueChange = { birthdate = it },
                 label = { Text("birthdate") },
+                placeholder = { Text("yyyy-mm-dd") },
                 enabled = registrationState !is RegistrationState.Loading,
             )
 
@@ -130,7 +131,7 @@ fun RegistrationScreen(
             // Show error message if login failed
             if (registrationState is RegistrationState.Error) {
                 Text(
-                    text = "Login failed. Please try again.",
+                    text = "Registration failed. Please try again.",
                     color = Color.Red,
                     modifier = Modifier.padding(top = 8.dp)
                 )
