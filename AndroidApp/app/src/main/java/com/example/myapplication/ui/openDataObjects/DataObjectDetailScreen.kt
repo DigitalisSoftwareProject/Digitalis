@@ -31,7 +31,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 import com.example.myapplication.R
 import com.example.myapplication.model.DataObject
-import com.example.myapplication.model.DataValue
+import com.example.myapplication.model.DataObjectAttribute
 
 @Composable
 fun DataObjectDetailScreen(
@@ -41,19 +41,14 @@ fun DataObjectDetailScreen(
     navigateBack: () -> Unit,
     vm: DataObjectDetailViewModel = viewModel(factory = DataObjectDetailViewModel.createFactory(dataObjectId))
 ) {
-    //synchronize dataObjects on start
-    LaunchedEffect(Unit) {
-        vm.synchronizeDataObjects()
-    }
-
     val uiState by if (LocalInspectionMode.current) {
         vm.uiState.collectAsState()
     } else {
         vm.uiState.collectAsStateWithLifecycle()
     }
 
-    //get the currently needed DataObjecz
-    val dataObject = uiState.dataObjects.find { it.dataObjectId == dataObjectId }
+    //get the currently needed DataObject
+    val dataObject = uiState.dataObjects.find { it.objectID == dataObjectId }
 
     //check if the Object Exists
     if (dataObject != null) {
@@ -98,24 +93,24 @@ private fun DataObjectDetailContent(
                 modifier = Modifier.padding(16.dp)
             ) {
                 Text(
-                    text = dataObject.form.formName,
+                    text = dataObject.form?.name ?: "No Form",
                     style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
                 Text(
-                    text = "User: ${dataObject.userName}",
+                    text = "User: ${dataObject.user?.username ?: "No User"}",
                     style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
                 Text(
-                    text = "ID: ${dataObject.dataObjectId}",
+                    text = "ID: ${dataObject.objectID}",
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
         }
 
         // Values Section
-        if (dataObject.values.isEmpty()) {
+        if (dataObject.objectAttributes.isEmpty()) {
             Text(
                 text = stringResource(R.string.dataObject_empty_message),
                 textAlign = TextAlign.Center,
@@ -132,7 +127,7 @@ private fun DataObjectDetailContent(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.weight(1f)
             ) {
-                items(dataObject.values) { value ->
+                items(dataObject.objectAttributes) { value ->
                     ValueItem(
                         valueItem = value,
                         modifier = Modifier.fillMaxWidth()
@@ -142,7 +137,7 @@ private fun DataObjectDetailContent(
         }
 
         //Edit Button if Its your DataObject
-        if(dataObject.userName == username) {
+        if(dataObject.user?.username ?: "noUser" == username) {
             Button(
                 onClick = {/* TODO Handle edit button click */},
                 modifier = Modifier.align(Alignment.CenterHorizontally)
@@ -163,7 +158,7 @@ private fun DataObjectDetailContent(
 
 @Composable
 private fun ValueItem(
-    valueItem: DataValue,
+    valueItem: DataObjectAttribute,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -177,13 +172,13 @@ private fun ValueItem(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = valueItem.key,
+                text = valueItem.attributevalue,
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.weight(1f)
             )
             Spacer(Modifier.width(16.dp))
             Text(
-                text = valueItem.value.toString(),
+                text = valueItem.attributevalue.toString(),
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.weight(1f),
                 textAlign = TextAlign.End

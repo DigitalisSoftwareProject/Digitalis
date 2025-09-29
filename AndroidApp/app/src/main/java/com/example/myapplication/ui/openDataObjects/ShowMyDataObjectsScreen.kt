@@ -48,10 +48,6 @@ fun ShowMyDataObjectsScreen(
     modifier: Modifier = Modifier,
     vm: ShowMyDataObjectsViewModel = viewModel(factory = ShowMyDataObjectsViewModel.Companion.Factory)
 ) {
-    //synchronize dataObjects on start
-    LaunchedEffect(Unit) {
-        vm.synchronizeDataObjects()
-    }
 
     val uiState by if (LocalInspectionMode.current) {
         vm.uiState.collectAsState()
@@ -61,7 +57,7 @@ fun ShowMyDataObjectsScreen(
 
     Scaffold(
         floatingActionButton = {
-            FloatingActionButton(onClick = {vm.synchronizeDataObjects()}) {
+            FloatingActionButton(onClick = {}) {
                 Icon(Icons.Default.Refresh, null)
             }
         }
@@ -69,7 +65,7 @@ fun ShowMyDataObjectsScreen(
         ShowMyDataObjectsContent(
             uiState,
             onDataObjectClick = { id -> navController.navigate(AppDestination.DataObjectDetailDestination.createRoute(id))},
-            onRefresh = {vm.synchronizeDataObjects()},
+            onRefresh = {},
             modifier = modifier.padding(innerPadding)
 
         )
@@ -140,11 +136,11 @@ private fun MyDataObjectList(
             modifier = modifier,
             contentPadding = contentPadding
         ) {
-            items(uiState.dataObjects, {it.dataObjectId}) {item ->
+            items(uiState.dataObjects, {it.objectID}) {item ->
                 MyDataObjectItem(
                     dataObject = item,
                     modifier = Modifier.padding(dimensionResource(R.dimen.padding_small)),
-                    onClick = {onDataObjectClick(item.dataObjectId)}
+                    onClick = {onDataObjectClick(item.objectID)}
                 )
             }
         }
@@ -170,13 +166,13 @@ private fun MyDataObjectItem(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = dataObject.form.formName,
+                    text = dataObject.form?.name ?: "No Form",
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(Modifier.width(16.dp))
                 Text(
-                    text = dataObject.userName,
+                    text = dataObject.user?.username ?: "No User",
                     style = MaterialTheme.typography.titleMedium
                 )
                 Spacer(Modifier.width(16.dp))

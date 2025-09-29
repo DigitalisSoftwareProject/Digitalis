@@ -1,5 +1,6 @@
 package com.example.myapplication.model
 
+import kotlinx.serialization.Serializable
 import java.util.Date
 
 data class User (
@@ -7,7 +8,7 @@ data class User (
     val username: String,
     val password: String,
     val firstname: String,
-    val lasname: String,
+    val lastname: String,
     val birthdate: Date,
     val address: String
 )

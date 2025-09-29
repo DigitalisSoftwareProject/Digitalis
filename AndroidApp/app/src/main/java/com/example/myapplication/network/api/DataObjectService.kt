@@ -2,7 +2,7 @@ package com.example.myapplication.network.api
 
 import com.example.myapplication.model.DataObject
 import com.example.myapplication.model.Form
-import com.example.myapplication.model.ValueType
+import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.PUT
 import retrofit2.http.Path
@@ -10,22 +10,25 @@ import retrofit2.http.Path
 
 //Definition von Api Calls ans backend, als funktionen
 interface DataObjectService {
+    //alle Öffentlichen Objekte
     @GET("/api/user/objekte/oeffentlich")
-    suspend fun getAllNetworkDataObjects(): List<DataObject>
+    suspend fun getAllDataObjects(): List<DataObject>
 
+    //ein Objekt anhand seiner Id
     @GET("api/dataObject/search/{id}")
-    suspend fun getDataObjectsById(@Path("id") id: Int): DataObject
+    suspend fun getDataObjectById(@Path("id") id: Long): DataObject
 
-    @GET("api/user/objekte/{userName}")
+    //alle Objekte des Users
+    @GET("/api/user/objekte/eigene")
     suspend fun getDataObjectsByUserName(@Path("username") username: String): List<DataObject>
 
+    //Revisionanlegen
+    @PUT("api/user/objekt/{id}/revision")
+    suspend fun updateDataObject(@Path("id") id: Long, @Body dataObject: DataObject): DataObject
 
-//APi calls für den Fromfill out
-    @PUT("api/dataObject/{id}")
-    suspend fun updateDataObject(
-        dataObjectId: Long,
-        userName: String,
-        form: Form,
-        values: List<Pair<String, ValueType>>
-    )
+    //neues Objekt anmelden
+    @PUT("api/user/meldeformulare/{formName}")
+    suspend fun createDataObject(@Path("formName")@Body dataObject: DataObject): DataObject
+
+
 }

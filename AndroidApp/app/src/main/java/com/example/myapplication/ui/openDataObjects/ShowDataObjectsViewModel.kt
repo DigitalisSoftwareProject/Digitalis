@@ -11,7 +11,6 @@ import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.myapplication.DigitalisApplication
-import com.example.myapplication.data.FakeDataObjectRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -41,24 +40,6 @@ class ShowDataObjectsViewModel (
             started = SharingStarted.WhileSubscribed(TIMEOUT_MILLIS),
             initialValue = ShowDataObjectsScreenUiState()
         )
-
-    //Funktion die die DatenObjekte vom Repository zur Activity synchronisiert
-    fun synchronizeDataObjects() {
-        if(_isSyncing.value) return
-
-        viewModelScope.launch {
-            _isSyncing.value = true
-            try{
-                dataObjectRepository.syncAll()
-            } catch(e: CancellationException) {
-                throw e //always throw this exeption
-            } catch(e: Exception) {
-                //handle other exeptions
-            } finally {
-                _isSyncing.value = false
-            }
-        }
-    }
 
     companion object {
         private const val TIMEOUT_MILLIS = 5_000L

@@ -11,7 +11,6 @@ import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.myapplication.DigitalisApplication
-import com.example.myapplication.data.FakeDataObjectRepository
 import com.example.myapplication.data.TokenManager
 import com.example.myapplication.network.NetworkModule
 import kotlinx.coroutines.flow.SharingStarted
@@ -34,7 +33,7 @@ class ShowMyDataObjectsViewModel (
     // Get username from the logged-in user
     private val currentUsername = tokenManager.getUsername() ?: "unknown"
     //Get all my dataObjects
-    private val dataObjectsFlow = dataObjectRepository.getAllMyDataObjects(currentUsername)
+    private val dataObjectsFlow = dataObjectRepository.getDataObjectsByUserName(currentUsername)
 
     val uiState: StateFlow<ShowMyDataObjectsScreenUiState> =
         combine(dataObjectsFlow, _isSyncing) { dataObjects, syncing ->
@@ -48,23 +47,6 @@ class ShowMyDataObjectsViewModel (
             initialValue = ShowMyDataObjectsScreenUiState()
         )
 
-    //Funktion die die DatenObjekte vom Repository zur Activity synchronisiert
-    fun synchronizeDataObjects() {
-        if(_isSyncing.value) return
-
-        viewModelScope.launch {
-            _isSyncing.value = true
-            try{
-                dataObjectRepository.syncAll()
-            } catch(e: CancellationException) {
-                throw e //always throw this exeption
-            } catch(e: Exception) {
-                //handle other exeptions
-            } finally {
-                _isSyncing.value = false
-            }
-        }
-    }
 
     companion object {
         private const val TIMEOUT_MILLIS = 5_000L
@@ -75,9 +57,6 @@ class ShowMyDataObjectsViewModel (
                 val dataObjectRepository = application.container.dataObjectRepository
                 val tokenManager = NetworkModule.provideTokenManager(application.applicationContext)
                 ShowMyDataObjectsViewModel(dataObjectRepository, tokenManager)
-
-                //val fakeDataObjectRepository = FakeDataObjectRepository()
-                //ShowMyDataObjectsViewModel(fakeDataObjectRepository, tokenManager)
             }
         }
     }

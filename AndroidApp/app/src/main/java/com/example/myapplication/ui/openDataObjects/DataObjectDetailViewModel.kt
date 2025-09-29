@@ -9,7 +9,6 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.myapplication.DigitalisApplication
 import com.example.myapplication.data.DataObjectRepository
-import com.example.myapplication.data.FakeDataObjectRepository
 import com.example.myapplication.data.TokenManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -47,23 +46,6 @@ class DataObjectDetailViewModel(
             dataObjectRepository.getDataObjectById(dataObjectId).collectLatest { dataObject ->
                 val dataObjects = if (dataObject != null) listOf(dataObject) else emptyList()
                 _uiState.value = DataObjectDetailScreenUiState(dataObjects = dataObjects)
-            }
-        }
-    }
-
-    fun synchronizeDataObjects() {
-        if(_isSyncing.value) return
-
-        viewModelScope.launch {
-            _isSyncing.value = true
-            try{
-                dataObjectRepository.syncAll()
-            } catch(e: CancellationException) {
-                throw e //always throw this exeption
-            } catch(e: Exception) {
-                //handle other exeptions
-            } finally {
-                _isSyncing.value = false
             }
         }
     }

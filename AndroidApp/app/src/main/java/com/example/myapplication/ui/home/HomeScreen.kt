@@ -65,13 +65,13 @@ fun HomeScreen(
     var user by remember {
         mutableStateOf(
             User(
-                userName = "Default User",
+                username = "Default User",
                 password = "",
-                userID = 1L,
-                firstName = "John",
-                lastName = "Doe",
+                userId = 1L,
+                firstname = "John",
+                lastname = "Doe",
+                address = "Default Address",
                 birthdate = Date(),
-                address = "Default Address"
             )
         )
     }
@@ -215,9 +215,9 @@ fun UserDrawerContent(
             Spacer(modifier = Modifier.height(24.dp))
 
             // User Info fields
-            UserField("User Name", user.userName)
-            UserField("First Name", user.firstName)
-            UserField("Last Name", user.lastName)
+            UserField("User Name", user.username)
+            UserField("First Name", user.firstname)
+            UserField("Last Name", user.lastname)
             UserField("Birthdate", SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(user.birthdate))
             UserField("Address", user.address)
 
@@ -266,9 +266,9 @@ fun EditUserDialog(
     onSave: (User) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var userName by remember { mutableStateOf(user.userName) }
-    var firstName by remember { mutableStateOf(user.firstName) }
-    var lastName by remember { mutableStateOf(user.lastName) }
+    var userName by remember { mutableStateOf(user.username) }
+    var firstName by remember { mutableStateOf(user.firstname) }
+    var lastName by remember { mutableStateOf(user.lastname) }
     var birthdate by remember { mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(user.birthdate)) }
     var address by remember { mutableStateOf(user.address) }
 
@@ -322,11 +322,11 @@ fun EditUserDialog(
                     }
 
                     val updatedUser = User(
-                            userName = userName,
+                            username = userName,
                             password = user.password,
-                            userID = user.userID,
-                            firstName = firstName,
-                            lastName = lastName,
+                            userId = user.userId,
+                            firstname = firstName,
+                            lastname = lastName,
                             birthdate = parsedDate,
                             address = address
                         )

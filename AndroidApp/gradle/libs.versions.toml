@@ -27,6 +27,7 @@ foundation = "1.9.0"
 protoliteWellKnownTypes = "18.0.1"
 lifecycleViewmodelKtx = "2.9.4"
 runtimeAndroid = "1.9.2"
+protoliteWellKnownTypesVersion = "18.0.1"
 
 [libraries]
 # AndroidX / Compose
@@ -69,6 +70,7 @@ androidx-compose-material3-window-size-class1 = { group = "androidx.compose.mate
 androidx-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
 androidx-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundation" }
 androidx-runtime-android = { group = "androidx.compose.runtime", name = "runtime-android", version.ref = "runtimeAndroid" }
+protolite-well-known-types = { group = "com.google.firebase", name = "protolite-well-known-types", version.ref = "protoliteWellKnownTypesVersion" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
