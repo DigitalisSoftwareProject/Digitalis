@@ -23,19 +23,20 @@ function addRow(e) {
             </td>
 
             <td>
-                <select name="datatype" id="datatype${index}">
+                <select name="datatype" id="datatype${index}" onchange="handleDatatypeChange(this.value, ${index})">
                     <option value="" selected disabled style="font-style: italic;">Datentyp auswählen</option>
                     <option value="STRING">Text</option>
                     <option value="INT">Ganzzahl</option>
                     <option value="DOUBLE">Kommazahl</option>
                     <option value="DATE">Datum</option>
+                    <option value="REFERENCE">Referenz</option>
             </td>
 
             <td>
                 <input type="checkbox" id="required${index}">
             </td>
 
-            <td class="trigger-column">
+            <td class="trigger-column active" id="trigger${index}">
                 <div id="trigger-list${index}"></div>
                 <button onclick="openPopup(${index})">Trigger hinzufügen</button>
             </td>
@@ -203,3 +204,20 @@ function submitForm() {
     }).then(res => alert(res))
 }
 document.getElementById("submit").addEventListener("click", submitForm)
+
+
+function handleDatatypeChange(newValue, index) {
+    // remove all triggers for that row, because they are only valid for the old datatype
+    triggers[index] = [];
+    document.getElementById(`trigger-list${index}`).innerHTML = ""
+
+    const triggerElement = document.getElementById(`trigger${index}`);
+    if (newValue == "REFERENCE") {
+        // make "addTrigger" button invisible
+        triggerElement.classList.remove("active")
+    } else {
+        // make "addTrigger" button visible
+        triggerElement.classList.add("active")
+    }
+
+}

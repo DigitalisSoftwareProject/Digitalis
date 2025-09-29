@@ -181,3 +181,12 @@ div#popup>div.trigger-selection>span>input {
 div#popup>div.trigger-selection>span>select>option {
     padding: 1rem;
 }
+
+
+td.trigger-column {
+    transform: scale(0);
+}
+
+td.trigger-column.active {
+    transform: scale(1);
+}
