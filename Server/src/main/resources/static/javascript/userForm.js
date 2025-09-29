@@ -8,3 +8,21 @@ document.getElementById("form").addEventListener("submit", (e) => {
     // check triggers
 
 });
+
+
+// function loadReferenceObjects(id) {
+//     alert(id)
+// }
+
+window.addEventListener("load", async (e) => {
+    const selectTags = document.getElementsByTagNameNS("select");
+
+    // load the objects to select
+    const dataObjectsRequest = await fetch("/api/user/objekte/eigene");
+    const dataObjects = await dataObjectsRequest.json();
+
+    for (let selectTag of selectTags) {
+        for (let dataObject of dataObjects)
+            selectTag.innerHTML += `<option value="${dataObject.objectID}">${dataObject.objectID}</option>`
+    }
+});
