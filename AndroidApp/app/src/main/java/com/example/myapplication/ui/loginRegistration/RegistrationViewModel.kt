@@ -9,56 +9,34 @@ import com.example.myapplication.data.UserRepository
 import com.example.myapplication.network.NetworkModule
 import kotlinx.coroutines.launch
 
-class LoginRegistrationViewModel(
+class RegistrationViewModel(
     private val repository: UserRepository,
     private val configRepository: ConfigRepository
 ) : ViewModel() {
-    val loginState = mutableStateOf<LoginState>(LoginState.Initial)
+    val registrationState = mutableStateOf<RegistrationState>(RegistrationState.Initial)
 
-    //function to login
-    fun login(username: String, password: String) {
+
+    //function to register
+    fun register(username: String, password: String, firstname: String, lastname: String, address: String, birthdate: String) {
         if (username.isBlank() || password.isBlank()) {
-            loginState.value = LoginState.Error
+            registrationState.value = RegistrationState.Error
             return
         }
 
         viewModelScope.launch {
-            loginState.value = LoginState.Loading
+            registrationState.value = RegistrationState.Loading
             try {
-                val success = repository.login(username, password)
-                loginState.value = if (success) LoginState.Success else LoginState.Error
+                val success = repository.register(username, password, firstname, lastname, address, birthdate)
+                registrationState.value = if (success) RegistrationState.Success else RegistrationState.Error
             } catch (e: Exception) {
-                loginState.value = LoginState.Error
-            }
-        }
-    }
-
-    fun register(username: String, password: String) {
-        if (username.isBlank() || password.isBlank()) {
-            loginState.value = LoginState.Error
-            return
-        }
-
-        viewModelScope.launch {
-            loginState.value = LoginState.Loading
-            try {
-                val success = repository.register(username, password)
-                loginState.value = if (success) LoginState.Success else LoginState.Error
-            } catch (e: Exception) {
-                loginState.value = LoginState.Error
+                registrationState.value = RegistrationState.Error
             }
         }
 
-    }
-
-    //function to logout (not used currently)
-    fun logout() {
-        repository.logout()
-        loginState.value = LoginState.Initial
     }
 
     fun resetState() {
-        loginState.value = LoginState.Initial
+        registrationState.value = RegistrationState.Initial
     }
 
     //functio to update the BaseUrl
@@ -76,15 +54,23 @@ class LoginRegistrationViewModel(
     }
 }
 
+// Registration state sealed class
+sealed class RegistrationState {
+    object Initial : RegistrationState()
+    object Loading : RegistrationState()
+    object Success : RegistrationState()
+    object Error: RegistrationState()
+}
+
 // ViewModelFactory in the same file
-class LoginViewModelFactory(
+class RegistrationViewModelFactory(
     private val repository: UserRepository,
     private val configRepository: ConfigRepository
 ) : ViewModelProvider.Factory {
     override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        if (modelClass.isAssignableFrom(LoginRegistrationViewModel::class.java)) {
+        if (modelClass.isAssignableFrom(RegistrationViewModel::class.java)) {
             @Suppress("UNCHECKED_CAST")
-            return LoginRegistrationViewModel(repository, configRepository) as T
+            return RegistrationViewModel(repository, configRepository) as T
         }
         throw IllegalArgumentException("Unknown ViewModel class")
     }

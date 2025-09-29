@@ -3,6 +3,7 @@ package com.example.myapplication.data
 import android.content.Context
 import android.util.Log
 import com.example.myapplication.model.LoginRequest
+import com.example.myapplication.model.RegistrationRequest
 import com.example.myapplication.network.NetworkModule
 import com.example.myapplication.network.api.AuthService
 
@@ -43,12 +44,12 @@ class UserRepository(
         }
     }
 
-    suspend fun register(username: String, password: String): Boolean {
+    suspend fun register(username: String, password: String, firstname: String, lastname: String, address: String, birthdate: String): Boolean {
         return try {
             // Get a fresh AuthService every time
             val authService = NetworkModule.getFreshAuthService(context)
             // Make the register request
-            val response = authService.register(LoginRequest(username, password))
+            val response = authService.register(RegistrationRequest(username, password, firstname, lastname, address, birthdate))
 
             // Save the Login-token if it's successful
             if(response.token.isNotEmpty() && response.status == "success") {
