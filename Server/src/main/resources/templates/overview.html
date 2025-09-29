@@ -19,7 +19,7 @@
             <!-- header -->
             <tr id="header-row">
                 <th th:each="attribute : ${attributes}" th:text="${attribute}">a</th>
-                <th th:if="${action} != 'None'">Action</th>
+                <th th:if="${action.size()} != 0">Action</th>
             </tr>
 
             <!-- data -->

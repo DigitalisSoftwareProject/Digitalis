@@ -15,7 +15,7 @@ document.getElementById("form").addEventListener("submit", (e) => {
 // }
 
 window.addEventListener("load", async (e) => {
-    const selectTags = document.getElementsByTagNameNS("select");
+    const selectTags = document.getElementsByTagNameNS("http://www.w3.org/1999/xhtml", "select");
 
     // load the objects to select
     const dataObjectsRequest = await fetch("/api/user/objekte/eigene");
