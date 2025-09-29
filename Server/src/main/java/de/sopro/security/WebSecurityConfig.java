@@ -34,7 +34,7 @@ public class WebSecurityConfig {
             .authorizeHttpRequests((requests) -> requests
                 // API-Endpunkte: Nur POST-Anfragen für Login/Register, Rest ist geschützt
                 .requestMatchers(HttpMethod.POST, "/api/login").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/register").permitAll() // Benennung des API-Endpunkts korrigieren
+                .requestMatchers(HttpMethod.POST, "/api/registrieren").permitAll() // Benennung des API-Endpunkts korrigieren
                 .requestMatchers("/api/**").authenticated()
 
                 // Web-Interface:
