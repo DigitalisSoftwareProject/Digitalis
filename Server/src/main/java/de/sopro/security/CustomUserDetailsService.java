@@ -37,7 +37,7 @@ public class CustomUserDetailsService implements UserDetailsService {
         GeneralUser user = optionalUser.get();
         
         // Rolle basierend auf dem Benutzertyp setzen
-         String role = "USER"; // Default
+         String role = "USER"; // Default user
         if (user instanceof Admin) {
             role = "ADMIN";
         } else if (user instanceof Reporter) {

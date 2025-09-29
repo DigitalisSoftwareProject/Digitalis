@@ -8,6 +8,8 @@ import de.sopro.controller.AdminController;
 import de.sopro.repository.FormRepository;
 import de.sopro.service.dto.FormDefinitionDTO;
 //import jakarta.transaction.Transactional;
+import org.springframework.beans.factory.annotation.Qualifier;
+
 import org.springframework.transaction.annotation.Transactional;
 import de.sopro.service.dto.AttributeDTO;
 import de.sopro.model.Attribute;
@@ -28,6 +30,7 @@ public class XMLFormatImpl implements XMLFormat {
     FormRepository formRepository;
 
     @Autowired
+    @Qualifier("xmlMapper")
     XmlMapper xmlMapper;
     /*
     XMLFormatImpl(AdminController adminController) {

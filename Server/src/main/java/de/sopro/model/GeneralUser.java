@@ -19,13 +19,18 @@ import java.util.List;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size; //specifies the size, (min/max)
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.Inheritance;
+import jakarta.persistence.InheritanceType; //to define how our entities are mapped in the database
+import jakarta.persistence.DiscriminatorType;
+import jakarta.persistence.DiscriminatorColumn;
+
+
 
 @Entity
 @Getter
 @Setter
-// @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-// @DiscriminatorColumn(name = "user_type", discriminatorType =
-// DiscriminatorType.STRING)
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "user_type", discriminatorType = DiscriminatorType.STRING)
 /*
  * All attributes (including those from the subclasses) are stored in one table.
  * Distinction is made using a discriminator column, which additionally
@@ -49,7 +54,7 @@ public abstract class GeneralUser implements Serializable {
     private String username;
 
     @NotBlank
-    @JsonIgnore
+    //@JsonIgnore
     @Size(min = 6) // minimum password length, maximum length has no limit.
     // INFO = https://agile-coding.blogspot.com/2020/11/validation-with-spring.html
     private String password;

@@ -13,6 +13,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import lombok.Getter;
 import lombok.Setter;
+//import jakarta.persistence.DiscriminatorValue;
 
 //Additional Imports:
 import java.util.Date; //for birthdate
@@ -20,7 +21,7 @@ import java.util.Date; //for birthdate
 @Entity
 @Getter
 @Setter
-// @DiscriminatorValue("User")
+//@DiscriminatorValue("User")
 public class User extends GeneralUser {
 
     @NotBlank
@@ -78,4 +79,5 @@ public class User extends GeneralUser {
     public List<DataObject> getDataObjects() {
         return dataObjects;
     }
+   
 }

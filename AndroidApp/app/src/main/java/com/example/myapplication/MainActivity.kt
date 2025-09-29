@@ -22,8 +22,10 @@ import com.example.myapplication.data.ConfigRepository
 import com.example.myapplication.data.TokenManager
 import com.example.myapplication.data.UserRepository
 import com.example.myapplication.network.NetworkModule
-import com.example.myapplication.ui.loginRegistration.LoginRegistrationViewModel
+import com.example.myapplication.ui.loginRegistration.LoginViewModel
 import com.example.myapplication.ui.loginRegistration.LoginViewModelFactory
+import com.example.myapplication.ui.loginRegistration.RegistrationViewModel
+import com.example.myapplication.ui.loginRegistration.RegistrationViewModelFactory
 import com.example.myapplication.ui.navigation.AppNavHost
 import com.example.myapplication.ui.navigation.AppDestination
 import com.example.myapplication.ui.navigation.navigateTopLevel
@@ -34,7 +36,8 @@ class MainActivity : ComponentActivity() {
     private lateinit var tokenManager: TokenManager
     private lateinit var userRepo: UserRepository
     private lateinit var configRepository: ConfigRepository
-    private lateinit var loginViewModel: LoginRegistrationViewModel
+    private lateinit var loginViewModel: LoginViewModel
+    private lateinit var registrationViewModel: RegistrationViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,7 +53,8 @@ class MainActivity : ComponentActivity() {
                     val navController = rememberNavController()
                     AppNavHost(
                         navController = navController,
-                        loginViewModel = loginViewModel
+                        loginViewModel = loginViewModel,
+                        registrationViewModel = registrationViewModel
                     )
                 }
             }
@@ -67,6 +71,9 @@ class MainActivity : ComponentActivity() {
         val userRepository = UserRepository(this, tokenManager)  // NEW WAY - pass context
 
         val factory = LoginViewModelFactory(userRepository, configRepository)
-        loginViewModel = ViewModelProvider(this, factory)[LoginRegistrationViewModel::class.java]
+        loginViewModel = ViewModelProvider(this, factory)[LoginViewModel::class.java]
+
+        val registrationFactory = RegistrationViewModelFactory(userRepository, configRepository)
+        registrationViewModel = ViewModelProvider(this, registrationFactory)[RegistrationViewModel::class.java]
     }
 }
