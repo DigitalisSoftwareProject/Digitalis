@@ -2,6 +2,7 @@ package de.sopro.config;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
@@ -19,6 +20,7 @@ public class XmlConfig implements WebMvcConfigurer {
 
     @Bean
     @Primary
+    @Qualifier("jsonMapper")
     public ObjectMapper jsonObjectMapper() {
         return new ObjectMapper();
     }
