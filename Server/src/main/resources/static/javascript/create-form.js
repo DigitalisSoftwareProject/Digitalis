@@ -26,7 +26,7 @@ function addRow(e) {
                 <select name="datatype" id="datatype${index}">
                     <option value="" selected disabled style="font-style: italic;">Datentyp auswählen</option>
                     <option value="STRING">Text</option>
-                    <option value="INT">Ganzzahl</option>
+                    <option value="INTEGER">Ganzzahl</option>
                     <option value="DOUBLE">Kommazahl</option>
                     <option value="DATE">Datum</option>
             </td>
@@ -88,7 +88,7 @@ function openPopup(index) {
                 <option value="CONTAINS">Enthält</option>
                 <option value="CONTAINSNOT">Enthält nicht</option>`
             break;
-        case "INT":
+        case "INTEGER":
         case "DOUBLE":
             comparisonType.innerHTML += `
                 <option value="GREATER">Größer</option>
