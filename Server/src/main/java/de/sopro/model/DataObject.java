@@ -51,19 +51,15 @@ public class DataObject {
     private Date creationDate;
 
     @ManyToOne(optional = false) // with this the database is additionally secured
-    @JsonIgnore
     @NotNull
     /*
      * brauchen wir glaub ich nicht
-     * 
-     * @JsonBackReference(DataObject-User)
-     * 
-     * @JacksonXmlProperty(localName = "user")
      */
+    @JsonBackReference("DataObject-User")
+    @JacksonXmlProperty(localName = "user")
     private User user; // Owner of the Object
 
     @ManyToOne(optional = false)
-    @JsonIgnore
     @JsonBackReference("form-dataObject")
     @JacksonXmlProperty(localName = "form")
     private Form form;

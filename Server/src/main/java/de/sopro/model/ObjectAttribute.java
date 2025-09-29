@@ -33,12 +33,11 @@ public class ObjectAttribute {
     private String name;
 
     @NotBlank
-    @JacksonXmlProperty(localName = "name")
+    @JacksonXmlProperty(localName = "attributevalue")
     private String attributevalue;
 
     @ManyToOne
     @NotNull
-    @JsonIgnore
     @JsonBackReference("objectAttribute-dataObject")
     @JacksonXmlProperty(localName = "dataobject")
     private DataObject dataObject; // Object got the attributes
@@ -52,7 +51,7 @@ public class ObjectAttribute {
 
     }
 
-    public @NotBlank String getValue() {
+    public @NotBlank String getAttributevalue() {
         return attributevalue;
     }
 

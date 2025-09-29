@@ -26,6 +26,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 @RestController
 public class UserRestController {
     @Autowired
@@ -43,6 +45,11 @@ public class UserRestController {
     @Autowired
     PasswordEncoder passwordEncoder;
 
+    private final ObjectMapper objectMapper;
+
+    public UserRestController(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper; // JSON Mapper
+    }
     // User sends his login data to the backend and it returns a token
     @PostMapping(value = "/api/login", 
                 consumes = MediaType.APPLICATION_JSON_VALUE,
@@ -104,18 +111,20 @@ public class UserRestController {
 
    // Returns a list of all forms for the app
   @GetMapping("/api/user/meldeformulare")
-  public ResponseEntity<List<Form>> listOfForms() {
+  public ResponseEntity<String> listOfForms() throws Exception {
     List<Form> formList = (List<Form>) formRepository.findAll();
-    return ResponseEntity.ok(formList);
+      String json = new ObjectMapper().writeValueAsString(formList);
+      return ResponseEntity.ok().header("Content-Type", "application/json").body(json);
   }
 
   // Returns the page to fill a form for the app
   @GetMapping("/api/user/meldeformulare/{name}")
-  public ResponseEntity<Form> findbyName(@PathVariable String name) {
+  public ResponseEntity<String> findbyName(@PathVariable String name) throws Exception {
     Optional<Form> maybeForm = formRepository.findByName(name);
     if (maybeForm.isPresent()){
       Form form = maybeForm.get();
-      return ResponseEntity.ok(form);
+      String json = new ObjectMapper().writeValueAsString(form);
+      return ResponseEntity.ok().header("Content-Type", "application/json").body(json);
     } else {
       return ResponseEntity.notFound().build();
     }
@@ -154,7 +163,7 @@ public class UserRestController {
   // Returns all objects of the user of an specific form for the app
   // Jan möchte alle eigene Objekte, nicht pro Meldeformular
   @GetMapping("/api/user/objekte/eigene")
-  public ResponseEntity<List<DataObject>> ownObjects(Authentication authentication) {
+  public ResponseEntity<String> ownObjects(Authentication authentication) throws Exception {
     String username = authentication.getName();
     Optional<User> maybeUser = userRepository.findByUsername(username);
     if (maybeUser.isPresent()){
@@ -162,7 +171,8 @@ public class UserRestController {
       Optional<List<DataObject>> maybeObjects = objectRepository.findByUser(user);
       if (maybeObjects.isPresent()){
           List<DataObject> dataObjectList = maybeObjects.get();
-          return ResponseEntity.ok(dataObjectList);
+          String json = new ObjectMapper().writeValueAsString(dataObjectList);
+          return ResponseEntity.ok().header("Content-Type", "application/json").body(json);
       } else {
           return ResponseEntity.noContent().build();
       }
@@ -175,7 +185,7 @@ public class UserRestController {
   // Jan möchte: alle Objekte, ohne Angabe des Meldeformulars
   // Muss noch geändert werden auf ResponseEntity<List<DataObject>>
   @GetMapping("/api/user/objekte/oeffentlich")
-  public ResponseEntity<List<DataObject>> releasedObjects() {
+  public ResponseEntity<String> releasedObjects() throws Exception {
     List<DataObject> dataObjectList = (List<DataObject>) objectRepository.findAll();
     List<DataObject> releasedObjects = new ArrayList<>();
     for (DataObject dataObject : dataObjectList){
@@ -183,7 +193,8 @@ public class UserRestController {
             releasedObjects.add(dataObject);
         }
     }
-    return ResponseEntity.ok(releasedObjects);
+    String json = new ObjectMapper().writeValueAsString(releasedObjects);
+    return ResponseEntity.ok().header("Content-Type", "application/json").body(json);
     /*
     // example data for app to test
     String json = """
@@ -248,11 +259,12 @@ public class UserRestController {
 
   // Returns the data of an object to fill a revision for the app
   @GetMapping("/api/user/objekt/{objektID}/revision")
-  public ResponseEntity<DataObject> fillRevision(@PathVariable Long objektID) {
+  public ResponseEntity<String> fillRevision(@PathVariable Long objektID) throws Exception {
     Optional<DataObject> maybeObject = objectRepository.findById(objektID);
     if (maybeObject.isPresent()){
         DataObject dataObject = maybeObject.get();
-        return ResponseEntity.ok(dataObject);
+        String json = new ObjectMapper().writeValueAsString(dataObject);
+        return ResponseEntity.ok().header("Content-Type", "application/json").body(json);
     } else {
         return ResponseEntity.notFound().build();
     }
