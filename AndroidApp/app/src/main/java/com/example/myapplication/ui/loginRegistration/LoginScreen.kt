@@ -1,5 +1,6 @@
 package com.example.myapplication.ui.loginRegistration
 
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,9 +34,9 @@ import androidx.compose.ui.unit.sp
 import com.example.myapplication.ui.navigation.AppDestination
 
 @Composable
-fun LoginRegistrationScreen(
+fun LoginScreen(
     navController: NavHostController,
-    viewModel: LoginRegistrationViewModel,
+    viewModel: LoginViewModel,
     modifier: Modifier = Modifier
 ) {
     var username by remember { mutableStateOf("") }
@@ -65,7 +66,7 @@ fun LoginRegistrationScreen(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text("Login/Registration")
+            Text("Login")
 
             OutlinedTextField(
                 value = username,
@@ -95,13 +96,15 @@ fun LoginRegistrationScreen(
                 }
             }
 
-            // Show error message if login failed
-            if (loginState is LoginState.Error) {
-                Text(
-                    text = "Login failed. Please try again.",
-                    color = Color.Red,
-                    modifier = Modifier.padding(top = 8.dp)
-                )
+            Button(
+                onClick = { navController.navigateTopLevel(AppDestination.RegistrationDestination)},
+                modifier = Modifier.padding(16.dp)
+            ) {
+                if (loginState is LoginState.Loading) {
+                    CircularProgressIndicator(color = Color.White)
+                } else {
+                    Text("Register")
+                }
             }
 
         }
