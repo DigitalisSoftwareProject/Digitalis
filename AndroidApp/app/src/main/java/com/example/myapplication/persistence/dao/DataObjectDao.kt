@@ -18,7 +18,7 @@ interface DataObjectDao {
     @Query("Select * FROM objects WHERE dataObjectId = :id")
     fun findDataObjectById(id: Long): Flow<DataObject>
 
-    @Query("Select * FROM objects WHERE userName = :name")
+    @Query("Select * FROM objects WHERE User.username = :name")
     fun findAllMyDataObjects(name: String): Flow<List<DataObject>>
 
 

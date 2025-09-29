@@ -7,13 +7,13 @@ import kotlinx.serialization.Transient
 import java.util.Date
 
 
-@Entity(tableName = "objects")
+@Entity(tableName = "dataObjects")
 data class DataObject (
     @PrimaryKey
     val dataObjectId: Long,
     val creationDate: Date,
     val user: User,
     val form: Form,
-    val objectAttributes: List<DataObjectAttribute>,
+    val dataObjectAttributes: List<DataObjectAttribute>,
     val status: Status
 )

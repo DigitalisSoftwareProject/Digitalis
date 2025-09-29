@@ -66,7 +66,7 @@ class ShowDataObjectsViewModel (
         val Factory = viewModelFactory {
             initializer {
 
-                val application = this[AndroidViewModelFactory.APPLICATION_KEY] as DigitalisApplication             //uncomment for actual Repository
+                val application = this[AndroidViewModelFactory.APPLICATION_KEY] as DigitalisApplication //uncomment for actual Repository
                 val dataObjectRepository = application.container.dataObjectRepository
                 ShowDataObjectsViewModel(dataObjectRepository)
 
