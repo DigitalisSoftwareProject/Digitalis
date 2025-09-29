@@ -1,4 +1,4 @@
-/* Custom CSS rules for web frontend */
+Custom CSS rules for web frontend
 
 /* div.container {
     margin-bottom: 2em;
@@ -22,7 +22,45 @@ body {
     padding: 0;
     margin: 0;
     overflow-y: scroll;
+    background: #f5f7fb
 }
+
+/* ===== Layout ===== */
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* ===== Button ===== */
+.btn-primary {
+    display: block;
+    width: 100%;
+    /* statt 50%, später per max-width begrenzen */
+    max-width: 520px;
+    margin: 1rem auto 0;
+    padding: 0.7rem;
+    background: rgb(44, 64, 104);
+    /* dein Primärblau */
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover {
+    background: #1458CC;
+    transform: scale(1.02);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
 
 div.warning,
 div.error,

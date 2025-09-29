@@ -7,6 +7,19 @@
     <link rel="stylesheet" th:href="@{/css/main.css}">
     <link th:if="${false}" rel="stylesheet" href="../static/css/login.css">
     <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
+    <!-- SVG primär -->
+    <link rel="icon" type="image/svg+xml" href="../static/images/favicon/favicon.svg?v=1"
+        th:href="@{/images/favicon/favicon.svg?v=1}">
+
+    <!-- PNG-Fallbacks -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../static/images/favicon/favicon-32x32.png?v=1"
+        th:href="@{/images/favicon/favicon-32x32.png?v=1}">
+    <link rel="icon" type="image/png" sizes="16x16" href="../static/images/favicon/favicon-16x16.png?v=1"
+        th:href="@{/images/favicon/favicon-16x16.png?v=1}">
+
+    <!-- (optional) Manifest -->
+    <link rel="manifest" href="../static/images/favicon/site.webmanifest" th:href="@{/images/favicon/site.webmanifest}">
+
 </head>
 
 <body>
@@ -22,7 +35,7 @@
             <input type="password" name="password" placeholder="Passwort" required autocomplete="current-password" />
 
 
-            <input type="submit" value="Anmelden" />
+            <input type="submit" value="Anmelden" class="btn-primary" />
         </form>
         <div class="register">
             <a href="./register">Kein Account? Dann hier registrieren</a>

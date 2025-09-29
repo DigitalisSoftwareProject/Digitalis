@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+
+<head>
+    <title>Meldeformular importieren</title>
+    <link rel="stylesheet" th:href="@{/css/importForm.css}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/importForm.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
+    <!-- SVG primär -->
+    <link rel="icon" type="image/svg+xml" href="../static/images/favicon/favicon.svg?v=1"
+        th:href="@{/images/favicon/favicon.svg?v=1}">
+
+    <!-- PNG-Fallbacks -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../static/images/favicon/favicon-32x32.png?v=1"
+        th:href="@{/images/favicon/favicon-32x32.png?v=1}">
+    <link rel="icon" type="image/png" sizes="16x16" href="../static/images/favicon/favicon-16x16.png?v=1"
+        th:href="@{/images/favicon/favicon-16x16.png?v=1}">
+
+    <!-- (optional) Manifest -->
+    <link rel="manifest" href="../static/images/favicon/site.webmanifest" th:href="@{/images/favicon/site.webmanifest}">
+
+</head>
+
+<body>
+    <main class="Container">
+        <h1>Hier können Sie ein Meldeformular importieren</h1>
+        <h2>Zulässig sind .xml nach dem Standard</h2>
+
+        <form th:action="@{/import}" method="post" enctype="multipart/form-data">
+            <label id="dropzone" class="Dropzone">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-cloud-upload-icon lucide-cloud-upload">
+                    <path d="M12 13v8" />
+                    <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+                    <path d="m8 17 4-4 4 4" />
+                </svg>
+                <p class="Dropzone__hint">Ziehe eine <strong>.xml</strong>-Datei hierher oder klicke zum Auswählen</p>
+                <input id="fileInput" type="file" name="file" accept=".xml" required />
+                <p id="dropError" class="StatusMsg StatusMsg--err" hidden></p>
+            </label>
+
+            <div id="fileList" class="FileList"></div>
+            <button type="button" id="removeFileBtn" class="Button Button--secondary" style="display:none;">
+                Entfernen
+            </button>
+
+            <input type="submit" value="Import starten" class="Button">
+
+
+        </form>
+    </main>
+
+
+    <script src="../static/javascript/importForm.js"></script>
+</body>
+
+
+</html>
