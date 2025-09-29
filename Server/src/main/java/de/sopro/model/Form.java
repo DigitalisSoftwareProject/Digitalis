@@ -59,7 +59,6 @@ public class Form {
     @JacksonXmlElementWrapper(localName = "dataObjects") // DataObject-List-Wrapper
     @JacksonXmlProperty(localName = "dataObjects")
     @JsonManagedReference("form-dataObject") // to avoid cycle error: @JsonBackReference in DataObject
-
     private List<DataObject> dataObject = new ArrayList<>();
 
     public Form() {

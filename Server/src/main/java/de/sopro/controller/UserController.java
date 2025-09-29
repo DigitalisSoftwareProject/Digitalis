@@ -62,7 +62,7 @@ public class UserController {
                         objectattributes.add(dataObject.getUser().getUserId().toString());
                         List<ObjectAttribute> objectAttributeList = dataObject.getObjectAttributes();
                         for (ObjectAttribute objectAttribute : objectAttributeList) {
-                            objectattributes.add(objectAttribute.getValue());
+                            objectattributes.add(objectAttribute.getAttributevalue());
                         }
                         objects.add(objectattributes);
                     }
@@ -95,7 +95,7 @@ public class UserController {
                         objectattributes.add(dataObject.getUser().getUserId().toString());
                         List<ObjectAttribute> objectAttributeList = dataObject.getObjectAttributes();
                         for (ObjectAttribute objectAttribute : objectAttributeList) {
-                            objectattributes.add(objectAttribute.getValue());
+                            objectattributes.add(objectAttribute.getAttributevalue());
                         }
                         objects.add(objectattributes);
                     }
@@ -158,11 +158,11 @@ public class UserController {
         Optional<Form> maybeForm = formRepository.findByName(name);
         if (maybeForm.isPresent()){
             Form form = maybeForm.get();
-            model.addAttribute("formName", form.getName());
+            model.addAttribute("title", form.getName());
             List<Attribute> attributes = form.getAttributes();
             //INNERHALB DER ATTRIBUTES SIND BEREITS DIE TRIGGER
-            model.addAttribute("attributes", attributes);
-            return "user-form";
+            model.addAttribute("items", attributes);
+            return "userForm";
         } else {
             model.addAttribute("error", "Meldeformular konnte nicht gefunden werden");
             return "error";
@@ -261,8 +261,9 @@ public class UserController {
         Optional<DataObject> maybeObject = objectRepository.findById(objektID);
         if (maybeObject.isPresent()) {
             DataObject dataObject = maybeObject.get();
-            model.addAttribute("object", dataObject);
-            return "user-form";
+            model.addAttribute("title", "test");
+            model.addAttribute("items", dataObject);
+            return "userForm";
         } else {
             model.addAttribute("error", "Objekt konnte nicht gefunden werden");
             return "error";

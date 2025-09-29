@@ -47,12 +47,10 @@ public class Attribute {
     private AttributeType attributeType;
 
     @ManyToOne(optional = false)
-    @JsonIgnore
     @JsonBackReference("attribute-form") // to avoid cycle error: @JsonManagedReference in form
     private Form form;
 
     @OneToMany(mappedBy = "attribute", cascade = CascadeType.ALL, orphanRemoval = true)
-
     @JsonManagedReference("attribute-trigger") // is a pair with trigger
     private List<Trigger> trigger = new ArrayList<>();
 

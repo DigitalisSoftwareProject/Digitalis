@@ -51,7 +51,7 @@ public class ReporterController {
                         objectattributes.add(dataObject.getUser().getUserId().toString());
                         List<ObjectAttribute> objectAttributeList = dataObject.getObjectAttributes();
                         for (ObjectAttribute objectAttribute : objectAttributeList) {
-                            objectattributes.add(objectAttribute.getValue());
+                            objectattributes.add(objectAttribute.getAttributevalue());
                         }
                         objects.add(objectattributes);
                     }
