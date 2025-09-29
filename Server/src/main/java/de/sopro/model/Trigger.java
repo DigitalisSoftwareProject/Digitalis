@@ -49,7 +49,6 @@ public class Trigger {
 
     // An Attribute like age.
     @ManyToOne(optional = false)
-    @JsonIgnore
     @JsonBackReference("attribute-trigger") // is a pair with attribute
     @JacksonXmlProperty(localName = "attribute")
     private Attribute attribute;
