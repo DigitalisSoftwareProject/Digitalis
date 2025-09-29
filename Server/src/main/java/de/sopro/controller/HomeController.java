@@ -54,18 +54,29 @@ public class HomeController {
         return "login";
     }
 
-    @GetMapping("/register")
+    @GetMapping("/registrieren")
     public String register(Model model) {
         model.addAttribute("user", new User());
         return "register";
     }
 
     @PostMapping("/register")
-    public String registerUser(@ModelAttribute User user) {
+    public String registerUser(@ModelAttribute User user, Model model) {
+    
+    // Prüfen ob Username bereits in einem der drei Repositories existiert
+        boolean usernameExists = adminRepository.existsByUsername(user.getUsername()) ||
+                           userRepository.existsByUsername(user.getUsername()) ||
+                           reporterRepository.existsByUsername(user.getUsername());
+    
+         if (usernameExists) {
+            model.addAttribute("error", "Benutzername bereits vergeben. Bitte wählen Sie einen anderen.");
+            return "register"; // Zurück zum Registrierungsformular
+        }
+    
         // Passwort verschlüsseln
         String encodedPassword = passwordEncoder.encode(user.getPassword());
         user.setPassword(encodedPassword);
-
+    
         userRepository.save(user);
         return "redirect:/login";
     }

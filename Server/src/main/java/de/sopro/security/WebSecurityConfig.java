@@ -34,11 +34,11 @@ public class WebSecurityConfig {
             .authorizeHttpRequests((requests) -> requests
                 // API-Endpunkte: Nur POST-Anfragen für Login/Register, Rest ist geschützt
                 .requestMatchers(HttpMethod.POST, "/api/login").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/registrieren").permitAll() // Benennung des API-Endpunkts korrigieren
+                .requestMatchers(HttpMethod.POST, "/api/register").permitAll() // Benennung des API-Endpunkts korrigieren
                 .requestMatchers("/api/**").authenticated()
 
                 // Web-Interface:
-                .requestMatchers("/", "/login", "/register", "/css/**", "/h2-console/**").permitAll()
+                .requestMatchers("/", "/login", "/register", "/css/**", "/h2-console/**", "/images/**").permitAll()
                 .requestMatchers("/home").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/reporter/**").hasRole("REPORTER")
@@ -46,11 +46,28 @@ public class WebSecurityConfig {
 
                 .anyRequest().authenticated()
             )
-            .formLogin((form) -> form
-                .loginPage("/login")
-                .successHandler(authenticationSuccessHandler())
-                .permitAll()
+            .formLogin(form -> form
+            .loginPage("/login")
+            .successHandler(authenticationSuccessHandler())
+            .failureHandler((request, response, exception) -> {
+                String requestPath = request.getRequestURI();
+                if (requestPath.startsWith("/api/")) {
+                    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                    response.setContentType("application/json;charset=UTF-8");
+                    response.getWriter().write("""
+                        {
+                        "error": "Login failed",
+                        "status": "error",
+                        "message": "Invalid username or password"
+                        }
+                    """);
+                } else {
+                    response.sendRedirect("/login?error");
+                }
+            })
+            .permitAll()
             )
+
             .logout((logout) -> logout
                 .logoutSuccessUrl("/login?logout")
                 .permitAll()
