@@ -97,7 +97,10 @@ function openPopup(index) {
                 <option value="NOTEQUAL">Ungleich</option>`
             break;
         case "DATE":
-            comparisonType.innerHTML += ``
+            comparisonType.innerHTML += `
+                <option value="GREATER">Nach</option>
+                <option value="SMALLER">Vor</option>
+                <option value="EQUAL">Gleich</option>`
             break;
     }
 
