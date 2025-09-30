@@ -64,6 +64,34 @@ public class UserFormTests {
     }
 
     @Test
+    @DisplayName("TestNr 8 - The user fills out a form")
+    @WithMockUser(username = "user", roles = "USER")
+    public void testfillOutForm() throws Exception {
+        throw new Exception("Not Implemented");
+    }
+
+    @Test
+    @DisplayName("TestNr 9 - The user fills out a form and triggers a notification to the admin")
+    @WithMockUser(username = "user", roles = "USER")
+    public void testfillOutFormTriggerNotification() throws Exception {
+        throw new Exception("Not Implemented");
+    }
+
+    @Test
+    @DisplayName("TestNr 10 - The user fills out a form triggers an automatic rejection")
+    @WithMockUser(username = "user", roles = "USER")
+    public void testfillOutFormTriggerRejection() throws Exception {
+        throw new Exception("Not Implemented");
+    }
+
+    @Test
+    @DisplayName("TestNr 11 - The user fills out a form without a trigger")
+    @WithMockUser(username = "user", roles = "USER")
+    public void testfillOutFormWithoutTrigger() throws Exception {
+        throw new Exception("Not Implemented");
+    }
+
+    @Test
     public void testDatabase() throws Exception {
 
         formRepository.save(new Form("BESCHREIBUNG", "FORMULARNAME"));
