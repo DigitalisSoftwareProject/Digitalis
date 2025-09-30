@@ -9,6 +9,7 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.redirectedUrl;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -19,13 +20,18 @@ public class loginTests {
 
     @Test
     public void validUserLogin() throws Exception {
-        String loginData = "{'username': 'user', 'password': password}";
+        // String loginData = """
+        // {"username": "user", "password": "password"}
+        // """;
 
         mockMvc.perform(MockMvcRequestBuilders.post("/login")
-                .contentType("application/json")
-                .content(loginData))
+                .param("username", "user").param("password", "password").with(csrf()))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/user/home"));
-        // .andExpect();
+    }
+
+    @Test
+    public void register() throws Exception {
+
     }
 }
