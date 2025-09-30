@@ -24,7 +24,6 @@ import kotlin.coroutines.cancellation.CancellationException
 class ShowDataObjectsViewModel (
     //übergabe des Repositorys
     private val dataObjectRepository : DataObjectRepository
-    //private val dataObjectRepository : FakeDataObjectRepository
 ) : ViewModel() {
     private val _isSyncing = MutableStateFlow(false)
     private val dataObjectsFlow = dataObjectRepository.getAllDataObjects()
@@ -47,12 +46,9 @@ class ShowDataObjectsViewModel (
         val Factory = viewModelFactory {
             initializer {
 
-                val application = this[AndroidViewModelFactory.APPLICATION_KEY] as DigitalisApplication //uncomment for actual Repository
+                val application = this[AndroidViewModelFactory.APPLICATION_KEY] as DigitalisApplication
                 val dataObjectRepository = application.container.dataObjectRepository
                 ShowDataObjectsViewModel(dataObjectRepository)
-
-                //val fakeDataObjectRepository = FakeDataObjectRepository()
-                //ShowDataObjectsViewModel(fakeDataObjectRepository)
             }
         }
     }

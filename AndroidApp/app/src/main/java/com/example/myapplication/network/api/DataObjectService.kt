@@ -17,7 +17,7 @@ interface DataObjectService {
 
     //ein Objekt
     @GET("api/user/objekte/{id}")
-    suspend fun getDataObjectById(@Path("id") id: Int): DataObject
+    suspend fun getDataObjectById(@Path("id") id: Long): DataObject
 
     //alle Objekte des Users
     @GET("/api/user/objekte/eigene")
@@ -30,7 +30,4 @@ interface DataObjectService {
     //Revisionanlegen
     @PUT("api/user/objekt/revision/{oldId}")
     suspend fun updateDataObject(@Path("oldId") oldId: Long, @Body dataObject: DataObject): DataObject
-
-
-
 }

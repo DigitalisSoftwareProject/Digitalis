@@ -10,7 +10,7 @@ import com.example.myapplication.model.DataObject
 interface DataObjectRepository {
     fun getAllDataObjects(): Flow<List<DataObject>>
     fun getDataObjectById(id: Long): Flow<DataObject?>
-    fun getDataObjectsByUserName(name: String): Flow<List<DataObject>>
+    fun getMyDataObjects(): Flow<List<DataObject>>
 }
 
 // Repository that gets data directly from API
@@ -45,10 +45,10 @@ class DefaultDataObjectRepository(
         }
     }
 
-    override fun getDataObjectsByUserName(name: String): Flow<List<DataObject>> = flow {
+    override fun getMyDataObjects(): Flow<List<DataObject>> = flow {
         try {
-            Log.d(TAG, "Fetching data objects for user: $name")
-            val dataObjects = dataObjectService.getDataObjectsByUserName(name)
+            Log.d(TAG, "Fetching data objects for user")
+            val dataObjects = dataObjectService.getMyDataObjects()
             emit(dataObjects)
         } catch (e: Exception) {
             Log.e(TAG, "Error fetching user data objects: ${e.message}", e)
@@ -60,5 +60,5 @@ class DefaultDataObjectRepository(
 class EmptyDataObjectRepository : DataObjectRepository {
     override fun getAllDataObjects() = flowOf(emptyList<DataObject>())
     override fun getDataObjectById(id: Long) = flowOf(null)
-    override fun getDataObjectsByUserName(name: String) = flowOf(emptyList<DataObject>())
+    override fun getMyDataObjects() = flowOf(emptyList<DataObject>())
 }

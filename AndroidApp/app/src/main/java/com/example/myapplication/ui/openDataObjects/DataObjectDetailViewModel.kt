@@ -52,8 +52,6 @@ class DataObjectDetailViewModel(
 
     fun getCurrentUsername(): String = currentUsername
 
-
-
     companion object {
         fun createFactory(dataObjectId: Long): ViewModelProvider.Factory {
             return viewModelFactory {
@@ -65,7 +63,6 @@ class DataObjectDetailViewModel(
                     DataObjectDetailViewModel(
                         savedStateHandle = savedStateHandle,
                         dataObjectRepository = application.container.dataObjectRepository,
-                        //dataObjectRepository = FakeDataObjectRepository(),
                         tokenManager = NetworkModule.provideTokenManager(application.applicationContext)
                     )
                 }
@@ -74,7 +71,6 @@ class DataObjectDetailViewModel(
     }
 }
 
-// Update the UI State to match what your Composable expects
 data class DataObjectDetailScreenUiState(
     val dataObjects: List<DataObject>
 )

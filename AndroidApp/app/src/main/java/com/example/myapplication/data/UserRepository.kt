@@ -7,11 +7,9 @@ import com.example.myapplication.network.NetworkModule
 import com.example.myapplication.network.api.AuthService
 
 class UserRepository(
-    private val context: Context,  // Add context parameter
+    private val context: Context,
     private val tokenManager: TokenManager
 ) {
-    // Remove the apiService parameter since we're getting fresh services
-
     suspend fun login(username: String, password: String): Boolean {
         return try {
             // Debug current URL before making request

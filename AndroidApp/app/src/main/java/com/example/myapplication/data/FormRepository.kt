@@ -12,7 +12,7 @@ interface FormRepository {
 
     //funktionen die das Repository hat, wie man daten empfangen schicken kann
     fun getAllForms(): Flow<List<Form>>
-    fun getFormById(id: Long): Flow<Form?>
+    fun getFormByName(name: String): Flow<Form?>
 }
 
 
@@ -37,10 +37,10 @@ class DefaultFormRepository(
         }
     }
 
-    override fun getFormById(id: Long): Flow<Form?> = flow {
+    override fun getFormByName(name: String): Flow<Form?> = flow {
         try {
-            Log.d(DefaultFormRepository.Companion.TAG, "Fetching form with id: $id")
-            val form = FormService.getFormById(id)
+            Log.d(DefaultFormRepository.Companion.TAG, "Fetching form with name")
+            val form = FormService.getFormByName(name)
             emit(form)
         } catch (e: Exception) {
             Log.e(DefaultFormRepository.Companion.TAG, "Error fetching form: ${e.message}", e)
@@ -51,5 +51,5 @@ class DefaultFormRepository(
 
 class EmptyFormRepository : FormRepository {
     override fun getAllForms() = flowOf(emptyList<Form>())
-    override fun getFormById(id: Long) = flowOf(null)
+    override fun getFormByName(name: String) = flowOf(null)
 }

@@ -33,7 +33,7 @@ class ShowMyDataObjectsViewModel (
     // Get username from the logged-in user
     private val currentUsername = tokenManager.getUsername() ?: "unknown"
     //Get all my dataObjects
-    private val dataObjectsFlow = dataObjectRepository.getDataObjectsByUserName(currentUsername)
+    private val dataObjectsFlow = dataObjectRepository.getMyDataObjects()
 
     val uiState: StateFlow<ShowMyDataObjectsScreenUiState> =
         combine(dataObjectsFlow, _isSyncing) { dataObjects, syncing ->

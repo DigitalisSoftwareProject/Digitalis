@@ -7,9 +7,11 @@ import retrofit2.http.Path
 
 
 interface FormService {
+    //alle Meldeformulare bekommen
     @GET("/api/user/meldeformulare")
     suspend fun getAllForms(): List<Form>
 
+    //ein Meldeformular anhand des Formnames bekommen
     @GET("api/user/meldeformulare/{formname}")
-    suspend fun getFormById(@Path("formname") formname: String): Form
+    suspend fun getFormByName(@Path("formname") formname: String): Form
 }
