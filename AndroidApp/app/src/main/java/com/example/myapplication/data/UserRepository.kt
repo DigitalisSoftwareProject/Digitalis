@@ -8,11 +8,9 @@ import com.example.myapplication.network.NetworkModule
 import com.example.myapplication.network.api.AuthService
 
 class UserRepository(
-    private val context: Context,  // Add context parameter
+    private val context: Context,
     private val tokenManager: TokenManager
 ) {
-    // Remove the apiService parameter since we're getting fresh services
-
     suspend fun login(username: String, password: String): Boolean {
         return try {
             // Debug current URL before making request
@@ -32,6 +30,7 @@ class UserRepository(
             // Save the token if it's successful
             if (response.token.isNotEmpty() && response.status == "success") {
                 tokenManager.saveToken(response.token)
+                tokenManager.saveUserInfo(response.username, response.userId)
                 Log.d("UserRepository", "Token saved successfully - login SUCCESS")
                 true
             } else {
@@ -74,5 +73,9 @@ class UserRepository(
 
     fun getToken(): String? {
         return tokenManager.getToken()
+    }
+
+    fun getCurrentUsername(): String? {
+        return tokenManager.getUsername()
     }
 }

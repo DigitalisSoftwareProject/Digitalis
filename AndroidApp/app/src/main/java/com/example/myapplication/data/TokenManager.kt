@@ -15,6 +15,7 @@ class TokenManager(context: Context) {
     companion object {
         private const val KEY_TOKEN = "jwt_token"
         private const val KEY_REFRESH_TOKEN = "refresh_token"
+        private const val KEY_USERNAME = "username"
     }
 
     fun saveToken(token: String) {
@@ -39,5 +40,15 @@ class TokenManager(context: Context) {
 
     fun isLoggedIn(): Boolean {
         return getToken() != null
+    }
+
+    fun saveUserInfo(username: String, userId: Int? = null) {
+        val editor = prefs.edit()
+            .putString(KEY_USERNAME, username)
+        editor.apply()
+    }
+
+    fun getUsername(): String? {
+        return prefs.getString(KEY_USERNAME, null)
     }
 }

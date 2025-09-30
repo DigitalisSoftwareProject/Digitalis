@@ -82,6 +82,7 @@ dependencies {
     implementation(libs.androidx.runtime)
     implementation(libs.androidx.foundation)
     implementation(libs.androidx.runtime.android)
+    implementation(libs.protolite.well.known.types)
     ksp(libs.room.compiler)
 
     // Navigation-Compose
