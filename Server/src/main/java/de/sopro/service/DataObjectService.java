@@ -15,11 +15,9 @@ import de.sopro.repository.ObjectRepository;
 @Service
 @RequiredArgsConstructor
 public class DataObjectService {
+
+        private final ObjectRepository objectRepository;
         /*
-         * 
-         * private final ObjectRepository objectRepository;
-         * 
-         * /*
          * source Object = current DataObject
          * targetObject = DataObject we want to reference
          * attributeName = Name of the Reference-Attribute
