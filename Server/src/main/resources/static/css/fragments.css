@@ -1,22 +1,109 @@
-header {
-    width: 100vw;
-    background-color: teal;
-    justify-content: space-evenly;
+/* Layout */
+.toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #334155;
+    padding: 10px 20px;
+}
+
+.toolbar,
+.toolbar>.toolbar-left,
+.toolbar>.toolbar-center,
+.toolbar>.toolbar-right {
     display: flex;
-    height: 3rem;
     align-items: center;
 }
 
-header>span {
-    /* width: 33.3vw; */
+/* Links*/
+.toolbar-left .logo {
+    height: 40px;
 }
 
-header>span:hover {
-    background-color: lime;
+/* Mitte */
+.toolbar-center {
+    flex: 1;
+    justify-content: center;
 }
 
-header>span>a {
+.nav {
+    display: flex;
+    gap: 40px;
+}
+
+.nav-link {
     text-decoration: none;
-    color: black;
-
+    color: #ced4da;
+    font-size: 20px;
+    line-height: 1;
+    padding: 6px 8px;
+    border-radius: 6px;
 }
+
+.nav-link:hover {
+    color: #78afff;
+    background: rgba(255, 255, 255, .06);
+    border-radius: 8px;
+}
+
+.nav-link.is-active {
+    color: #63a8ed;
+    font-weight: 600;
+}
+
+/* Rechts */
+.toolbar-right {
+    gap: 16px;
+    display: flex;
+    align-items: center;
+}
+
+.icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    color: #ced4da;
+    text-decoration: none;
+}
+
+.icon-link:hover {
+    color: #78afff;
+    background: rgba(255, 255, 255, .06);
+    border-radius: 8px;
+}
+
+.icon-link:focus-visible,
+.nav-link:focus-visible {
+    outline: 2px solid #0a66c2;
+    outline-offset: 2px;
+}
+
+/* SVGs */
+.icon-svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+/* helle Grau-Blau-Tönung */
+.icon-link:hover {
+    color: #78afff;
+    background: rgba(255, 255, 255, .06);
+    border-radius: 8px;
+}
+
+
+/* Optional: max Breite zentrieren */
+/* @media (min-width: 1100px) {
+    .toolbar {
+        padding: 10px calc((100vw - 1000px) / 2);
+    }
+} */

@@ -1,10 +1,16 @@
 h1,
 h2 {
     text-align: center;
+
+    margin-bottom: 12px;
+    color: var(--color-secondary-text, #334155);
+}
+
+h1 {
+    margin-top: 80px;
 }
 
 div.container-list {
-    /* background-color: red; */
     display: flex;
     padding: 1rem;
 }
@@ -25,7 +31,24 @@ div.menu {
     position: fixed;
     top: 1rem;
     right: 1rem;
-    background-color: aqua;
     /* width: 1rem; */
     height: 1rem;
+}
+
+.menu-link {
+    display: inline-block;
+    line-height: 0;
+    color: var(--color-primary, rgb(44, 64, 104));
+    text-decoration: none;
+}
+
+.menu-link svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.menu-link:hover svg {
+    stroke: var(--color-primary-hover, #1458CC);
+    cursor: pointer;
 }
