@@ -3,11 +3,26 @@
 
 <head>
 	<title>Software Project</title>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" th:href="@{/css/main.css}"/>
-	<link rel="icon" type="image/x-icon" th:href="@{/images/se-icon.ico}"/>
-	<link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.7/css/bootstrap.min.css}"/>
+
+	<link rel="stylesheet" th:href="@{/css/main.css}" />
+	<link rel="icon" type="image/x-icon" th:href="@{/images/se-icon.ico}" />
+	<link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.7/css/bootstrap.min.css}" />
+	<!--Favicon-->
+	<!-- SVG primär -->
+	<link rel="icon" type="image/svg+xml" href="../static/images/favicon/favicon.svg?v=1"
+		th:href="@{/images/favicon/favicon.svg?v=1}">
+
+	<!-- PNG-Fallbacks -->
+	<link rel="icon" type="image/png" sizes="32x32" href="../static/images/favicon/favicon-32x32.png?v=1"
+		th:href="@{/images/favicon/favicon-32x32.png?v=1}">
+	<link rel="icon" type="image/png" sizes="16x16" href="../static/images/favicon/favicon-16x16.png?v=1"
+		th:href="@{/images/favicon/favicon-16x16.png?v=1}">
+
+	<!-- (optional) Manifest -->
+	<link rel="manifest" href="../static/images/favicon/site.webmanifest" th:href="@{/images/favicon/site.webmanifest}">
+
 </head>
 
 <body>

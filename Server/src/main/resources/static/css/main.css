@@ -1,5 +1,4 @@
 Custom CSS rules for web frontend
-
 /* div.container {
     margin-bottom: 2em;
 }
@@ -14,6 +13,21 @@ form.delete-form {
     line-height: inherit;
     vertical-align: middle;
 } */
+
+:root {
+    /* Farben */
+    --color-bg: #f5f7fb;
+    --color-text: #0f172a;
+    --color-primary: rgb(44, 64, 104);
+    --color-primary-hover: #1458CC;
+    --color-secondary-bg: #eef2f7;
+    --color-secondary-border: #cbd5e1;
+    --color-secondary-text: #334155;
+    --color-background: #f5f7fb;
+    --color-popup: rgb(30, 40, 60);
+    --color-placeholder: #555a63;
+}
+
 * {
     font-family: Helvetica, sans-serif;
 }
@@ -22,7 +36,7 @@ body {
     padding: 0;
     margin: 0;
     overflow-y: scroll;
-    background: #f5f7fb
+    background: var(--color-background)
 }
 
 /* ===== Layout ===== */
@@ -35,13 +49,11 @@ body {
 /* ===== Button ===== */
 .btn-primary {
     display: block;
-    width: 100%;
-    /* statt 50%, später per max-width begrenzen */
+    width: 50%;
     max-width: 520px;
     margin: 1rem auto 0;
     padding: 0.7rem;
-    background: rgb(44, 64, 104);
-    /* dein Primärblau */
+    background: var(--color-primary);
     color: white;
     font-size: 1rem;
     font-weight: 600;
@@ -53,13 +65,18 @@ body {
 }
 
 .btn-primary:hover {
-    background: #1458CC;
+    background: var(--color-primary-hover);
     transform: scale(1.02);
 }
 
 .btn-primary:active {
     transform: scale(0.98);
 }
+
+
+
+
+
 
 
 div.warning,
@@ -76,17 +93,17 @@ div.success {
 }
 
 div.warning {
-    background-color: #ffff00;
+    background-color: #fbfbbd;
 }
 
 div.error {
-    background-color: #ff0000;
+    background-color: #eb7c7c;
 }
 
 div.info {
-    background-color: #0000ff;
+    background-color: #4545e4;
 }
 
 div.success {
-    background-color: #008000;
+    background-color: #a5d8a5;
 }

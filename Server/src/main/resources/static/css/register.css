@@ -30,11 +30,6 @@ div.header>h2 {
     margin-bottom: 0.1rem;
 }
 
-/* 
-div.line {
-    width: 5rem;
-    border-top: 2px solid #474747;
-    justify-self: center; */
 
 
 div.header>h3 {
@@ -139,12 +134,12 @@ form>input[type="submit"]:active {
 }
 
 
-body {
-    margin: 0;
+body.auth-page {
     background-image: url("../images/Gemälde_dunkel.png");
-    background-size: 100% 100%;
+    background-size: cover;
     background-repeat: no-repeat;
-    min-height: 100vh;
+    height: 103vh;
+    background-position: center;
 }
 
 div.popup>div.register {

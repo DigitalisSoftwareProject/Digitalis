@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org" th:replace="layout :: page(~{::body})">
+
+</html>>
 
 <head>
     <title>Digitalis - Registrierung</title>
@@ -9,7 +11,7 @@
     <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
 </head>
 
-<body>
+<body class="auth-page">
     <div class="popup">
         <div class="header">
             <img src="../static/images/logo_white.png" alt="Digitalis Logo" class="logo">
@@ -32,11 +34,11 @@
             <a href="./login">Schon einen Account? Hier anmelden</a>
         </div>
     </div>
-    <!-- <div th:if="${param.error}" class="error">
+    <div th:if="${param.error}" class="error">
         Registrierung fehlgeschlagen. Bitte überprüfe die Eingaben.
     </div>
     <div th:if="${param.success}" class="success">
-        Registrierung erfolgreich! Bitte melde dich an. -->
+        Registrierung erfolgreich! Bitte melde dich an.
     </div>
 </body>
 

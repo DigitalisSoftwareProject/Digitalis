@@ -8,7 +8,7 @@ div.popup {
     top: 50vh;
     width: 25rem;
     height: 30rem;
-    background-color: oklch(27.741% 0.03987 263.615 / 0.702);
+    background-color: rgba(30, 40, 60, 0.702);
     transform: translate(-50%, -50%);
     border-radius: 1rem;
     /* border: 1px solid grey; */
@@ -66,7 +66,7 @@ form>input {
 
 form>input::placeholder {
     text-align: center;
-    color: #555a63;
+    color: var(--color-placeholder);
 }
 
 /* form>input {
@@ -109,11 +109,11 @@ form>input[type="submit"]:active {
 }
 
 
-body {
+body.auth-page {
     background-image: url("../images/Gemälde_dunkel.png");
     background-size: cover;
     background-repeat: no-repeat;
-    height: 100vh;
+    height: 103vh;
     background-position: center;
 }
 
@@ -137,10 +137,6 @@ div.popup>div.register>a:hover {
 .logo {
     display: block;
     width: 56px;
-    /* oder 120px */
     height: auto;
     margin: 1rem auto 0.1rem auto;
-    /* zentrieren: 0 auto 0.8rem auto */
-    /* optional: */
-    /* filter: drop-shadow(0 2px 4px rgba(0,0,0,.3)); */
 }

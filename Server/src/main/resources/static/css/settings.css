@@ -1,0 +1,133 @@
+/* Container + Card */
+.Container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.Card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.07);
+    padding: 24px;
+    margin: 24px auto;
+}
+
+/* Formular-Reihen */
+.FormRow {
+    display: grid;
+    gap: 6px;
+    margin-top: 12px;
+    width: 95%;
+}
+
+.FormRow label {
+    font-weight: 600;
+    color: #334155;
+    /* dunkles Grau */
+}
+
+.FormHint {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+/* Inputs */
+.FormRow input,
+.FormRow select,
+.FormRow textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #0f172a;
+    outline: none;
+    transition: border-color .12s ease, box-shadow .12s ease;
+}
+
+.FormRow input:focus,
+.FormRow select:focus,
+.FormRow textarea:focus {
+    border-color: #1458CC;
+    /* dein Hover-Blau */
+    box-shadow: 0 0 0 4px rgba(20, 88, 204, .12);
+}
+
+/* Buttons */
+.Button {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    margin: 1rem auto 0;
+    padding: 0.7rem;
+    background: rgb(44, 64, 104);
+    /* Primärblau */
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background .2s ease, transform .1s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+}
+
+.Button:hover {
+    background: #1458CC;
+    transform: scale(1.02);
+}
+
+.Button:active {
+    transform: scale(0.98);
+}
+
+/* Varianten */
+.Button--secondary {
+    background: #eef2f7;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+    box-shadow: none;
+    width: auto;
+}
+
+.Button--secondary,
+.Button--ghost {
+    min-width: 140px;
+    /* statt 180–200px, wirkt leichter */
+    padding: 0.4rem 0.8rem;
+
+}
+
+.Button--secondary:hover {
+    background: #e2e8f0;
+}
+
+.Button--ghost {
+    background: transparent;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    width: auto;
+}
+
+.Button--ghost:hover {
+    background: #f1f5f9;
+}
+
+/* Hauptgruppe: untereinander anordnen */
+.Actions {
+    display: flex;
+    flex-direction: column;
+    /* wichtig: Spalte */
+    align-items: center;
+    gap: 5px;
+    margin-top: 16px;
+}
+
+/* obere Reihe: zwei Buttons nebeneinander, mittig */
+.Actions-secondary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}

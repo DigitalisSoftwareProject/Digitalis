@@ -1,27 +1,50 @@
+//XML-Erkennung + Fehlermeldung
+const XML_MIMES = new Set(['application/xml', 'text/xml']);
+const statusEl = document.getElementById('statusMsg'); // falls vorhanden (optional)
+
+function looksLikeXml(file) {
+    const nameOk = /\.xml$/i.test(file.name || '');
+    const typeOk = XML_MIMES.has(file.type) || file.type === ''; // manche Browser liefern ''
+    return nameOk && typeOk;
+}
+
+function showError(msg) {
+    if (statusEl) { statusEl.textContent = msg; statusEl.hidden = false; }
+    else { alert(msg); }
+}
+
 const fileInput = document.getElementById('fileInput');
 const fileList = document.getElementById('fileList');
 const removeBtn = document.getElementById('removeFileBtn');
 
-// Zeigt den Dateinamen an, sobald eine Datei ausgewählt wird
+// Auswahl über Dialog
 fileInput.addEventListener('change', (e) => {
     const file = e.target.files[0];
-    if (file) {
-        fileList.textContent = file.name;
-        removeBtn.style.display = 'inline-block';
-    } else {
+    if (!file) {
         fileList.textContent = '';
         removeBtn.style.display = 'none';
+        return;
     }
+    if (!looksLikeXml(file)) {
+        fileInput.value = '';
+        fileList.textContent = '';
+        removeBtn.style.display = 'none';
+        showError('Bitte nur .xml-Dateien auswählen.');
+        return;
+    }
+    fileList.textContent = file.name;
+    removeBtn.style.display = 'inline-block';
 });
 
-// Entfernen-Button setzt Auswahl zurück
+// Entfernen-Button
 removeBtn.addEventListener('click', () => {
-    fileInput.value = '';              // Auswahl leeren
-    fileList.textContent = '';         // Anzeige leeren
-    removeBtn.style.display = 'none';  // Button wieder verstecken
+    fileInput.value = '';
+    fileList.textContent = '';
+    removeBtn.style.display = 'none';
+    if (statusEl) statusEl.hidden = true;
 });
 
-// Drag&Drop-Handling 
+// Drag & Drop
 const dropzone = document.getElementById('dropzone');
 
 dropzone.addEventListener('dragover', (e) => {
@@ -36,9 +59,19 @@ dropzone.addEventListener('dragleave', () => {
 dropzone.addEventListener('drop', (e) => {
     e.preventDefault();
     dropzone.classList.remove('Dropzone--over');
-    if (e.dataTransfer.files.length > 0) {
-        fileInput.files = e.dataTransfer.files;
-        fileList.textContent = fileInput.files[0].name;
-        removeBtn.style.display = 'inline-block';
+    const file = e.dataTransfer.files?.[0];
+    if (!file) return;
+
+    if (!looksLikeXml(file)) {
+        showError('Bitte nur .xml-Dateien ablegen.');
+        return;
     }
+
+    // Datei setzen + UI aktualisieren
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    fileInput.files = dt.files;
+
+    fileList.textContent = file.name;
+    removeBtn.style.display = 'inline-block';
 });

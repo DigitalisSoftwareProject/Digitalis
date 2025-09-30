@@ -7,6 +7,10 @@
     <meta name="backend-url-default" content="https://httpbin.org">
 
     <title>Einstellungen</title>
+    <link rel="stylesheet" th:href="@{/css/settings.css}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/settings.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
 </head>
 
 <body>
@@ -53,14 +57,10 @@
                     <label for="password">Passwort</label>
                     <input id="password" name="password" type="password" placeholder="••••••••" required>
                 </div>
-
-
-
-
-
                 <input type="submit" class="Button" value="Änderungen speichern">
             </form>
         </section>
+
     </main>
     <section class="Card">
         <h2>Verbindungs-Einstellungen</h2>
@@ -73,9 +73,12 @@
             </div>
 
             <div class="Actions">
+                <div class="Actions-secondary">
+                    <button type="button" id="resetUrl" class="Button Button--secondary">Auf Standard
+                        zurücksetzen</button>
+                    <button type="button" id="testUrl" class="Button Button--ghost">Verbindung testen</button>
+                </div>
                 <button type="submit" class="Button">Speichern</button>
-                <button type="button" id="resetUrl" class="Button Button--secondary">Auf Standard zurücksetzen</button>
-                <button type="button" id="testUrl" class="Button Button--ghost">Verbindung testen</button>
             </div>
 
             <p id="statusMsg" class="StatusMsg" hidden></p>

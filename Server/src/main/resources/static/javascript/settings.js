@@ -8,7 +8,7 @@ const statusEl = document.getElementById("statusMsg");
 const btnReset = document.getElementById("resetUrl");
 const btnTest = document.getElementById("testUrl");
 
-// Module-Skripte sind "deferred", aber sicher ist sicher:
+
 document.addEventListener("DOMContentLoaded", () => {
     if (input) input.value = getBackendUrl();
 });
@@ -40,7 +40,7 @@ btnReset?.addEventListener("click", () => {
 
 btnTest?.addEventListener("click", async () => {
     try {
-        // einfacher öffentlicher Test-Endpunkt (CORS okay)
+        //Test-Endpunkt 
         const res = await apiFetch("/get");
         if (res.ok) showStatus("Verbindung erfolgreich.", "ok");
         else showStatus(`Fehler: ${res.status}`, "err");

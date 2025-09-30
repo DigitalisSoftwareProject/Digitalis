@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org" th:replace="layout :: page(~{::body})">
+
+</html>>
 
 <head>
     <title>Digitalis - Login</title>
@@ -7,22 +9,10 @@
     <link rel="stylesheet" th:href="@{/css/main.css}">
     <link th:if="${false}" rel="stylesheet" href="../static/css/login.css">
     <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
-    <!-- SVG primär -->
-    <link rel="icon" type="image/svg+xml" href="../static/images/favicon/favicon.svg?v=1"
-        th:href="@{/images/favicon/favicon.svg?v=1}">
-
-    <!-- PNG-Fallbacks -->
-    <link rel="icon" type="image/png" sizes="32x32" href="../static/images/favicon/favicon-32x32.png?v=1"
-        th:href="@{/images/favicon/favicon-32x32.png?v=1}">
-    <link rel="icon" type="image/png" sizes="16x16" href="../static/images/favicon/favicon-16x16.png?v=1"
-        th:href="@{/images/favicon/favicon-16x16.png?v=1}">
-
-    <!-- (optional) Manifest -->
-    <link rel="manifest" href="../static/images/favicon/site.webmanifest" th:href="@{/images/favicon/site.webmanifest}">
 
 </head>
 
-<body>
+<body class=auth-page>
     <div class="popup">
         <div class="header">
             <img src="../static/images/logo_white.png" alt="Digitalis Logo" class="logo">

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"
-      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+    th:replace="layout :: page(~{::body})">
 
 <head>
     <title>Homebildschirm</title>
@@ -24,4 +24,5 @@
         <a href="../login">Ausloggen</a>
     </div>
 </body>
+
 </html>
