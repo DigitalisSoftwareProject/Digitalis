@@ -30,7 +30,7 @@
                 <!-- action -->
                 <td class="action">
                     <button th:if="${action.contains('reject')}"
-                        th:onclick="'rejectObject(' + ${row.id} + ')'">Ablehnen</button>
+                        th:onclick="rejectObject(' + ${row.id} + ')">Ablehnen</button>
                     <button th:if="${action.contains('delete')}"
                         th:onclick="deleteObject(' + ${row.id} + ')">Löschen</button>
                     <button th:if="${action.contains('accept')}"

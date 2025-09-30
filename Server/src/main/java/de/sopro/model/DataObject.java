@@ -1,5 +1,6 @@
 package de.sopro.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -55,12 +56,14 @@ public class DataObject {
     /*
      * brauchen wir glaub ich nicht
      */
-    @JsonBackReference("DataObject-User")
+    //@JsonBackReference("DataObject-User")
+    @JsonIgnoreProperties({"dataObjects", "password"})
     @JacksonXmlProperty(localName = "user")
     private User user; // Owner of the Object
 
     @ManyToOne(optional = false)
-    @JsonBackReference("form-dataObject")
+    //@JsonBackReference("form-dataObject")
+    @JsonIgnoreProperties("dataObject")
     @JacksonXmlProperty(localName = "form")
     private Form form;
 

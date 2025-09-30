@@ -1,5 +1,6 @@
 package de.sopro.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -39,7 +40,8 @@ public class User extends GeneralUser {
 
     // relationships: DataObject & UserNotification
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference("DataObject-User")
+    //@JsonManagedReference("DataObject-User")
+    @JsonIgnore
     private List<DataObject> dataObjects = new ArrayList<>(); // the list can not be null.
 
     // Default

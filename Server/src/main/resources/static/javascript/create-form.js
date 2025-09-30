@@ -201,6 +201,6 @@ function submitForm() {
          body: JSON.stringify(formObject),
          credentials: "same-origin"   // <---- wichtig!
         })
-    .then(res => console.log(res))
+    .then(res => alert(res))
 }
 document.getElementById("submit").addEventListener("click", submitForm)

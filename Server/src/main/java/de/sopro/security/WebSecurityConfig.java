@@ -29,7 +29,7 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**", "/h2-console/**","/admin/meldeformulare/new", "/api/user/meldeformulare/**"))
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**", "/h2-console/**","/admin/meldeformulare/new", "/api/user/meldeformulare/**", "/admin/objekt/status-ändern/**", "/admin/objekt/loeschen/**"))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests((requests) -> requests
                 // API-Endpunkte: Nur POST-Anfragen für Login/Register, Rest ist geschützt
@@ -39,7 +39,7 @@ public class WebSecurityConfig {
                 .requestMatchers("/api/**").authenticated()
 
                 // Web-Interface:
-                .requestMatchers("/", "/login", "/register", "/css/**", "/h2-console/**", "/images/**").permitAll()
+                .requestMatchers("/", "/login", "/register", "/css/**", "/h2-console/**", "/images/**", "/admin/objekt/status-ändern/**", "/admin/objekt/loeschen/**").permitAll()
                 .requestMatchers("/home").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/reporter/**").hasRole("REPORTER")
