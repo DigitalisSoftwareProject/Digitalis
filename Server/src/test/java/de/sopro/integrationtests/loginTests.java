@@ -46,7 +46,23 @@ public class loginTests {
     }
 
     @Test
-    public void register() throws Exception {
+    public void registerAndThenLogin() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.post("/register")
+                .param("firstname", "TestVorname")
+                .param("lastname", "TestNachname")
+                .param("address", "TestAdresse")
+                .param("birthdate", "2025-01-01")
+                .param("username", "TestUsername")
+                .param("password", "TestPasswort")
+                .with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login"));
 
+        mockMvc.perform(MockMvcRequestBuilders.post("/login")
+                .param("username", "TestUsername")
+                .param("password", "TestPasswort")
+                .with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/user/home"));
     }
 }
