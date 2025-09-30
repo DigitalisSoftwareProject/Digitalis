@@ -21,6 +21,8 @@ import java.util.List;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+import javax.swing.text.html.Option;
+
 @RestController
 public class UserRestController {
     @Autowired
@@ -166,6 +168,21 @@ public ResponseEntity<Map<String, Object>> registerUser(@RequestBody RegisterReq
     }
 }
 
+    @GetMapping("/api/user/objekte/{objektID}")
+    public ResponseEntity<String> specificObject(@PathVariable Long objektID) throws Exception{
+        try {
+            Optional<DataObject> maybeObject = objectRepository.findById(objektID);
+            if (maybeObject.isPresent()) {
+                DataObject dataObject = maybeObject.get();
+                String json = objectMapper.writeValueAsString(dataObject);
+                return ResponseEntity.ok().header("Content-Type", "application/json").body(json);
+            } else {
+                return ResponseEntity.notFound().build();
+            }
+        } catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
     // Returns all objects of the user
     @GetMapping("/api/user/objekte/eigene")
     public ResponseEntity<String> ownObjects(Authentication authentication) throws Exception {
@@ -246,13 +263,32 @@ public ResponseEntity<Map<String, Object>> registerUser(@RequestBody RegisterReq
   }
 
     // User sends object and backend saves
-  @PostMapping("/api/user/meldeformulare/{name}")
-  public String sendObject(@RequestBody DataObject dataObject, @PathVariable String name) {
+  @PostMapping(value = "/api/user/meldeformulare/{name}/{username}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+  public ResponseEntity<?> sendObject(@RequestBody DataObject dataObject, @PathVariable String name, @PathVariable String username) {
     try {
-      objectRepository.save(dataObject);
-      return "Objekt wurde gemeldet";
+        System.out.println("Gesendetes Objekt Status: " + dataObject.getStatus());
+        Optional<Form> maybeForm = formRepository.findByName(name);
+        if (maybeForm.isPresent()) {
+            Form form = maybeForm.get();
+            System.out.println("Zugehöriges Formular: " + form.getName());
+            dataObject.setForm(form);
+            Optional<User> maybeUser = userRepository.findByUsername(username);
+            if (maybeUser.isPresent()){
+                User user = maybeUser.get();
+                dataObject.setUser(user);
+                objectRepository.save(dataObject);
+                return ResponseEntity.ok().build();
+            } else {
+                System.out.println("User konnte nicht gefunden werden");
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+            }
+        } else {
+            System.out.println("Formular konnte nicht gefunden werden");
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
     } catch (Exception e){
-      return "Objekt konnte nicht gemeldet werden";
+        System.out.println("POST ist fehlgeschagen");
+        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
     }
   }
 

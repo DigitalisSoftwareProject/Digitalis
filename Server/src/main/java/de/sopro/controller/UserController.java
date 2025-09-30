@@ -86,9 +86,15 @@ public class UserController {
                 Optional<List<DataObject>> maybeObjects = objectRepository.findByUser(user);
                 if (maybeObjects.isPresent()){
                     List<DataObject> dataObjectList = maybeObjects.get();
+                    List<DataObject> formDataObjectList = new ArrayList<>();
+                    for (DataObject dataObject : dataObjectList){
+                        if (dataObject.getForm() == form){
+                            formDataObjectList.add(dataObject);
+                        }
+                    }
                     // Frontend needs a 2D-List: first rows (all objects), then columns (object attributes)
                     List<List<String>> objects = new ArrayList<>();
-                    for (DataObject dataObject : dataObjectList) {
+                    for (DataObject dataObject : formDataObjectList) {
                         List<String> objectattributes = new ArrayList<>();
                         objectattributes.add(dataObject.getObjectID().toString());
                         objectattributes.add(dataObject.getCreationDate().toString());
