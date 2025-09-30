@@ -1,6 +1,4 @@
-package com.example.myapplication.ui.dataObjects
-
-import com.example.myapplication.data.EmptyDataObjectRepository
+package com.example.myapplication.ui.openDataObjects
 
 import com.example.myapplication.data.DataObjectRepository
 import com.example.myapplication.model.DataObject
@@ -13,6 +11,8 @@ import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.myapplication.DigitalisApplication
+import com.example.myapplication.data.TokenManager
+import com.example.myapplication.network.NetworkModule
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -23,59 +23,47 @@ import kotlin.coroutines.cancellation.CancellationException
 
 
 
-class ShowDataObjectsViewModel (
+class ShowMyDataObjectsViewModel (
     //übergabe des Repositorys
-    private val dataObjectRepository : DataObjectRepository
-    //private val dataObjectRepository : FakeDataObjectRepository
+    private val dataObjectRepository : DataObjectRepository,
+    private val tokenManager: TokenManager
 ) : ViewModel() {
     private val _isSyncing = MutableStateFlow(false)
-    private val dataObjectsFlow = dataObjectRepository.getAllDataObjects()
 
-    val uiState: StateFlow<ShowDataObjectsScreenUiState> =
+    // Get username from the logged-in user
+    private val currentUsername = tokenManager.getUsername() ?: "unknown"
+    //Get all my dataObjects
+    private val dataObjectsFlow = dataObjectRepository.getMyDataObjects()
+
+    val uiState: StateFlow<ShowMyDataObjectsScreenUiState> =
         combine(dataObjectsFlow, _isSyncing) { dataObjects, syncing ->
-            ShowDataObjectsScreenUiState(
+            ShowMyDataObjectsScreenUiState(
                 dataObjects = dataObjects,
                 isSyncing = syncing
             )
         }.stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(TIMEOUT_MILLIS),
-            initialValue = ShowDataObjectsScreenUiState()
+            initialValue = ShowMyDataObjectsScreenUiState()
         )
 
-    //Funktion die die DatenObjekte vom Repository zur Activity synchronisiert
-    fun synchronizeDataObjects() {
-        if(_isSyncing.value) return
-
-        viewModelScope.launch {
-            _isSyncing.value = true
-            try{
-                dataObjectRepository.syncAll()
-            } catch(e: CancellationException) {
-                throw e //always throw this exeption
-            } catch(e: Exception) {
-                //handle other exeptions
-            } finally {
-                _isSyncing.value = false
-            }
-        }
-    }
 
     companion object {
         private const val TIMEOUT_MILLIS = 5_000L
-
         val Factory = viewModelFactory {
             initializer {
-                val application = this[AndroidViewModelFactory.APPLICATION_KEY] as DigitalisApplication             //uncomment for actual Repository
+
+                val application = this[AndroidViewModelFactory.APPLICATION_KEY] as DigitalisApplication
                 val dataObjectRepository = application.container.dataObjectRepository
-                ShowDataObjectsViewModel(dataObjectRepository)
+                val tokenManager = NetworkModule.provideTokenManager(application.applicationContext)
+                ShowMyDataObjectsViewModel(dataObjectRepository, tokenManager)
             }
         }
     }
 }
 
 //Initialer UI state for ShowDataScreen
-data class ShowDataObjectsScreenUiState(
+data class ShowMyDataObjectsScreenUiState(
     val dataObjects: List<DataObject> = emptyList(),
     val isSyncing: Boolean = false
 )

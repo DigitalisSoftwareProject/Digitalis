@@ -1,6 +1,6 @@
 #FileLock
-#Wed Oct 01 00:56:40 CEST 2025
-hostName=ShahamLaptop
-id=1999cd79536c3a6b6a0961ed92bf651ad02aa62dcea
+#Wed Oct 01 00:32:39 CEST 2025
+hostName=Firefly.fritz.box
+id=1999cc15f6c6fea95792e3eb25aaebb9f30f153046b
 method=file
-server=172.17.0.7\:53316
+server=192.168.178.21\:49685

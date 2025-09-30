@@ -2,13 +2,16 @@ package com.example.myapplication.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
 
 @Entity(tableName = "forms")
 data class Form (
-    @PrimaryKey val formId: Long,
-    val formName: String,
+    @PrimaryKey
+    val formId: Long,
+    val name: String,
     val description: String,
-    //unveränderbare Liste mit Elementen von typ Attribut
-    val attributeList: List<Attribute>
+    @SerializedName("attributes")
+    val attributeList: List<Attribute> = emptyList(),
+    val trigger: List<Trigger> = emptyList()
 )

@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.dataObjects
+package com.example.myapplication.ui.openDataObjects
 
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Arrangement
@@ -6,14 +6,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,8 +35,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.example.myapplication.model.DataObject
 import com.example.myapplication.ui.navigation.AppDestination
-import com.example.myapplication.ui.navigation.RootGraph
-import com.example.myapplication.ui.navigation.navigateTopLevel
 
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Scaffold
@@ -52,11 +48,6 @@ fun ShowDataObjectsScreen(
     modifier: Modifier = Modifier,
     vm: ShowDataObjectsViewModel = viewModel(factory = ShowDataObjectsViewModel.Factory)
 ) {
-    //synchronize dataObjects on start
-    LaunchedEffect(Unit) {
-        vm.synchronizeDataObjects()
-    }
-
     val uiState by if (LocalInspectionMode.current) {
         vm.uiState.collectAsState()
     } else {
@@ -65,7 +56,7 @@ fun ShowDataObjectsScreen(
 
     Scaffold(
         floatingActionButton = {
-            FloatingActionButton(onClick = {vm.synchronizeDataObjects()}) {
+            FloatingActionButton(onClick = {}) {
                 Icon(Icons.Default.Refresh, null)
             }
         }
@@ -73,7 +64,7 @@ fun ShowDataObjectsScreen(
         ShowDataObjectsContent(
             uiState,
             onDataObjectClick = { id -> navController.navigate(AppDestination.DataObjectDetailDestination.createRoute(id))},
-            onRefresh = {vm.synchronizeDataObjects()},
+            onRefresh = {},
             modifier = modifier.padding(innerPadding)
 
         )
@@ -144,11 +135,11 @@ private fun DataObjectList(
             modifier = modifier,
             contentPadding = contentPadding
         ) {
-            items(uiState.dataObjects, {it.dataObjectId}) {item ->
+            items(uiState.dataObjects, {it.objectID}) {item ->
                 DataObjectItem(
                     dataObject = item,
                     modifier = Modifier.padding(dimensionResource(R.dimen.padding_small)),
-                    onClick = {onDataObjectClick(item.dataObjectId)}
+                    onClick = {onDataObjectClick(item.objectID)}
                 )
             }
         }
@@ -174,13 +165,13 @@ private fun DataObjectItem(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
-                    text = dataObject.form.formName,
+                    text = dataObject.form?.name ?: "No Form",
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.weight(1f)
                 )
                 Spacer(Modifier.width(16.dp))
                 Text(
-                    text = dataObject.userName,
+                    text = dataObject.user?.username ?: "No User",
                     style = MaterialTheme.typography.titleMedium
                 )
             }
