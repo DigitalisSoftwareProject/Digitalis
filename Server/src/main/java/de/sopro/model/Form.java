@@ -1,5 +1,6 @@
 package de.sopro.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
@@ -59,7 +60,8 @@ public class Form {
     @OneToMany(mappedBy = "form")
     @JacksonXmlElementWrapper(localName = "dataObjects") // DataObject-List-Wrapper
     @JacksonXmlProperty(localName = "dataObjects")
-    @JsonManagedReference("form-dataObject") // to avoid cycle error: @JsonBackReference in DataObject
+    //@JsonManagedReference("form-dataObject") // to avoid cycle error: @JsonBackReference in DataObject
+    @JsonIgnore
     private List<DataObject> dataObject = new ArrayList<>();
 
     public Form() {

@@ -275,6 +275,7 @@ public ResponseEntity<Map<String, Object>> registerUser(@RequestBody RegisterReq
             Optional<User> maybeUser = userRepository.findByUsername(username);
             if (maybeUser.isPresent()){
                 User user = maybeUser.get();
+                System.out.println("Zugehöriger User: " + user.getUsername());
                 dataObject.setUser(user);
                 objectRepository.save(dataObject);
                 return ResponseEntity.ok().build();
