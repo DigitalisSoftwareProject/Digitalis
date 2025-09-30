@@ -45,6 +45,17 @@ public class UserFormTests {
         // testing that it is not a error message
     }
 
+    @Test
+    @DisplayName("TestNr 6 - The user opens the list of forms")
+    @WithMockUser(username = "user", roles = "USER")
+    public void testFormList() throws Exception {
+        formRepository.save(new Form("BESCHREIBUNG", "FORMULARNAME"));
+
+        mockMvc.perform(MockMvcRequestBuilders.get("/user/meldeformulare").with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("FORMULARNAME")));
+    }
+
     public void testDatabase() throws Exception {
 
         formRepository.save(new Form("BESCHREIBUNG", "FORMULARNAME"));
