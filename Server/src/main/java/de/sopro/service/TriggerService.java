@@ -24,12 +24,12 @@ public class TriggerService {
 
   // At least one Trigger needs to be set off.
   // dataObject Map = Key is attributeName and Value
-  public Boolean checkTrigger(Long formID,Map<String, Object> dataObject)
-  if (formID = null || dataObject = null){
-    return false;
-  }
-  //get(in list) all trigger for this form.
-  List<Trigger> triggers = triggerRepository.findByAttribute_Form_FormId(formID);
+  public Boolean checkTrigger(Long formID,Map<String, Object> dataObject) {
+    if (formID == null || dataObject == null) {
+        return false;
+    }
+    //get(in list) all trigger for this form.
+    List<Trigger> triggers = triggerRepository.findByAttribute_Form_FormId(formID);
 
   //go through every Trigger and check if they are set off
   for (Trigger trigger: triggers){
@@ -56,7 +56,7 @@ public class TriggerService {
     String rightValue = trigger.getRightCondition();
 
     // if value is Null, nothing to compare
-    if (leftValue = null) {
+    if (leftValue == null) {
       return false;
     }
     try {
@@ -70,24 +70,24 @@ public class TriggerService {
   // compare two values based on the conditiontypes
   private Boolean compare(String left, String right, Conditiontype type) {
     switch (type) {
-      case EQUALS:
+      case EQUAL:
 
         return left.equals(right);
-      case NOT_EQUALS:
+      case NOTEQUAL:
 
         return !left.equals(right);
       case GREATER:
         // left value is bigger ( 60 > 50)
         return parseNumber(left) > parseNumber(right);
-      case LESS:
+      case SMALLER:
         // left value is smaller ( 30 < 50)
         return parseNumber(left) < parseNumber(right);
-      case GREATER_EQUALS:
+      //case GREATER_EQUALS:
         // left value is equal or bigger ( 50 >= 50)
-        return parseNumber(left) >= parseNumber(right);
-      case LESS_EQUALS:
+      //  return parseNumber(left) >= parseNumber(right);
+      //case LESS_EQUALS:
         // left value is equal or smaller (. 50 <= 50)
-        return parseNumber(left) <= parseNumber(right);
+      //  return parseNumber(left) <= parseNumber(right);
       default:
         return false;
     }
