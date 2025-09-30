@@ -14,6 +14,7 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class DataObjectService {
+    /*
 
         private final ObjectRepository objectRepository;
 
@@ -22,6 +23,7 @@ public class DataObjectService {
          * targetObject = DataObject we want to reference
          * attributeName = Name of the Reference-Attribute
          */
+    /*
         @Transactional
         public void addOrUpdateReferenceAttribute(Long sourceObjectID, Long targetObjectID, String attributeName) {
                 // DataObject we want to attach the reference-ID to.
@@ -89,4 +91,6 @@ public class DataObjectService {
                 // save
                 objectRepository.save(source);
         }
+
+     */
 }

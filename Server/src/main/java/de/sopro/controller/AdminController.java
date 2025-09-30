@@ -357,9 +357,10 @@ public class AdminController {
      */
 
     // Changes the status of an object
-    @PutMapping("/admin/objekt/status-ändern/{objektID}")
+    @PutMapping(value = "/admin/objekt/status-ändern/{objektID}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseBody
     public ResponseEntity<Void> changeObjectStatus(@PathVariable Long objektID,
-            @RequestParam Status status, Model model) {
+            @RequestBody Status status) {
         try {
             Optional<DataObject> maybeObject = objectRepository.findById(objektID);
             if (maybeObject.isPresent()) {
@@ -377,13 +378,12 @@ public class AdminController {
 
     // delete Object from Database
     @PutMapping("/admin/objekt/loeschen/{objektID}")
-    public String removeObject(@PathVariable Long objektID, Model model) {
+    public ResponseEntity<Void> removeObject(@PathVariable Long objektID) {
         try {
             objectRepository.deleteByObjectID(objektID);
-            return "redirect:/admin/home";
+            return ResponseEntity.status(HttpStatus.SEE_OTHER).location(URI.create("/admin/home")).build();
         } catch (Exception e) {
-            model.addAttribute("error", e.getMessage());
-            return "error";
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
