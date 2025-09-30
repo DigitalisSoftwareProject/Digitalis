@@ -31,7 +31,52 @@ public class loginTests {
     }
 
     @Test
-    public void register() throws Exception {
+    public void invalidUserLogin() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.post("/login")
+                .param("username", "user").param("password", "WRONGpassword").with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login?error"));
+    }
 
+    @Test
+    public void unauthorizedRequest() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.get("/user/home").with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login"));
+    }
+
+    @Test
+    public void registerAndThenLogin() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.post("/register")
+                .param("firstname", "TestVorname")
+                .param("lastname", "TestNachname")
+                .param("address", "TestAdresse")
+                .param("birthdate", "2025-01-01")
+                .param("username", "TestUsername")
+                .param("password", "TestPasswort")
+                .with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login"));
+
+        mockMvc.perform(MockMvcRequestBuilders.post("/login")
+                .param("username", "TestUsername")
+                .param("password", "TestPasswort")
+                .with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/user/home"));
+    }
+
+    @Test
+    public void incorrectRegister() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.post("/register")
+                .param("firstname", "TestVorname")
+                .param("lastname", "TestNachname")
+                .param("address", "TestAdresse")
+                .param("birthdate", "NOT-A-VALID-DATE")
+                .param("username", "TestUsername")
+                .param("password", "TestPasswort")
+                .with(csrf()))
+                .andExpect(status().isBadRequest());
+        // .andExpect(redirectedUrl("/login"));
     }
 }
