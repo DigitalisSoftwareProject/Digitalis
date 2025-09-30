@@ -48,10 +48,10 @@ public class ObjectAttribute {
 
     // eine Referenz (in Form einer ID) auf ein bereits gespeichertes DataObject
     // (die ID die wir benutzen gehört diesem Object)
-    //@Column(name = "refernceObjectID")
-    //@ManyToOne
-    //@JacksonXmlProperty(localName = "referenceObjectID")
-    //private Long referenceObjectID;
+    // Attribut rückseite fehlt
+    @Column(name = "refernceObjectID")
+    @JacksonXmlProperty(localName = "referenceObjectID")
+    private Long referenceObjectID;
 
     // Default
     public ObjectAttribute() {
@@ -63,13 +63,13 @@ public class ObjectAttribute {
         return attributevalue;
     }
 
-    //public Long getReferenceObjectID() {
-    //    return referenceObjectID;
-    //}
+    public Long getReferenceObjectID() {
+        return referenceObjectID;
+    }
 
-    //public void setReferenceObjectID(Long referenceObjectID) {
-    //    this.referenceObjectID = referenceObjectID;
-    //}
+    public void setReferenceObjectID(Long referenceObjectID) {
+        this.referenceObjectID = referenceObjectID;
+    }
 
     public void setName(@NotBlank String name) {
         this.name = name;
