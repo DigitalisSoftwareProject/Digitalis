@@ -10,6 +10,6 @@ interface FormService {
     @GET("/api/user/meldeformulare")
     suspend fun getAllForms(): List<Form>
 
-    @GET("api/Forms/{id}")
-    suspend fun getFormById(@Path("id") id: Long): Form
+    @GET("api/user/meldeformulare/{formname}")
+    suspend fun getFormById(@Path("formname") formname: String): Form
 }
