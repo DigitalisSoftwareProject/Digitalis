@@ -29,6 +29,7 @@ public class TriggerService {
       return false;
     }
     // get(in list) all trigger for this form.
+    /*
     List<Trigger> triggers = triggerRepository.findByAttribute_Form_FormId(formID);
 
     // go through every Trigger and check if they are set off
@@ -37,6 +38,8 @@ public class TriggerService {
         return true; // if at least one trigger is set off, return true
       }
     }
+
+     */
     return false; // no trigger was set off
   }
 

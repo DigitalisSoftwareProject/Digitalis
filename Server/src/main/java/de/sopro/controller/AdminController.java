@@ -357,9 +357,10 @@ public class AdminController {
      */
 
     // Changes the status of an object
-    @PutMapping("/admin/objekt/status-ändern/{objektID}")
+    @PutMapping(value = "/admin/objekt/status-ändern/{objektID}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseBody
     public ResponseEntity<Void> changeObjectStatus(@PathVariable Long objektID,
-            @RequestParam Status status, Model model) {
+            @RequestBody Status status) {
         try {
             Optional<DataObject> maybeObject = objectRepository.findById(objektID);
             if (maybeObject.isPresent()) {
