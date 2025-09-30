@@ -237,6 +237,7 @@ public class AdminController {
     // Get page with all notifications for the admin and objects to accept, deny and release
     @GetMapping("/admin/postfach")
     public String adminNotificationBox(Authentication authentication, Model model) {
+        
         // Alte Implementierung mithilfe von notifications => überlege neue Strategie
         String username = authentication.getName();
         Optional<Admin> maybeAdmin = adminRepository.findByUsername(username);
