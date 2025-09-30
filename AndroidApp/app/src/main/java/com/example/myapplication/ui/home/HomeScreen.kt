@@ -47,6 +47,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.myapplication.model.User
+import com.example.myapplication.ui.home.UserDrawerContent
 import com.example.myapplication.ui.navigation.AppDestination
 import com.example.myapplication.ui.navigation.navigateTopLevel
 import java.util.Date
@@ -71,7 +72,7 @@ fun HomeScreen(
                 firstname = "John",
                 lastname = "Doe",
                 address = "Default Address",
-                birthdate = Date(),
+                birthdate = 1012313,
             )
         )
     }
@@ -314,12 +315,6 @@ fun EditUserDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-                    val parsedDate = try {
-                        dateFormat.parse(birthdate) ?: user.birthdate
-                    } catch (e: Exception) {
-                        user.birthdate // Keep original if parsing fails
-                    }
 
                     val updatedUser = User(
                             username = userName,
@@ -327,7 +322,7 @@ fun EditUserDialog(
                             userId = user.userId,
                             firstname = firstName,
                             lastname = lastName,
-                            birthdate = parsedDate,
+                            birthdate = birthdate.toLong(),
                             address = address
                         )
                     onSave(updatedUser)

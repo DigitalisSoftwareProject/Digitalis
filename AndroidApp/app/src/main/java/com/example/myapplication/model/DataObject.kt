@@ -7,6 +7,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.Transient
 import java.util.Date
 
+//a dataObject, that holds data
 @Entity(tableName = "dataObjects")
 data class DataObject (
     @PrimaryKey

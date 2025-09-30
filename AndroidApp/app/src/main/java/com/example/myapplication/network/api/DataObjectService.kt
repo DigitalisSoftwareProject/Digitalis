@@ -1,7 +1,6 @@
 package com.example.myapplication.network.api
 
 import com.example.myapplication.model.DataObject
-import com.example.myapplication.model.Form
 import com.example.myapplication.model.SendDataObject
 import retrofit2.Response
 import retrofit2.http.Body
