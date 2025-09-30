@@ -9,6 +9,8 @@ import kotlinx.coroutines.withContext
 import com.example.myapplication.persistence.dao.DataObjectDao
 import com.example.myapplication.network.api.DataObjectService
 import com.example.myapplication.model.DataObject
+import kotlinx.coroutines.flow.first
+import com.example.myapplication.model.DataValue
 
 interface DataObjectRepository {
     // Funktionen die das Repository hat, wie man Daten empfangen/schicken kann
@@ -21,7 +23,7 @@ interface DataObjectRepository {
 class DefaultDataObjectRepository(
     private val dataObjectDao: DataObjectDao,
     private val dataObjectService: DataObjectService
-) : DataObjectRepository {
+) : DataObjectRepository, FormEditRepository{
 
     companion object {
         private const val TAG = "DefaultDataObjectRepository"
@@ -29,6 +31,7 @@ class DefaultDataObjectRepository(
 
     // Funktion ruft DAO um alle DataObjects aus der lokalen Datenbank aufzurufen
     override fun getAllDataObjects() = dataObjectDao.findAllDataObjects()
+
 
     // Funktion ruft DAO um ein DataObject nach der dataObjectId aus der lokalen Datenbank aufzurufen
     override fun getDataObjectById(id: Long) = dataObjectDao.findDataObjectById(id)
@@ -47,6 +50,27 @@ class DefaultDataObjectRepository(
                 Log.e(TAG, "Error syncing data objects: ${e.message}", e)
                 throw e
             }
+        }
+    }
+    // --- NEU: einzelnes Objekt synchronisieren ---
+    override suspend fun synchronizeObject(id: Long) {
+        withContext(Dispatchers.IO) {
+            val remote = dataObjectService.getDataObjectsById(id) // <— Service-Methode
+            dataObjectDao.upsert(remote)                                 // <— DAO-Methode
+        }
+    }
+    // --- NEU: Werte speichern (optimistisches Update + Push) ---
+    override suspend fun saveValues(id: Long, values: List<DataValue>) {
+        withContext(Dispatchers.IO) {
+            val current: DataObject =
+                dataObjectDao.findDataObjectById(id).first() ?: return@withContext
+            val merged = current.copy(values = values)
+
+            // 1) lokal sofort aktualisieren (optimistisch)
+            dataObjectDao.upsert(merged)
+
+            // 2) ans Backend pushen
+            dataObjectService.updateValues(id, values)
         }
     }
 }

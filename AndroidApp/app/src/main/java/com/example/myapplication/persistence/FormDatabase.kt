@@ -9,21 +9,21 @@ import androidx.room.TypeConverters
 import com.example.myapplication.model.Attribute
 import com.example.myapplication.model.Form
 import com.example.myapplication.persistence.dao.FormDao
-import kotlinx.serialization.json.Json
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
 
-class Convertes {
-    private val json = Json {
-        ignoreUnknownKeys = true
-        encodeDefaults = true
+// UMBENANNT von "Convertes" zu "FormConverters" (und nutzt jetzt Gson!)
+class FormConverters {
+    private val gson = Gson()
+
+    @TypeConverter
+    fun attributeListToString(a: List<Attribute>): String = gson.toJson(a)
+
+    @TypeConverter
+    fun stringToAttributeList(s: String): List<Attribute> {
+        return gson.fromJson(s, object : TypeToken<List<Attribute>>() {}.type)
     }
-
-    @TypeConverter
-    fun attributeListToString(a: List<Attribute>): String = json.encodeToString(a)
-
-    @TypeConverter
-    fun stringToAttributeList(s: String): List<Attribute> = json.decodeFromString(s)
 }
-
 
 @Database(
     entities = [Form::class],
@@ -31,7 +31,7 @@ class Convertes {
     exportSchema = false
 )
 
-@TypeConverters(Converters::class)
+@TypeConverters(FormConverters::class)  // GEÄNDERT: Nutze FormConverters statt Converters
 abstract class FormDatabase : RoomDatabase() {
     abstract fun FormDao(): FormDao
 

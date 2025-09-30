@@ -16,20 +16,23 @@ import androidx.navigation.navigation
 
 //Die Seiten auf die navigiert wird
 import com.example.myapplication.R
-import com.example.myapplication.ui.formFillout.NameViewModel
+import com.example.myapplication.ui.formFillout.FormFilloutScreen
 import com.example.myapplication.ui.home.HomeScreen
 import com.example.myapplication.ui.dataObjects.ShowDataObjectsScreen
 import com.example.myapplication.ui.loginRegistration.LoginRegistrationScreen
 import com.example.myapplication.ui.dataObjects.DataObjectDetailScreen
 import com.example.myapplication.ui.loginRegistration.LoginRegistrationViewModel
-import com.example.myapplication.ui.formFillout.FormFilloutScreen
+import com.example.myapplication.network.api.FormService
+import com.example.myapplication.ui.formDetail.FormDetailScreen
 
 @Composable
 fun AppNavHost (
     navController: NavHostController,
     loginViewModel: LoginRegistrationViewModel,
+    formService: FormService,
     modifier: Modifier = Modifier
 ) {
+
     NavHost(
         navController = navController,
         startDestination = RootGraph.LoginRegistration.route
@@ -55,8 +58,31 @@ fun AppNavHost (
             route = RootGraph.FormFillout.route,
             startDestination = RootGraph.FormFillout.startingDestination.route
         ) {
-            composable (AppDestination.FormFilloutDestination.route) { FormFilloutScreen(navController) }
+            composable (AppDestination.FormFilloutDestination.route) {
+
+                FormFilloutScreen(navController, formService)
+            }
         }
+
+        // In Bearbeitung (Mark)
+        navigation(
+            route = "formDetail_graph",
+            startDestination = "formDetail/{formId}"
+        ) {
+            composable(
+                route = "formDetail/{formId}",
+                arguments = listOf(navArgument("formId") { type = NavType.LongType })
+            ) { backStackEntry ->
+                val formId = backStackEntry.arguments?.getLong("formId") ?: 0
+                FormDetailScreen(
+                    navController = navController,
+                    formService = formService,
+                    formId = formId
+                )
+            }
+        }
+
+
 
         //eine navigation für die Login Seite
         navigation(
@@ -88,11 +114,6 @@ fun AppNavHost (
     }
 }
 
-@Composable
-fun FromFilloutScreen(x0: NavHostController) {
-    TODO("Not yet implemented")
-}
-
 
 sealed class RootGraph(
     val route: String,
@@ -103,7 +124,8 @@ sealed class RootGraph(
     data object ShowDataObjects : RootGraph("showDataObjects_graph", AppDestination.ShowDataObjectsDestination)
     data object FormFillout : RootGraph("formFillout_graph", AppDestination.FormFilloutDestination)
     data object LoginRegistration : RootGraph("loginRegistration_graph", AppDestination.LoginRegistrationDestination)
-    data object DataObjectDetail : RootGraph("dataObjectDetail_graph", AppDestination.ShowDataObjectsDestination)}
+    data object DataObjectDetail : RootGraph("dataObjectDetail_graph", AppDestination.ShowDataObjectsDestination)
+}
 
 
 //TODO Anpassen
@@ -117,12 +139,24 @@ sealed class AppDestination(
     val arguments: List<NamedNavArgument> = emptyList()
 ) {
     sealed class NavMenuDestination(route: String, @StringRes titleRes: Int) :
-            AppDestination(route, titleRes)
+        AppDestination(route, titleRes)
 
     //Navigationsziele
     data object HomeDestination : NavMenuDestination("home", R.string.home_title)
     data object ShowDataObjectsDestination : NavMenuDestination("showDataObejcts", R.string.showDataObjects_title)
     data object FormFilloutDestination : NavMenuDestination("formFillout", R.string.formFillout_title)
+
+    // Ist noch in Arbeit (Mark)
+    data object FormDetailDestination : AppDestination(
+        route = "formDetail/{formId}",
+        titleRes = R.string.form_detail_title, // Musst du in strings.xml hinzufügen
+        arguments = listOf(
+            navArgument("formId") { type = NavType.LongType }
+        )
+    ) {
+        fun createRoute(formId: Long) = "formDetail/$formId"
+    }
+
     data object LoginRegistrationDestination : NavMenuDestination("loginRegistration", R.string.loginRegistration_title)
     data object DataObjectDetailDestination : AppDestination(
         route = "dataObject/{${RouteArgs.DATAOBJECT_ID}}",

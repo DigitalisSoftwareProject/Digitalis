@@ -14,16 +14,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import com.example.myapplication.network.api.FormService
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FormFilloutScreen(
     navController: NavHostController,
-    nameViewModel: NameViewModel = viewModel()
+    formService: FormService
 ) {
+    // ViewModel mit FormService erstellen
+    val nameViewModel = remember { NameViewModel(formService) }
+
     val names by nameViewModel.names.collectAsState()
+    val isLoading by nameViewModel.isLoading.collectAsState()
+    val error by nameViewModel.error.collectAsState()
+
     var showSearchDialog by remember { mutableStateOf(false) }
     var searchText by remember { mutableStateOf("") }
 
@@ -43,6 +49,48 @@ fun FormFilloutScreen(
             .fillMaxSize()
             .padding(16.dp)
     ) {
+        // Error Message
+        error?.let { errorMessage ->
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 8.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.errorContainer
+                )
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(12.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = errorMessage,
+                        color = MaterialTheme.colorScheme.onErrorContainer,
+                        modifier = Modifier.weight(1f)
+                    )
+                    IconButton(onClick = { nameViewModel.clearError() }) {
+                        Icon(
+                            imageVector = Icons.Default.Clear,
+                            contentDescription = "Fehler schließen",
+                            tint = MaterialTheme.colorScheme.onErrorContainer
+                        )
+                    }
+                }
+            }
+        }
+
+        // Loading Indicator
+        if (isLoading) {
+            LinearProgressIndicator(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 8.dp)
+            )
+        }
+
         // Header
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -51,7 +99,7 @@ fun FormFilloutScreen(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = "Verfügbare Formulare",
+                    text = "Verfügbare Namen",
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -127,13 +175,14 @@ fun FormFilloutScreen(
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(filteredNames) { name ->
+                items(filteredNames.withIndex().toList()) { (index, name) ->
                     NameCard(
                         name = name,
                         onNameClick = { selectedName ->
                             nameViewModel.selectName(selectedName)
-                            // Hier kannst du zu einer anderen Seite navigieren
-                            // navController.navigate("detail/$selectedName")
+                            // Navigate zum Detail-Screen mit formId
+                            val formId = (index + 1).toLong()
+                            navController.navigate("formDetail/$formId")
                         }
                     )
                 }
@@ -153,7 +202,7 @@ fun FormFilloutScreen(
                     value = searchText,
                     onValueChange = { searchText = it },
                     label = { Text("Suchbegriff") },
-                    placeholder = { Text("z.B. Hunde Meldeformualr") },
+                    placeholder = { Text("z.B. HundeReg") },
                     modifier = Modifier.fillMaxWidth(),
                     leadingIcon = {
                         Icon(

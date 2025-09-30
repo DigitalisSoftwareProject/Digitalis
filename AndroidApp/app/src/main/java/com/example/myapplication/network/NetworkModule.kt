@@ -4,6 +4,7 @@ import android.content.Context
 import com.example.myapplication.data.TokenManager
 import com.example.myapplication.network.api.AuthService
 import com.example.myapplication.network.api.DataObjectService
+import com.example.myapplication.network.api.FormService
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
@@ -44,6 +45,10 @@ object NetworkModule {
 
     fun provideDataObjectService(retrofit: Retrofit): DataObjectService {
         return retrofit.create(DataObjectService::class.java)
+    }
+
+    fun provideFormService(retrofit: Retrofit): FormService {
+        return retrofit.create(FormService::class.java)
     }
 }
 

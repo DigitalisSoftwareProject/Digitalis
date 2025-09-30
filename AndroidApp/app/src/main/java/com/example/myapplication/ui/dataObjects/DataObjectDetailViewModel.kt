@@ -9,6 +9,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.myapplication.DigitalisApplication
 import com.example.myapplication.data.DataObjectRepository
+import com.example.myapplication.data.FormEditRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -17,18 +18,23 @@ import kotlinx.coroutines.launch
 import com.example.myapplication.model.DataObject
 import com.example.myapplication.ui.navigation.AppDestination
 import kotlin.coroutines.cancellation.CancellationException
+import com.example.myapplication.model.DataValue
+
 
 class DataObjectDetailViewModel(
     savedStateHandle: SavedStateHandle,
     //übergabe des Repos
-    private val dataObjectRepository: DataObjectRepository
+    private val dataObjectRepository: DataObjectRepository,
     //private val dataObjectRepository: FakeDataObjectRepository
+    private val formEditRepository: FormEditRepository
 ) : ViewModel() {
 
     //die Id des Objektes
     private val dataObjectId: Long = savedStateHandle[AppDestination.DataObjectDetailDestination.ARG_ID] ?: -1
     private val _isSyncing = MutableStateFlow(false)
     private val _uiState = MutableStateFlow(DataObjectDetailScreenUiState(dataObjects = emptyList()))
+
+    private val _isSaving = MutableStateFlow(false)
     val uiState: StateFlow<DataObjectDetailScreenUiState> = _uiState.asStateFlow()
 
     init {
@@ -50,13 +56,29 @@ class DataObjectDetailViewModel(
         viewModelScope.launch {
             _isSyncing.value = true
             try{
-                dataObjectRepository.syncAll()
+                formEditRepository.synchronizeObject(dataObjectId)
             } catch(e: CancellationException) {
                 throw e //always throw this exeption
             } catch(e: Exception) {
                 //handle other exeptions
             } finally {
                 _isSyncing.value = false
+            }
+        }
+    }
+
+    fun saveValues(updated:List<DataValue>){
+        if(_isSaving.value) return
+        viewModelScope.launch{
+            _isSaving.value = true
+            try {
+                formEditRepository.saveValues(dataObjectId, updated)
+            } catch (e: CancellationException){
+                throw e
+            } catch (_: Exception){
+                //TODO:Fehler-Handling
+            }finally {
+                _isSaving.value = false
             }
         }
     }
@@ -71,9 +93,14 @@ class DataObjectDetailViewModel(
                     val savedStateHandle = createSavedStateHandle().apply {
                         set(AppDestination.DataObjectDetailDestination.ARG_ID, dataObjectId)
                     }
+                    val repo = application.container.dataObjectRepository
+                    val editor = (repo as? FormEditRepository)
+                        ?: error("error")
+
                     DataObjectDetailViewModel(
                         savedStateHandle = savedStateHandle,
-                        dataObjectRepository = application.container.dataObjectRepository
+                        dataObjectRepository = repo,
+                        formEditRepository = editor
                     )
                 }
             }

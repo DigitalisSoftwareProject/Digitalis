@@ -22,4 +22,12 @@ interface DataObjectDao {
 
     @Query("DELETE FROM objects")
     suspend fun deleteAll()
+
+    //Noch unlar ob das Sinn macht
+
+    @Query("SELECT * FROM objects WHERE dataObjectId = :id")
+    fun observeById(id: Long): Flow<DataObject?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(obj: DataObject)
 }

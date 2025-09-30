@@ -2,24 +2,28 @@ package com.example.myapplication.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.Transient
-
-
-
-
-
-@Entity(tableName = "objects")
-data class DataObject (
-    @PrimaryKey
-    val dataObjectId: Long,
-    val userName: String,
-    val form: Form,
-    val values: List<DataValue>,
-)
+import com.google.gson.annotations.SerializedName
 
 data class DataValue(
+    @SerializedName("key")
     val key: String,
-    val value: Any,
+
+    @SerializedName("value")
+    val value: ValueType
 )
 
+@Entity(tableName = "objects")
+data class DataObject(
+    @PrimaryKey
+    @SerializedName("dataObjectId")
+    val dataObjectId: Long,
+
+    @SerializedName("userName")
+    val userName: String,
+
+    @SerializedName("form")
+    val form: Form,
+
+    @SerializedName("values")
+    val values: List<DataValue>
+)

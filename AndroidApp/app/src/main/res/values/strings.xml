@@ -8,4 +8,5 @@
     <string name="dataObjects_overview_title">Alle Freigegebenen DatenObjecte</string>
     <string name="dataObjects_empty_message">Aktuell gibt es keine DatenObjekte</string>
     <string name="dataObject_empty_message">Dieses DatenObjekt besitzt noch keine Werte</string>
+    <string name="form_detail_title">Formular Details</string>
 </resources>

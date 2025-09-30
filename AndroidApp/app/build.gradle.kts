@@ -45,6 +45,13 @@ android {
     ndkVersion = "29.0.14033849 rc4"
 }
 
+// HIER BEGINNT DER HINZUGEFÜGTE BLOCK
+configurations {
+    all {
+        exclude(group = "xmlpull", module = "xmlpull")
+    }
+}
+// HIER ENDET DER HINZUGEFÜGTE BLOCK
 
 dependencies {
     // Retrofit
@@ -82,6 +89,7 @@ dependencies {
     implementation(libs.androidx.runtime)
     implementation(libs.androidx.foundation)
     implementation(libs.androidx.runtime.android)
+    implementation(libs.androidx.navigation.safe.args.generator)
     ksp(libs.room.compiler)
 
     // Navigation-Compose

@@ -18,6 +18,7 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 
 
+
 //Typeconvertes damit die Daten in die Datenbank geschrieben werden können (benötigt für alle datentypen die genutzt werden)
 class Converters {
     private val gson = Gson()

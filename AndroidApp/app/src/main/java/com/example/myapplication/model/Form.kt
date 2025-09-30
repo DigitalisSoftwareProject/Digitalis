@@ -2,14 +2,20 @@ package com.example.myapplication.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import kotlinx.serialization.Serializable
+import com.google.gson.annotations.SerializedName
 
-@Serializable
 @Entity(tableName = "forms")
 data class Form (
-    @PrimaryKey val formId: Long,
+    @PrimaryKey
+    @SerializedName("formId")
+    val formId: Long,
+
+    @SerializedName("formName")
     val formName: String,
+
+    @SerializedName("description")
     val description: String,
-    //unveränderbare Liste mit Elementen von typ Attribut
+
+    @SerializedName("attributeList")
     val attributeList: List<Attribute>
 )

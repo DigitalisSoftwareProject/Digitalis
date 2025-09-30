@@ -7,7 +7,7 @@ import retrofit2.http.Path
 
 
 interface FormService {
-    @GET("api/user/meldeformulare")
+    @GET("/api/user/meldeformulare")
     suspend fun getAllForms(): List<Form>
 
     @GET("api/Forms/{id}")
