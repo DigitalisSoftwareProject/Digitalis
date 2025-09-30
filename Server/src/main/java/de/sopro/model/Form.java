@@ -33,6 +33,7 @@ public class Form {
     private Long formId;
 
     @NotBlank
+    @Column(unique = true)
     @JacksonXmlProperty(localName = "name") // tag for content data, more flexible
     private String name;
 
@@ -60,7 +61,8 @@ public class Form {
     @OneToMany(mappedBy = "form")
     @JacksonXmlElementWrapper(localName = "dataObjects") // DataObject-List-Wrapper
     @JacksonXmlProperty(localName = "dataObjects")
-    //@JsonManagedReference("form-dataObject") // to avoid cycle error: @JsonBackReference in DataObject
+    // @JsonManagedReference("form-dataObject") // to avoid cycle error:
+    // @JsonBackReference in DataObject
     @JsonIgnore
     private List<DataObject> dataObject = new ArrayList<>();
 
