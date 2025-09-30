@@ -9,6 +9,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import de.sopro.model.Form;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 
 import lombok.Getter;
@@ -28,7 +29,7 @@ public class Form {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @JacksonXmlProperty(isAttribute = true, localName = "id") // attribut is better for id's.
-    private Long FormId;
+    private Long formId;
 
     @NotBlank
     @JacksonXmlProperty(localName = "name") // tag for content data, more flexible
@@ -38,9 +39,8 @@ public class Form {
     @JacksonXmlProperty(localName = "description")
     private String description;
 
-
-     // Returns a List of all triggers that belong to the attributes of this form.
-     public List<Trigger> getTriggers() {
+    // Returns a List of all triggers that belong to the attributes of this form.
+    public List<Trigger> getTriggers() {
         List<Trigger> list = new ArrayList<>();
         for (Attribute a : attributes) {
             if (a.getTrigger() != null) {
@@ -48,7 +48,7 @@ public class Form {
             }
         }
         return list;
-     }
+    }
 
     @OneToMany(mappedBy = "form", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference("attribute-form") // to avoid cycle error: @JsonBackReference in Attribute
@@ -87,6 +87,6 @@ public class Form {
     }
 
     public Long getFormId() {
-        return FormId;
+        return formId;
     }
 }

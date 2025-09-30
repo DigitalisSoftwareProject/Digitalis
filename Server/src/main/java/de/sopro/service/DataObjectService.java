@@ -10,20 +10,21 @@ import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import de.sopro.repository.ObjectRepository;
 
 @Service
 @RequiredArgsConstructor
 public class DataObjectService {
-    /*
-
-        private final ObjectRepository objectRepository;
-
         /*
+         * 
+         * private final ObjectRepository objectRepository;
+         * 
+         * /*
          * source Object = current DataObject
          * targetObject = DataObject we want to reference
          * attributeName = Name of the Reference-Attribute
          */
-    /*
+
         @Transactional
         public void addOrUpdateReferenceAttribute(Long sourceObjectID, Long targetObjectID, String attributeName) {
                 // DataObject we want to attach the reference-ID to.
@@ -92,5 +93,4 @@ public class DataObjectService {
                 objectRepository.save(source);
         }
 
-     */
 }
