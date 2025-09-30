@@ -13,7 +13,7 @@ data class Attribute (
     val attributeId: Long,
     val name: String,
     val required: Boolean,
-    //val type: AttributeType,
+    val type: AttributeType,
     val trigger: Trigger
 )
 

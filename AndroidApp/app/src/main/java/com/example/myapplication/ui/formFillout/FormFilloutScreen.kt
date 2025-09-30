@@ -21,7 +21,7 @@ import androidx.navigation.NavHostController
 @Composable
 fun FormFilloutScreen(
     navController: NavHostController,
-    nameViewModel: NameViewModel = viewModel()
+    nameViewModel: FormFilloutViewModel = viewModel()
 ) {
     val names by nameViewModel.names.collectAsState()
     var showSearchDialog by remember { mutableStateOf(false) }
