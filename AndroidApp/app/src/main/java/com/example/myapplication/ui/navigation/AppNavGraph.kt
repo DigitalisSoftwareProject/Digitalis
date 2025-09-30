@@ -19,19 +19,23 @@ import com.example.myapplication.R
 import com.example.myapplication.ui.formFillout.FormFilloutScreen
 import com.example.myapplication.ui.home.HomeScreen
 import com.example.myapplication.ui.dataObjects.ShowDataObjectsScreen
-import com.example.myapplication.ui.loginRegistration.LoginRegistrationScreen
 import com.example.myapplication.ui.dataObjects.DataObjectDetailScreen
-import com.example.myapplication.ui.loginRegistration.LoginRegistrationViewModel
+import com.example.myapplication.ui.loginRegistration.LoginScreen
+import com.example.myapplication.ui.loginRegistration.LoginViewModel
+import com.example.myapplication.ui.loginRegistration.RegistrationScreen
+import com.example.myapplication.ui.loginRegistration.RegistrationViewModel
+
 
 @Composable
 fun AppNavHost (
     navController: NavHostController,
-    loginViewModel: LoginRegistrationViewModel,
+    loginViewModel: LoginViewModel,
+    registrationViewModel: RegistrationViewModel,
     modifier: Modifier = Modifier
 ) {
     NavHost(
         navController = navController,
-        startDestination = RootGraph.LoginRegistration.route
+        startDestination = RootGraph.Login.route
     ) {
         //eine Navigation für die Startseite
         navigation(
@@ -59,11 +63,21 @@ fun AppNavHost (
 
         //eine navigation für die Login Seite
         navigation(
-            route = RootGraph.LoginRegistration.route,
-            startDestination = RootGraph.LoginRegistration.startingDestination.route
+            route = RootGraph.Login.route,
+            startDestination = RootGraph.Login.startingDestination.route
         ) {
-            composable(AppDestination.LoginRegistrationDestination.route) {
-                LoginRegistrationScreen(navController, loginViewModel)
+            composable(AppDestination.LoginDestination.route) {
+                LoginScreen(navController, loginViewModel)
+            }
+        }
+
+        //eine navigation für die Register Seite
+        navigation(
+            route = RootGraph.Registration.route,
+            startDestination = RootGraph.Registration.startingDestination.route
+        ) {
+            composable(AppDestination.RegistrationDestination.route) {
+                RegistrationScreen(navController, registrationViewModel)  // Use the new screen
             }
         }
 
@@ -96,8 +110,10 @@ sealed class RootGraph(
     data object Home        : RootGraph("home_graph", AppDestination.HomeDestination)
     data object ShowDataObjects : RootGraph("showDataObjects_graph", AppDestination.ShowDataObjectsDestination)
     data object FormFillout : RootGraph("formFillout_graph", AppDestination.FormFilloutDestination)
-    data object LoginRegistration : RootGraph("loginRegistration_graph", AppDestination.LoginRegistrationDestination)
-    data object DataObjectDetail : RootGraph("dataObjectDetail_graph", AppDestination.ShowDataObjectsDestination)}
+    data object Login : RootGraph("login_graph", AppDestination.LoginDestination)
+    data object DataObjectDetail : RootGraph("dataObjectDetail_graph", AppDestination.ShowDataObjectsDestination)
+    data object Registration : RootGraph("registration_graph", AppDestination.RegistrationDestination)
+}
 
 
 //TODO Anpassen
@@ -117,7 +133,8 @@ sealed class AppDestination(
     data object HomeDestination : NavMenuDestination("home", R.string.home_title)
     data object ShowDataObjectsDestination : NavMenuDestination("showDataObejcts", R.string.showDataObjects_title)
     data object FormFilloutDestination : NavMenuDestination("formFillout", R.string.formFillout_title)
-    data object LoginRegistrationDestination : NavMenuDestination("loginRegistration", R.string.loginRegistration_title)
+    data object LoginDestination : NavMenuDestination("login", R.string.loginRegistration_title)
+    data object RegistrationDestination : NavMenuDestination("registration", R.string.registration_title)
     data object DataObjectDetailDestination : AppDestination(
         route = "dataObject/{${RouteArgs.DATAOBJECT_ID}}",
         titleRes = R.string.dataObjectDetail_title,
@@ -138,7 +155,8 @@ fun AppDestination.NavMenuDestination.toGraphRoute(): String = when (this) {
     AppDestination.HomeDestination -> RootGraph.Home.route
     AppDestination.ShowDataObjectsDestination -> RootGraph.ShowDataObjects.route
     AppDestination.FormFilloutDestination -> RootGraph.FormFillout.route
-    AppDestination.LoginRegistrationDestination -> RootGraph.LoginRegistration.route
+    AppDestination.LoginDestination -> RootGraph.Login.route
+    AppDestination.RegistrationDestination -> RootGraph.Registration.route
 }
 
 

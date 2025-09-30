@@ -1,9 +1,10 @@
 package de.sopro.model;
 
 import jakarta.persistence.Entity;
+//import jakarta.persistence.DiscriminatorValue;
 
 @Entity
-// @DiscriminatorValue("Admin")
+//@DiscriminatorValue("Admin")
 public class Admin extends GeneralUser {
 
     // Default

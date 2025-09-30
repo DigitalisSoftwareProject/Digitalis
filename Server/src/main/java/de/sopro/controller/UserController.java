@@ -161,6 +161,7 @@ public class UserController {
             model.addAttribute("title", form.getName());
             List<Attribute> attributes = form.getAttributes();
             //INNERHALB DER ATTRIBUTES SIND BEREITS DIE TRIGGER
+            System.out.println(attributes.size());
             model.addAttribute("items", attributes);
             return "userForm";
         } else {

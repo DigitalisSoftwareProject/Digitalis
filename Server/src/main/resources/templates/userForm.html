@@ -23,21 +23,21 @@
         <form action="" id="form">
             <div class="form-input" th:each="item : ${items}">
                 <label th:for="${item.name}">
-                    <div th:if="${item.required}" th:text="${item.name}*">1</div>
+                    <div th:if="${item.required}" th:text="${item.name}">1</div>
                     <div th:if="${!item.required}" th:text="${item.name}">1</div>
-                    <div th:text="${item.datatype}" class="input-datatype">2</div>
+                    <div th:text="${item.attributeType}" class="input-datatype">2</div>
                 </label>
                 <!-- inputs for different datatypes -->
-                <input th:if="${item.datatype} == 'STRING'" type="text" th:name="${item.name}" th:id="${item.name}"
+                <input th:if="${item.attributeType} == 'STRING'" type="text" th:name="${item.name}" th:id="${item.name}"
                     th:attr="required=${item.required}">
 
-                <input th:if="${item.datatype} == 'INT'" type="number" step="1" th:name="${item.name}"
+                <input th:if="${item.attributeType} == 'INT'" type="number" step="1" th:name="${item.name}"
                     th:id="${item.name}" th:attr="required=${item.required}">
 
-                <input th:if="${item.datatype} == 'DOUBLE'" type="number" pattern="[0-9,]+" th:name="${item.name}"
+                <input th:if="${item.attributeType} == 'DOUBLE'" type="number" pattern="[0-9,]+" th:name="${item.name}"
                     th:id="${item.name}" th:attr="required=${item.required}">
 
-                <input th:if="${item.datatype} == 'DATE'" type="date" th:name="${item.name}" th:id="${item.name}"
+                <input th:if="${item.attributeType} == 'DATE'" type="date" th:name="${item.name}" th:id="${item.name}"
                     th:attr="required=${item.required}">
             </div>
             <div class="information">Pflichtfelder sind mit * markiert</div>
