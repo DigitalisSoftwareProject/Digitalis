@@ -39,6 +39,13 @@ public class loginTests {
     }
 
     @Test
+    public void unauthorizedRequest() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.get("/user/home").with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login"));
+    }
+
+    @Test
     public void register() throws Exception {
 
     }
