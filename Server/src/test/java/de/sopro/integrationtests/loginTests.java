@@ -1,5 +1,6 @@
 package de.sopro.integrationtests;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -19,6 +20,7 @@ public class loginTests {
     private MockMvc mockMvc;
 
     @Test
+    @DisplayName("TestNr 1 - valid User Login")
     public void validUserLogin() throws Exception {
         // String loginData = """
         // {"username": "user", "password": "password"}
@@ -31,6 +33,7 @@ public class loginTests {
     }
 
     @Test
+    @DisplayName("TestNr 2 - invalid User Login")
     public void invalidUserLogin() throws Exception {
         mockMvc.perform(MockMvcRequestBuilders.post("/login")
                 .param("username", "user").param("password", "WRONGpassword").with(csrf()))
@@ -39,6 +42,7 @@ public class loginTests {
     }
 
     @Test
+    @DisplayName("TestNr 3 - The user makes and unauthorized Requests")
     public void unauthorizedRequest() throws Exception {
         mockMvc.perform(MockMvcRequestBuilders.get("/user/home").with(csrf()))
                 .andExpect(status().is3xxRedirection())
@@ -46,6 +50,7 @@ public class loginTests {
     }
 
     @Test
+    @DisplayName("TestNr 4 - The user registers and then logs in")
     public void registerAndThenLogin() throws Exception {
         mockMvc.perform(MockMvcRequestBuilders.post("/register")
                 .param("firstname", "TestVorname")
@@ -67,6 +72,7 @@ public class loginTests {
     }
 
     @Test
+    @DisplayName("TestNr 5 - The user uses incorrect inputs to register")
     public void incorrectRegister() throws Exception {
         mockMvc.perform(MockMvcRequestBuilders.post("/register")
                 .param("firstname", "TestVorname")

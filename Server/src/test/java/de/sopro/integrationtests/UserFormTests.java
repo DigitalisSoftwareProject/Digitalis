@@ -1,5 +1,6 @@
 package de.sopro.integrationtests;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -32,6 +33,7 @@ public class UserFormTests {
     private FormRepository formRepository;
 
     @Test
+    @DisplayName("TestNr 7 - The user chooses a form and opens it to fill it out")
     @WithMockUser(username = "user", roles = "USER")
     public void userOpensForm() throws Exception {
         formRepository.save(new Form("BESCHREIBUNG", "FORMULARNAME"));
