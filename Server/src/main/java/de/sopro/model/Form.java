@@ -38,9 +38,8 @@ public class Form {
     @JacksonXmlProperty(localName = "description")
     private String description;
 
-
-     // Returns a List of all triggers that belong to the attributes of this form.
-     public List<Trigger> getTriggers() {
+    // Returns a List of all triggers that belong to the attributes of this form.
+    public List<Trigger> getTriggers() {
         List<Trigger> list = new ArrayList<>();
         for (Attribute a : attributes) {
             if (a.getTrigger() != null) {
@@ -48,7 +47,7 @@ public class Form {
             }
         }
         return list;
-     }
+    }
 
     @OneToMany(mappedBy = "form", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference("attribute-form") // to avoid cycle error: @JsonBackReference in Attribute
@@ -88,5 +87,10 @@ public class Form {
 
     public Long getFormId() {
         return FormId;
+    }
+
+    public Form(String description, String name) {
+        this.description = description;
+        this.name = name;
     }
 }
