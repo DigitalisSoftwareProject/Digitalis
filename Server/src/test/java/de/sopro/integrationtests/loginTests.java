@@ -65,4 +65,18 @@ public class loginTests {
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/user/home"));
     }
+
+    @Test
+    public void incorrectRegister() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.post("/register")
+                .param("firstname", "TestVorname")
+                .param("lastname", "TestNachname")
+                .param("address", "TestAdresse")
+                .param("birthdate", "NOT-A-VALID-DATE")
+                .param("username", "TestUsername")
+                .param("password", "TestPasswort")
+                .with(csrf()))
+                .andExpect(status().isBadRequest());
+        // .andExpect(redirectedUrl("/login"));
+    }
 }
