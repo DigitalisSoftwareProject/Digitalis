@@ -378,13 +378,12 @@ public class AdminController {
 
     // delete Object from Database
     @PutMapping("/admin/objekt/loeschen/{objektID}")
-    public String removeObject(@PathVariable Long objektID, Model model) {
+    public ResponseEntity<Void> removeObject(@PathVariable Long objektID) {
         try {
             objectRepository.deleteByObjectID(objektID);
-            return "redirect:/admin/home";
+            return ResponseEntity.status(HttpStatus.SEE_OTHER).location(URI.create("/admin/home")).build();
         } catch (Exception e) {
-            model.addAttribute("error", e.getMessage());
-            return "error";
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
