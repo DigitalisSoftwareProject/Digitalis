@@ -1,5 +1,6 @@
 package de.sopro.integrationtests;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,13 +33,19 @@ public class UserFormTests {
     @Autowired
     private FormRepository formRepository;
 
+    // @BeforeEach
+    // public void clearDatabase() {
+    // formRepository.deleteAll();
+    // }
+
     @Test
     @DisplayName("TestNr 7 - The user chooses a form and opens it to fill it out")
     @WithMockUser(username = "user", roles = "USER")
     public void userOpensForm() throws Exception {
-        formRepository.save(new Form("BESCHREIBUNG", "FORMULARNAME"));
+        // System.out.println("TEST123");
+        formRepository.save(new Form("BESCHREIBUNG", "FORMULARNAME7"));
 
-        mockMvc.perform(MockMvcRequestBuilders.get("/user/meldeformulare/FORMULARNAME").with(csrf()))
+        mockMvc.perform(MockMvcRequestBuilders.get("/user/meldeformulare/FORMULARNAME7").with(csrf()))
                 .andExpect(status().isOk())
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("FORMULARNAME")))
                 .andExpect(content().string(org.hamcrest.Matchers.containsString("Pflichtfelder")));
@@ -49,13 +56,14 @@ public class UserFormTests {
     @DisplayName("TestNr 6 - The user opens the list of forms")
     @WithMockUser(username = "user", roles = "USER")
     public void testFormList() throws Exception {
-        formRepository.save(new Form("BESCHREIBUNG", "FORMULARNAME"));
+        formRepository.save(new Form("BESCHREIBUNG", "FORMULARNAME6"));
 
         mockMvc.perform(MockMvcRequestBuilders.get("/user/meldeformulare").with(csrf()))
                 .andExpect(status().isOk())
-                .andExpect(content().string(org.hamcrest.Matchers.containsString("FORMULARNAME")));
+                .andExpect(content().string(org.hamcrest.Matchers.containsString("FORMULARNAME6")));
     }
 
+    @Test
     public void testDatabase() throws Exception {
 
         formRepository.save(new Form("BESCHREIBUNG", "FORMULARNAME"));
