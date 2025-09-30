@@ -1,5 +1,6 @@
 package de.sopro.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ import jakarta.validation.constraints.NotBlank;
 @JacksonXmlRootElement(localName = "form")
 // @JsonIgnoreProperties(ignoreUnknown = true) WÜRDE ich fürs erste lassen,
 // erstmal nur valide Formulare akzeptieren.
-
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Form {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
