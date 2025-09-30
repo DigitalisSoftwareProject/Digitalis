@@ -167,6 +167,18 @@ public ResponseEntity<Map<String, Object>> registerUser(@RequestBody RegisterReq
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
     }
 }
+
+    // API call to get the username
+    @GetMapping("/api/user/name")
+    public ResponseEntity<String> getUserName(Authentication authentication) throws Exception{
+        try {
+            String username = authentication.getName();
+            String json = objectMapper.writeValueAsString(username);
+            return ResponseEntity.ok().header("Content-Type", "application/json").body(json);
+        } catch (Exception e){
+            return ResponseEntity.notFound().build();
+        }
+    }
     // Returns object by passing the ID
     @GetMapping("/api/user/objekte/{objektID}")
     public ResponseEntity<String> specificObject(@PathVariable Long objektID) throws Exception{
