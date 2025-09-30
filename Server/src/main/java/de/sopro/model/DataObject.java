@@ -73,32 +73,37 @@ public class DataObject {
     private Status status;
 
     public DataObject() {
+
     }
 
     /*
-    // REVISION !!!!!
-    @Column(nullable = false)
-    private Long rootID;// ID der Revision, wird im service = objectID gesetzt, aber erst nach dem
-                        // speichern
-
-
+     * // REVISION !!!!!
+     * 
+     * @Column(nullable = false)
+     * private Long rootID;// ID der Revision, wird im service = objectID gesetzt,
+     * aber erst nach dem
+     * // speichern
+     * 
+     * 
      */
     @ManyToOne
     @JoinColumn(name = "predecessorID") // (=Vorgänger)???
     private DataObject predecessor;
 
     /*
-    @Column(nullable = false)
-    @NotNull
-    private Integer revisionNo; // Revisionsnummer
-
-
+     * @Column(nullable = false)
+     * 
+     * @NotNull
+     * private Integer revisionNo; // Revisionsnummer
+     * 
+     * 
      */
     /*
-    @Column(name = "current", nullable = false)
-    private Boolean isCurrent = false; // aktuelle Version, nur 1 darf true sein pro Object
-
-
+     * @Column(name = "current", nullable = false)
+     * private Boolean isCurrent = false; // aktuelle Version, nur 1 darf true sein
+     * pro Object
+     * 
+     * 
      */
     public void setStatus(Status status) {
         this.status = status;
