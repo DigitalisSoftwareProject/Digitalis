@@ -24,23 +24,23 @@ public class TriggerService {
 
   // At least one Trigger needs to be set off.
   // dataObject Map = Key is attributeName and Value
-  public Boolean checkTrigger(Long formID,Map<String, Object> dataObject) {
+  public Boolean checkTrigger(Long formID, Map<String, Object> dataObject) {
     if (formID == null || dataObject == null) {
-        return false;
+      return false;
     }
-    //get(in list) all trigger for this form.
+    // get(in list) all trigger for this form.
     List<Trigger> triggers = triggerRepository.findByAttribute_Form_FormId(formID);
 
-  //go through every Trigger and check if they are set off
-  for (Trigger trigger: triggers){
-    if (isTriggerActive(trigger, dataObject)){
-      return true; //if at least one trigger is set off, return true
+    // go through every Trigger and check if they are set off
+    for (Trigger trigger : triggers) {
+      if (isTriggerActive(trigger, dataObject)) {
+        return true; // if at least one trigger is set off, return true
+      }
     }
+    return false; // no trigger was set off
   }
-  return false; //no trigger was set off
-}
 
-  // checks if just one trigger is set off???
+  // checks if just one trigger is set off
   private Boolean isTriggerActive(Trigger trigger, Map<String, Object> dataObject) {
     // get the attribute for this trigger
     Attribute attribute = trigger.getAttribute();
@@ -82,12 +82,13 @@ public class TriggerService {
       case SMALLER:
         // left value is smaller ( 30 < 50)
         return parseNumber(left) < parseNumber(right);
-      //case GREATER_EQUALS:
-        // left value is equal or bigger ( 50 >= 50)
-      //  return parseNumber(left) >= parseNumber(right);
-      //case LESS_EQUALS:
-        // left value is equal or smaller (. 50 <= 50)
-      //  return parseNumber(left) <= parseNumber(right);
+      case CONTAINS:
+        // left value contains right value
+        return left.contains(right);
+      case CONTAINSNOT:
+        // left value doesnt contain right value
+        return !left.contains(right);
+
       default:
         return false;
     }
