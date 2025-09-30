@@ -5,6 +5,7 @@ import androidx.room.PrimaryKey
 import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
 
+//A Form for Creating new DataObjects
 @Entity(tableName = "forms")
 data class Form (
     @PrimaryKey

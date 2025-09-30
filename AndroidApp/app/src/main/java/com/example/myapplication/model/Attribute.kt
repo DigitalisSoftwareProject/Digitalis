@@ -6,10 +6,8 @@ import com.google.gson.annotations.SerializedName
 import kotlinx.serialization.Serializable
 
 
-//data class -Klasse zum halten von Datan. es werden auto. methoden generiert
+//Part of a Form
 data class Attribute (
-    //val - fester wert
-    //var - veränderbar
     @PrimaryKey
     val attributeId: Long,
     val name: String,

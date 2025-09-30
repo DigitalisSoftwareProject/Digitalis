@@ -9,6 +9,7 @@ data class User (
     val password: String,
     val firstname: String,
     val lastname: String,
-    val birthdate: Date,
+    //long because of the format from the Server
+    val birthdate: Long,
     val address: String
 )
