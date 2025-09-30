@@ -1,0 +1,115 @@
+/* ---------- Seite / Überschrift ---------- */
+h1 {
+    color: rgb(44, 64, 104);
+    text-align: center;
+    margin-top: 40px;
+}
+
+div.content {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px min(5vw, 32px) 60px;
+    display: grid;
+    justify-content: center;
+    gap: 1rem;
+    justify-items: stretch;
+}
+
+/* ---------- Suchleiste ---------- */
+#searchbar {
+    width: 100%;
+    max-width: 600px;
+    display: block;
+    padding: .8rem 1rem;
+    border-radius: .9rem;
+    border: 2px solid rgb(44, 64, 104);
+    outline: none;
+    font-size: 1rem;
+    background: #fff;
+    margin: 0 auto 18px;
+}
+
+#searchbar:focus {
+    box-shadow: 0 0 0 4px rgba(20, 88, 204, .15);
+}
+
+/* ---------- Tabelle (normales Layout, sauber gestylt) ---------- */
+table#table {
+    width: 100%;
+    max-width: 1100px;
+    /* schmaler */
+    margin: 0 auto;
+    /* zentriert */
+    border: 1px solid rgb(44, 64, 104);
+    border-radius: 12px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: #fff;
+    overflow: hidden;
+    justify-self: stretch;
+}
+
+#table th,
+#table td {
+    padding: .75rem 1rem;
+    text-align: left;
+}
+
+#table #header-row th {
+    background: rgb(44, 64, 104);
+    color: #f8fafc;
+    font-weight: 700;
+    position: sticky;
+    /* bleibt beim Scrollen am Seitenrand kleben */
+    top: 0;
+    z-index: 1;
+}
+
+/* Zebra + Hover (Header ausnehmen) */
+#table tr:not(#header-row):nth-child(even) {
+    background: #f8fafc;
+}
+
+#table tr:not(#header-row):hover {
+    background: #eef2f7;
+}
+
+/* ---------- Action-Buttons ---------- */
+.action {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+}
+
+.action button {
+    display: inline-flex;
+    align-items: center;
+    padding: .45rem .7rem;
+    border-radius: .6rem;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    color: rgb(44, 64, 104);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.action button:hover {
+    background: #f1f5f9;
+}
+
+.action button:active {
+    transform: translateY(1px);
+}
+
+/* ---------- Empty-Box ---------- */
+.empty {
+    margin-top: 16px;
+    text-align: center;
+    padding: 2rem;
+    color: #475569;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    max-width: 600px;
+    margin: 16px auto 0;
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!-- expects -->
+<!-- list of all inputfields ${items}  -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title}">Document</title>
+    <link rel="stylesheet" th:href="@{/css/userForm.css}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/userForm.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
+</head>
+
+<body>
+    <div class="content">
+        <div class="header">
+            <h1 th:text="${title}"></h1>
+            <h2>Bitte füllen Sie das Meldeformular aus</h2>
+        </div>
+        <form action="" id="form">
+            <div class="form-input" th:each="item : ${items}">
+                <label th:for="${item.name}">
+                    <div th:if="${item.required}" th:text="${item.name}">1</div>
+                    <div th:if="${!item.required}" th:text="${item.name}">1</div>
+                    <div th:text="${item.attributeType}" class="input-datatype">2</div>
+                </label>
+                <!-- inputs for different datatypes -->
+                <input th:if="${item.attributeType} == 'STRING'" type="text" th:name="${item.name}" th:id="${item.name}"
+                    th:attr="required=${item.required}">
+
+                <input th:if="${item.attributeType} == 'INT'" type="number" step="1" th:name="${item.name}"
+                    th:id="${item.name}" th:attr="required=${item.required}">
+
+                <input th:if="${item.attributeType} == 'DOUBLE'" type="number" pattern="[0-9,]+" th:name="${item.name}"
+                    th:id="${item.name}" th:attr="required=${item.required}">
+
+                <input th:if="${item.attributeType} == 'DATE'" type="date" th:name="${item.name}" th:id="${item.name}"
+                    th:attr="required=${item.required}">
+            </div>
+            <div class="information">Pflichtfelder sind mit * markiert</div>
+            <input type="submit" value="Formular einreichen">
+        </form>
+    </div>
+    <script th:if="false" src="../static/javascript/userForm.js"></script>
+    <script th:src="@{/javascript/userForm.js}"></script>
+</body>
+
+</html>

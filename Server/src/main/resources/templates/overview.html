@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" th:href="@{/css/overview.css}">
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/overview.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
+</head>
+
+<body>
+    <div class="content">
+        <h1 id="title" th:text="${title}">Hier sollte ein Titel stehen</h1>
+        <!-- Suchfeld -->
+        <input type="search" id="searchbar" data-filter-target="#table" data-filter-item="tr:not(#header-row)"
+            data-filter-empty=".empty" placeholder="Nach einem Eintrag suchen…" autocomplete="off">
+        <table id="table">
+            <!-- header -->
+            <tr id="header-row">
+                <th th:each="attribute : ${attributes}" th:text="${attribute}">a</th>
+                <th th:if="${action} != 'None'">Action</th>
+            </tr>
+
+            <!-- data -->
+            <tr th:each="row : ${items}">
+                <td th:each="item : ${row}" th:text="${item}">b</td>
+
+
+                <!-- action -->
+                <td class="action">
+                    <button th:if="${action.contains('reject')}"
+                        th:onclick="'rejectObject(' + ${row.id} + ')'">Ablehnen</button>
+                    <button th:if="${action.contains('delete')}"
+                        th:onclick="deleteObject(' + ${row.id} + ')">Löschen</button>
+                    <button th:if="${action.contains('accept')}"
+                        th:onclick="acceptObject(' + ${row.id} + ')">Annehmen</button>
+                    <button th:if="${action.contains('publish')}"
+                        th:onclick="publishObject(' + ${row.id} + ')">Veröffentlichen</button>
+                </td>
+            </tr>
+        </table>
+
+
+    </div>
+    <!-- Empty-Box -->
+    <div class="empty" aria-live="polite" hidden>Keine Einträge gefunden.</div>
+    <script th:src="@{/javascript/overview.js}"></script>
+    <script th:src="@{/js/search.js}" defer></script>
+    <!-- Fallback für lokales Öffnen -->
+    <script th:if="${false}" src="../static/javascript/search.js" defer></script>
+</body>
+
+</html>

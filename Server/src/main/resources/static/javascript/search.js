@@ -1,42 +1,46 @@
+// filter.js
 document.addEventListener('DOMContentLoaded', () => {
-    const input = document.getElementById('searchbar');
-    const list = document.getElementById('list');
-    const emptyEl = document.querySelector('.empty');
+    const inputs = document.querySelectorAll('[data-filter-target]');
+    if (!inputs.length) return;
 
-    if (!input || !list) return;
+    inputs.forEach(initFilter);
+});
 
-    const items = Array.from(list.querySelectorAll('li'));
+function initFilter(input) {
+    const targetSel = input.getAttribute('data-filter-target');
+    const itemSel = input.getAttribute('data-filter-item');
+    const emptySel = input.getAttribute('data-filter-empty');
 
-    // Normalisieren: Kleinschreibung + Umlaute/Diakritika raus
-    const norm = s => (s || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
+    const container = document.querySelector(targetSel);
+    if (!container) return;
 
-    function applyFilter() {
+    const items = Array.from(container.querySelectorAll(itemSel));
+    const emptyEl = emptySel ? document.querySelector(emptySel) : null;
+
+    const norm = s => (s || '').toLowerCase()
+        .normalize('NFD')       // trennt Umlaute, Akzente
+        .replace(/[\u0300-\u036f]/g, ''); // entfernt diakritische Zeichen
+
+    function apply() {
         const q = norm(input.value.trim());
         let visible = 0;
 
-        items.forEach(li => {
-            const text = norm(li.textContent);
+        items.forEach(el => {
+            const text = norm(el.textContent);
             const show = !q || text.includes(q);
-            li.style.display = show ? '' : 'none';
+            // Unterschied: für TR brauchen wir "table-row", für LI reicht ""
+            const isRow = el.tagName === 'TR';
+            el.style.display = show ? (isRow ? 'table-row' : '') : 'none';
             if (show) visible++;
         });
 
-        if (emptyEl) emptyEl.hidden = visible > 0;
+        if (emptyEl) emptyEl.style.display = visible ? 'none' : 'block';
     }
 
-    input.addEventListener('input', applyFilter);
-
-    // ESC leert das Feld
+    input.addEventListener('input', apply);
     input.addEventListener('keydown', e => {
-        if (e.key === 'Escape') {
-            input.value = '';
-            applyFilter();
-        }
+        if (e.key === 'Escape') { input.value = ''; apply(); }
     });
 
-    // Direkt initial prüfen
-    applyFilter();
-});
+    apply();
+}

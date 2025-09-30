@@ -34,7 +34,9 @@
         <!-- Suche -->
         <div class="searchbar">
             <label for="searchbar" class="sr-only">Formular suchen</label>
-            <input type="search" id="searchbar" placeholder="Formular suchen…" autocomplete="off">
+            <input type="search" id="searchbar" data-filter-target="#list" data-filter-item="li"
+                data-filter-empty=".empty" placeholder="Formular suchen…" autocomplete="off">
+
         </div>
 
         <!-- Liste bleibt <ul>, wird aber als Grid gestylt -->
@@ -47,6 +49,9 @@
 
         </ul>
 
+        <div class="empty">Keine Formulare gefunden.</div>
+
+
         <!-- leerer Zustand -->
         <div class="empty" aria-live="polite" th:attr="hidden=${!#lists.isEmpty(items)}">
             Keine Formulare gefunden.
@@ -54,9 +59,9 @@
 
 
     </div>
-    <script th:src="@{/js/search.js}"></script>
+    <script th:src="@{/js/search.js}" defer></script>
     <!-- Fallback für lokales Öffnen -->
-    <script th:if="${false}" src="../static/javascript/search.js"></script>
+    <script th:if="${false}" src="../static/javascript/search.js" defer></script>
 </body>
 
 </html>

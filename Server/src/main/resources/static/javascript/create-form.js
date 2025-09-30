@@ -26,7 +26,7 @@ function addRow(e) {
                 <select name="datatype" id="datatype${index}">
                     <option value="" selected disabled style="font-style: italic;">Datentyp auswählen</option>
                     <option value="STRING">Text</option>
-                    <option value="INT">Ganzzahl</option>
+                    <option value="INTEGER">Ganzzahl</option>
                     <option value="DOUBLE">Kommazahl</option>
                     <option value="DATE">Datum</option>
             </td>
@@ -76,6 +76,8 @@ function openPopup(index) {
     // open the popup
     const popup = document.getElementById("popup")
     popup.classList.add("active")
+    const back = document.getElementById("back")
+    back.classList.add("active")
 
     // set comparison type options
     const comparisonType = document.getElementById("comparison-type")
@@ -86,7 +88,7 @@ function openPopup(index) {
                 <option value="CONTAINS">Enthält</option>
                 <option value="CONTAINSNOT">Enthält nicht</option>`
             break;
-        case "INT":
+        case "INTEGER":
         case "DOUBLE":
             comparisonType.innerHTML += `
                 <option value="GREATER">Größer</option>
@@ -105,12 +107,12 @@ function openPopup(index) {
         case "DATE":
             comparisonValueInput.innerHTML = `<input type="date" id="comparison-value">`
             break;
-        case "INT":
+        case "INTEGER":
         case "DOUBLE":
-            comparisonValueInput.innerHTML = `<input tpye="text" pattern="\\d*" inputmode="numeric" id="comparison-value">`
+            comparisonValueInput.innerHTML = `<input type="text" pattern="\\d*" inputmode="numeric" id="comparison-value">`
             break;
         case "STRING":
-            comparisonValueInput.innerHTML = `<input tpye="text" id="comparison-value">`
+            comparisonValueInput.innerHTML = `<input type="text" id="comparison-value">`
     }
 }
 
@@ -118,6 +120,8 @@ function openPopup(index) {
 function closePopup() {
     const popup = document.getElementById("popup")
     popup.classList.remove("active")
+    const back = document.getElementById("back")
+    back.classList.remove("active")
 }
 document.getElementById("close-popup").addEventListener("click", closePopup)
 
@@ -125,27 +129,27 @@ document.getElementById("close-popup").addEventListener("click", closePopup)
 // save trigger from popup
 document.getElementById("save-trigger").addEventListener("click", (e) => {
     // get all the values
-    const comparisonType = document.getElementById("comparison-type").value
-    const comparisonValue = document.getElementById("comparison-value").value
+    const conditiontype = document.getElementById("comparison-type").value
+    const rightCondition = document.getElementById("comparison-value").value
     const action = document.getElementById("action-type").value
 
     // check if all inputs are correct
-    if (comparisonType == "") return alert("Fehlerhaft ausgefüllt: Bitte wählen Sie eine Vergleichsart aus")
-    if (comparisonValue == "") return alert("Fehlerhaft ausgefüllt: Bitte wählen Sie einen Vergleichswert aus")
+    if (conditiontype == "") return alert("Fehlerhaft ausgefüllt: Bitte wählen Sie eine Vergleichsart aus")
+    if (rightCondition == "") return alert("Fehlerhaft ausgefüllt: Bitte wählen Sie einen Vergleichswert aus")
     // TODO: check for correct datatype
 
     // add to trigger list
     const trigger = {
-        comparisonType,
-        comparisonValue,
-        action
+        conditiontype: conditiontype,
+        rightCondition: rightCondition,
+        action: action
     }
-    triggers[index].push(trigger)
+    triggers[currentIndexForPopup].push(trigger)
 
     // show trigger in Table
     const triggerListElement = document.getElementById(`trigger-list${currentIndexForPopup}`)
     triggerListElement.insertAdjacentHTML("beforeend",
-        `<div>Wenn Feld ${comparisonType} als ${comparisonValue}, dann ${action}</div>`
+        `<div>Wenn Feld ${conditiontype} als ${rightCondition}, dann ${action}</div>`
     )
 
     closePopup()
@@ -161,7 +165,7 @@ function submitForm() {
         // collect all values
         const nameField = document.getElementById(`name${i}`).value
         const dataType = document.getElementById(`datatype${i}`).value
-        const required = document.getElementById(`required${i}`).value
+        const required = document.getElementById(`required${i}`).checked
 
         // check if all values have been specified
         if (nameField == "") return alert("Bitte füllen Sie alle Namensfelder aus")
@@ -170,9 +174,9 @@ function submitForm() {
 
         const attribute = {
             "name": nameField,
-            "dataType": dataType,
+            "attributeType": dataType,
             "required": required,
-            "trigger": triggers[i]
+            "trigger": triggers[i] || []
         }
 
         attributes.push(attribute)
@@ -184,6 +188,7 @@ function submitForm() {
     // build the final object
     const formObject = {
         "name": formName,
+        "description": "Testeintrag",
         "attributes": attributes
     }
 
@@ -191,8 +196,11 @@ function submitForm() {
 
     // send POST request
     fetch("/admin/meldeformulare/new", {
-        method: "POST",
-        body: JSON.stringify(formObject)
-    }).then(res => alert(res))
+         method: "POST",
+         headers: { "Content-Type": "application/json" },
+         body: JSON.stringify(formObject),
+         credentials: "same-origin"   // <---- wichtig!
+        })
+    .then(res => console.log(res))
 }
 document.getElementById("submit").addEventListener("click", submitForm)
