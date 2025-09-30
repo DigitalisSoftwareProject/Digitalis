@@ -3,16 +3,18 @@ package de.sopro.service;
 import de.sopro.model.Trigger;
 import de.sopro.model.Attribute;
 import de.sopro.model.Conditiontype; // Enum
+import de.sopro.model.Form;
+import de.sopro.repository.AttributeRepository;
+import de.sopro.repository.FormRepository;
 // import de.sopro.repository.TriggerRepository;
 import de.sopro.repository.TriggerRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 
-import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 
 @Service //
 /* Trigger-Check for Form. A Trigger is set off, if a condition is met. */
@@ -20,27 +22,51 @@ import java.util.Objects;
 public class TriggerService {
 
   @Autowired
+  private AttributeRepository attributeRepository;
+
+  @Autowired
   private TriggerRepository triggerRepository;
+
+  @Autowired
+  private FormRepository formRepository;
 
   // At least one Trigger needs to be set off.
   // dataObject Map = Key is attributeName and Value
-  public Boolean checkTrigger(Long formID, Map<String, Object> dataObject) {
-    if (formID == null || dataObject == null) {
+  public Boolean checkTrigger(Long formId, Map<String, Object> dataObject) {
+    if (formId == null || dataObject == null) {
       return false;
     }
-    // get(in list) all trigger for this form.
-    /*
-    List<Trigger> triggers = triggerRepository.findByAttribute_Form_FormId(formID);
 
-    // go through every Trigger and check if they are set off
+    // get all Trigger from this form
+    List<Trigger> triggers = getAllTriggersForForm(formId);
+    // is one of those active
     for (Trigger trigger : triggers) {
       if (isTriggerActive(trigger, dataObject)) {
-        return true; // if at least one trigger is set off, return true
+        return true; // yes, one of those triggers is active
       }
     }
+    return false; // no trigger active
+  }
 
-     */
-    return false; // no trigger was set off
+  // get(in list) all trigger for this form.
+  // with an indirection: Form - Attribute - Trigger
+  public List<Trigger> getAllTriggersForForm(Long formId) {
+    // get form object with the formId
+    Form form = formRepository.findById(formId).orElse(null);
+    // there is no form with this id, return an emptyList
+    if (form == null) {
+      return new ArrayList<>();
+    }
+
+    List<Attribute> attributes = attributeRepository.findByForm(form);
+    // get all trigger for this attribute
+    // with an indirection: Form-Attribute-Trigger
+    List<Trigger> allTriggers = new ArrayList<>();
+    for (Attribute attribute : attributes) {
+      List<Trigger> triggers = triggerRepository.findByAttribute(attribute);
+      allTriggers.addAll(triggers);// add them to list
+    }
+    return allTriggers;
   }
 
   // checks if just one trigger is set off
