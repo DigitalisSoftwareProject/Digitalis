@@ -24,7 +24,6 @@ class DataObjectDetailViewModel(
     savedStateHandle: SavedStateHandle,
     //übergabe des Repos
     private val dataObjectRepository: DataObjectRepository,
-    //private val dataObjectRepository: FakeDataObjectRepository,
     private val tokenManager: TokenManager
 ) : ViewModel() {
 

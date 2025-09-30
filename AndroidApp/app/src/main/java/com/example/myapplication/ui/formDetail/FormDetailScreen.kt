@@ -1,5 +1,6 @@
 package com.example.myapplication.ui.formDetail
 
+import android.R.attr.enabled
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -10,48 +11,66 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.example.myapplication.model.Attribute
+import com.example.myapplication.model.AttributeType
 import com.example.myapplication.model.Form
-import com.example.myapplication.model.ValueType
 import com.example.myapplication.network.api.FormService
+import com.example.myapplication.ui.openDataObjects.DataObjectDetailViewModel
 import kotlinx.coroutines.launch
+import kotlin.collections.find
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FormDetailScreen(
     navController: NavHostController,
-    formService: FormService,
-    formId: Long
+    modifier: Modifier = Modifier,
+    formName: String,
+    navigateBack: () -> Unit,
+    vm: FormDetailViewModel = viewModel(factory = FormDetailViewModel.createFactory(formName))
 ) {
-    var form by remember { mutableStateOf<Form?>(null) }
-    var isLoading by remember { mutableStateOf(true) }
+    val uiState by if (LocalInspectionMode.current) {
+        vm.uiState.collectAsState()
+    } else {
+        vm.uiState.collectAsStateWithLifecycle()
+    }
+
+    val form = uiState.forms.find {it.name == formName}
+    val scope = rememberCoroutineScope()
+    val isLoading = form == null && uiState.forms.isEmpty()
+
+    val isSaving by vm.isSaving.collectAsStateWithLifecycle()
+    val saveSuccess by vm.saveSuccess.collectAsStateWithLifecycle()
+    val saveError by vm.saveError.collectAsStateWithLifecycle()
+
+    // State for attribute values
     var attributeValues by remember { mutableStateOf<Map<String, String>>(emptyMap()) }
 
-    val scope = rememberCoroutineScope()
+    // Handle save success
+    LaunchedEffect(saveSuccess) {
+        if (saveSuccess) {
+            navController.popBackStack()
+            vm.resetSaveState()
+        }
+    }
 
-    // Lade das Formular
-    LaunchedEffect(formId) {
-        isLoading = true
-        try {
-            form = formService.getFormById(formId)
-            // Initialisiere leere Werte für alle Attribute
-            form?.let { f ->
-                attributeValues = f.attributeList.associate { it.name to "" }
-            }
-        } catch (e: Exception) {
-            // Fehlerbehandlung
-        } finally {
-            isLoading = false
+    val snackbarHostState = remember { SnackbarHostState() }
+    LaunchedEffect(saveError) {
+        saveError?.let {
+            snackbarHostState.showSnackbar(it)
+            vm.resetSaveState()
         }
     }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(form?.formName ?: "Formular") },
+                title = { Text(form?.name ?: "Formular") },
                 navigationIcon = {
                     IconButton(onClick = { navController.popBackStack() }) {
                         Icon(Icons.Default.ArrowBack, "Zurück")
@@ -60,13 +79,19 @@ fun FormDetailScreen(
                 actions = {
                     IconButton(
                         onClick = {
-                            // Hier kannst du die Daten speichern
-                            scope.launch {
-                                // TODO: Speichere attributeValues
-                            }
-                        }
+                            // Daten Speichern
+                            vm.saveFormData(attributeValues)
+                        },
+                        enabled = !isSaving
                     ) {
-                        Icon(Icons.Default.Check, "Speichern")
+                        if (isSaving) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(24.dp),
+                                strokeWidth = 2.dp
+                            )
+                        } else {
+                            Icon(Icons.Default.Check, "Speichern")
+                        }
                     }
                 }
             )
@@ -83,6 +108,8 @@ fun FormDetailScreen(
             }
         } else {
             form?.let { currentForm ->
+
+                val attributes = currentForm.attributeList ?: emptyList()
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
@@ -117,13 +144,10 @@ fun FormDetailScreen(
                     // Speichern Button
                     Button(
                         onClick = {
-                            scope.launch {
-                                // TODO: Speichere die Daten
-                                // Zeige Erfolg und navigiere zurück
-                                navController.popBackStack()
-                            }
+                            vm.saveFormData(attributeValues)
                         },
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        enabled = !isSaving
                     ) {
                         Text("Formular absenden")
                     }
@@ -170,7 +194,7 @@ fun AttributeInputField(
 
         // Unterschiedliche Eingabefelder je nach ValueType
         when (attribute.type) {
-            is ValueType.StringValue -> {
+            AttributeType.STRING -> {
                 OutlinedTextField(
                     value = value,
                     onValueChange = onValueChange,
@@ -183,7 +207,7 @@ fun AttributeInputField(
                     }
                 )
             }
-            is ValueType.IntValue -> {
+            AttributeType.INTEGER -> {
                 OutlinedTextField(
                     value = value,
                     onValueChange = { newValue ->
@@ -201,7 +225,7 @@ fun AttributeInputField(
                     }
                 )
             }
-            is ValueType.DoubleValue -> {
+            AttributeType.DOUBLE -> {
                 OutlinedTextField(
                     value = value,
                     onValueChange = { newValue ->
@@ -219,13 +243,12 @@ fun AttributeInputField(
                     }
                 )
             }
-            else -> {
-                // Fallback für andere ValueTypes
+            AttributeType.DATE -> {
                 OutlinedTextField(
                     value = value,
                     onValueChange = onValueChange,
                     modifier = Modifier.fillMaxWidth(),
-                    placeholder = { Text("${attribute.name} eingeben") },
+                    placeholder = { Text("yyyy-mm-dd") },
                     supportingText = {
                         if (attribute.required) {
                             Text("Pflichtfeld")

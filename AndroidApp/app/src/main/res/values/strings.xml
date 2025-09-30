@@ -6,8 +6,10 @@
     <string name="formFillout_title">Form Fillout</string>
     <string name="loginRegistration_title">Login Seite</string>
     <string name="dataObjectDetail_title">Objekt Detail Seite</string>
+    <string name="formObjectDetail_title">Form Detail Seite</string>
     <string name="dataObjects_overview_title">Alle Freigegebenen DatenObjecte</string>
     <string name="dataObjects_empty_message">Aktuell gibt es keine DatenObjekte</string>
     <string name="dataObject_empty_message">Dieses DatenObjekt besitzt noch keine Werte</string>
     <string name="registration_title">Registrierungs Screen</string>
+    <string name="revision_title">Revison anlegen</string>
 </resources>

@@ -4,8 +4,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class Trigger (
-    val triggerId: Long,
+    val triggerID: Long,
     val conditiontype: Conditiontype,
     val rightCondition: String,
-    val action : String
+    val action : Action
 )

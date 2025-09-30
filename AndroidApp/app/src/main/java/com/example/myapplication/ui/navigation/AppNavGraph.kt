@@ -16,6 +16,7 @@ import androidx.navigation.navigation
 
 //Die Seiten auf die navigiert wird
 import com.example.myapplication.R
+import com.example.myapplication.ui.formDetail.FormDetailScreen
 import com.example.myapplication.ui.formFillout.FormFilloutScreen
 import com.example.myapplication.ui.home.HomeScreen
 import com.example.myapplication.ui.loginRegistration.LoginScreen
@@ -25,6 +26,7 @@ import com.example.myapplication.ui.loginRegistration.RegistrationViewModel
 import com.example.myapplication.ui.openDataObjects.DataObjectDetailScreen
 import com.example.myapplication.ui.openDataObjects.ShowDataObjectsScreen
 import com.example.myapplication.ui.openDataObjects.ShowMyDataObjectsScreen
+import com.example.myapplication.ui.revision.RevisionScreen
 
 
 @Composable
@@ -107,6 +109,42 @@ fun AppNavHost (
                 )
             }
         }
+
+        //navigation für eine Revision
+        navigation(
+            route = RootGraph.Revision.route,
+            startDestination = RootGraph.Revision.startingDestination.route
+        ) {
+            composable(
+                route = AppDestination.RevisionDestination.route,
+                arguments = AppDestination.RevisionDestination.arguments
+            ) { backStackEntry ->
+                val oldDataObjectId = backStackEntry.arguments?.getLong(RouteArgs2.OLD_DATAOBJECT_ID) ?: 0
+                RevisionScreen(
+                    navController = navController,
+                    oldDataObjectId = oldDataObjectId,
+                    navigateBack = { navController.popBackStack() }
+                )
+            }
+        }
+
+        //eine navigatin für ein Form
+        navigation(
+            route = RootGraph.FormDetail.route,
+            startDestination = RootGraph.FormDetail.startingDestination.route
+        ) {
+            composable(
+                route = AppDestination.FormDetailDestination.route,
+                arguments = AppDestination.FormDetailDestination.arguments
+            ) { backStackEntry ->
+                val fromName = backStackEntry.arguments?.getString(RouteArgs1.FORM_NAME) ?: ""
+                FormDetailScreen(
+                    navController = navController,
+                    formName = fromName,
+                    navigateBack = { navController.popBackStack() }
+                )
+            }
+        }
     }
 }
 
@@ -122,6 +160,8 @@ sealed class RootGraph(
     data object FormFillout : RootGraph("formFillout_graph", AppDestination.FormFilloutDestination)
     data object Login : RootGraph("login_graph", AppDestination.LoginDestination)
     data object DataObjectDetail : RootGraph("dataObjectDetail_graph", AppDestination.ShowDataObjectsDestination)
+    data object Revision : RootGraph("Revision_graph", AppDestination.ShowMyDataObjectsDestination)
+    data object FormDetail : RootGraph("formDetail_graph", AppDestination.FormFilloutDestination)
 
     data object Registration : RootGraph("registration_graph", AppDestination.RegistrationDestination)
 }
@@ -129,6 +169,8 @@ sealed class RootGraph(
 
 //TODO Anpassen
 object RouteArgs {const val DATAOBJECT_ID = "dataObjectId"}
+object RouteArgs1 {const val FORM_NAME = "formName"}
+object RouteArgs2 {const val OLD_DATAOBJECT_ID = "dataObjectId"}
 
 //
 
@@ -156,6 +198,28 @@ sealed class AppDestination(
     ) {
         const val ARG_ID = "dataObjectId"
         fun createRoute(id: Long) = "dataObject/$id"
+    }
+
+    data object RevisionDestination : AppDestination(
+        route = "dataObject/{${RouteArgs2.OLD_DATAOBJECT_ID}}",
+        titleRes = R.string.revision_title,
+        arguments = listOf(
+            navArgument(RouteArgs2.OLD_DATAOBJECT_ID) { type = NavType.LongType }
+        )
+    ) {
+        const val ARG_ID = "oldDataObjectId"
+        fun createRoute(id: Long) = "oldataObject/$id"
+    }
+
+    data object FormDetailDestination : AppDestination(
+        route = "form/{${RouteArgs1.FORM_NAME}}",
+        titleRes = R.string.formObjectDetail_title,
+        arguments = listOf(
+            navArgument(RouteArgs1.FORM_NAME) { type = NavType.StringType }
+        )
+    ) {
+        const val ARG_ID = "formName"
+        fun createRoute(name: String) = "form/$name"
     }
 }
 

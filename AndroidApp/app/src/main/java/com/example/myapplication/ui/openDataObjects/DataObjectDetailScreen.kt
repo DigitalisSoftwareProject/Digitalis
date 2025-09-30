@@ -32,6 +32,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.myapplication.R
 import com.example.myapplication.model.DataObject
 import com.example.myapplication.model.DataObjectAttribute
+import com.example.myapplication.ui.navigation.AppDestination
+import com.example.myapplication.ui.navigation.navigateTopLevel
 
 @Composable
 fun DataObjectDetailScreen(
@@ -53,6 +55,7 @@ fun DataObjectDetailScreen(
     //check if the Object Exists
     if (dataObject != null) {
         DataObjectDetailContent(
+            navController = navController,
             dataObject = dataObject,
             navigateBack = navigateBack,
             username = vm.getCurrentUsername(),
@@ -76,6 +79,7 @@ fun DataObjectDetailScreen(
 
 @Composable
 private fun DataObjectDetailContent(
+    navController: NavHostController,
     dataObject: DataObject,
     username: String,
     navigateBack: () -> Unit,
@@ -139,7 +143,10 @@ private fun DataObjectDetailContent(
         //Edit Button if Its your DataObject
         if(dataObject.user?.username ?: "noUser" == username) {
             Button(
-                onClick = {/* TODO Handle edit button click */},
+                onClick = {
+                    val route = AppDestination.RevisionDestination.createRoute(dataObject.objectID)
+                    navController.navigateTopLevel(route)
+                },
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             ) {
                 Text("Edit")

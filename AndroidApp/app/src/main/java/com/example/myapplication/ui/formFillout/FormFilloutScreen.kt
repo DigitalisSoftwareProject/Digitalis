@@ -12,28 +12,41 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import com.example.myapplication.model.Form
+import com.example.myapplication.ui.formFillout.FormFilloutViewModel.FormFilloutViewModel
+import com.example.myapplication.ui.navigation.AppDestination
+import com.example.myapplication.ui.openDataObjects.ShowDataObjectsViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FormFilloutScreen(
     navController: NavHostController,
-    nameViewModel: FormFilloutViewModel = viewModel()
+    modifier: Modifier = Modifier,
+    vm: FormFilloutViewModel = viewModel(factory = FormFilloutViewModel.Factory)
 ) {
-    val names by nameViewModel.names.collectAsState()
+    val uiState by if (LocalInspectionMode.current) {
+        vm.uiState.collectAsState()
+    } else {
+        vm.uiState.collectAsStateWithLifecycle()
+    }
+
+    val forms = uiState.forms
     var showSearchDialog by remember { mutableStateOf(false) }
     var searchText by remember { mutableStateOf("") }
 
-    // Gefilterte Namen basierend auf Suchtext
-    val filteredNames = remember(names, searchText) {
+    // Gefilterte Forms basierend auf Suchtext
+    val filteredForms = remember(forms, searchText) {
         if (searchText.isBlank()) {
-            names
+            forms
         } else {
-            names.filter { name ->
-                name.contains(searchText, ignoreCase = true)
+            forms.filter { form ->
+                form.name.contains(searchText, ignoreCase = true)
             }
         }
     }
@@ -79,15 +92,7 @@ fun FormFilloutScreen(
                 IconButton(onClick = { showSearchDialog = true }) {
                     Icon(
                         imageVector = Icons.Default.Search,
-                        contentDescription = "Namen suchen"
-                    )
-                }
-
-                // Refresh Button
-                IconButton(onClick = { nameViewModel.refreshNames() }) {
-                    Icon(
-                        imageVector = Icons.Default.Refresh,
-                        contentDescription = "Namen aktualisieren"
+                        contentDescription = "Form suchen"
                     )
                 }
             }
@@ -95,8 +100,8 @@ fun FormFilloutScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Namen Liste
-        if (filteredNames.isEmpty()) {
+        // Form Liste
+        if (filteredForms.isEmpty()) {
             // Empty State
             Box(
                 modifier = Modifier.fillMaxSize(),
@@ -105,9 +110,9 @@ fun FormFilloutScreen(
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
                         text = if (searchText.isNotBlank()) {
-                            "Keine Namen gefunden für \"$searchText\""
+                            "Keine Forms gefunden für \"$searchText\""
                         } else {
-                            "Keine Namen verfügbar"
+                            "Keine Forms verfügbar"
                         },
                         style = MaterialTheme.typography.bodyLarge
                     )
@@ -116,10 +121,6 @@ fun FormFilloutScreen(
                         Button(onClick = { searchText = "" }) {
                             Text("Suche zurücksetzen")
                         }
-                    } else {
-                        Button(onClick = { nameViewModel.refreshNames() }) {
-                            Text("Laden")
-                        }
                     }
                 }
             }
@@ -127,13 +128,11 @@ fun FormFilloutScreen(
             LazyColumn(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                items(filteredNames) { name ->
-                    NameCard(
-                        name = name,
-                        onNameClick = { selectedName ->
-                            nameViewModel.selectName(selectedName)
-                            // Hier kannst du zu einer anderen Seite navigieren
-                            // navController.navigate("detail/$selectedName")
+                items(filteredForms) { form ->
+                    FormCard(
+                        form = form,
+                        onFormClick = { clickedForm ->
+                            navController.navigate(AppDestination.FormDetailDestination.createRoute(clickedForm.name))
                         }
                     )
                 }
@@ -196,15 +195,15 @@ fun FormFilloutScreen(
 }
 
 @Composable
-fun NameCard(
-    name: String,
-    onNameClick: (String) -> Unit
+fun FormCard(
+    form: Form,
+    onFormClick: (Form) -> Unit
 ) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 4.dp),
-        onClick = { onNameClick(name) },
+        onClick = { onFormClick(form) },
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Row(
@@ -216,7 +215,7 @@ fun NameCard(
         ) {
             Column {
                 Text(
-                    text = name,
+                    text = form.name,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Medium
                 )

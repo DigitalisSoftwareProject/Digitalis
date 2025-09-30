@@ -2,6 +2,8 @@ package com.example.myapplication.network.api
 
 import com.example.myapplication.model.DataObject
 import com.example.myapplication.model.Form
+import com.example.myapplication.model.SendDataObject
+import retrofit2.Response
 import retrofit2.http.Body
 import retrofit2.http.GET
 import retrofit2.http.POST
@@ -24,10 +26,13 @@ interface DataObjectService {
     suspend fun getMyDataObjects(): List<DataObject>
 
     //neues Objekt anmelden
-    @POST("api/user/meldeformulare/{formName}")
-    suspend fun createDataObject(@Path("formName")@Body dataObject: DataObject): DataObject
+    @POST("api/user/meldeformulare/{formName}/{userName}")
+    suspend fun createDataObject(
+        @Path("formName") formName: String,
+        @Path("userName") userName: String,
+        @Body dataObject: SendDataObject): Response<Unit>
 
     //Revisionanlegen
     @PUT("api/user/objekt/revision/{oldId}")
-    suspend fun updateDataObject(@Path("oldId") oldId: Long, @Body dataObject: DataObject): DataObject
+    suspend fun updateDataObject(@Path("oldId") oldId: Long, @Body dataObject: SendDataObject): Response<Unit>
 }

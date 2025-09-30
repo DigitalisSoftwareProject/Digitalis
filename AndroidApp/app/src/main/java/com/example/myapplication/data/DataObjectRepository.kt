@@ -6,11 +6,14 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import com.example.myapplication.network.api.DataObjectService
 import com.example.myapplication.model.DataObject
+import com.example.myapplication.model.SendDataObject
 
 interface DataObjectRepository {
     fun getAllDataObjects(): Flow<List<DataObject>>
     fun getDataObjectById(id: Long): Flow<DataObject?>
     fun getMyDataObjects(): Flow<List<DataObject>>
+    suspend fun createDataObject(formName: String, userName: String, dataObject: SendDataObject)
+    suspend fun updateDataObject(oldId: Long, dataObject: SendDataObject)
 }
 
 // Repository that gets data directly from API
@@ -55,10 +58,40 @@ class DefaultDataObjectRepository(
             emit(emptyList())
         }
     }
+
+    override suspend fun createDataObject(formName: String, userName: String, dataObject: SendDataObject) {
+        try {
+            Log.d(TAG, "Creating new data object for form: $formName")
+            dataObjectService.createDataObject(formName, userName, dataObject)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error creating data object: ${e.message}", e)
+            throw e
+        }
+    }
+
+    override suspend fun updateDataObject(oldId: Long, dataObject: SendDataObject) {
+        try {
+            Log.d(TAG, "Creating revision for data object with id: $oldId")
+            dataObjectService.updateDataObject(oldId, dataObject)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error creating revision: ${e.message}", e)
+            throw e
+        }
+    }
 }
 
 class EmptyDataObjectRepository : DataObjectRepository {
     override fun getAllDataObjects() = flowOf(emptyList<DataObject>())
     override fun getDataObjectById(id: Long) = flowOf(null)
     override fun getMyDataObjects() = flowOf(emptyList<DataObject>())
+    override suspend fun createDataObject(
+        formName: String,
+        userName: String,
+        dataObject: SendDataObject
+    ) {
+        TODO("Not yet implemented")
+    }
+    override suspend fun updateDataObject(oldId: Long, dataObject: SendDataObject) {
+        throw NotImplementedError("Empty repository")
+    }
 }

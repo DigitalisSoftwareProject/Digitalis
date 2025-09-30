@@ -5,12 +5,12 @@ import kotlinx.serialization.Serializable
 @Serializable
 enum class AttributeType {
     STRING,
-    INT,
+    INTEGER,
     DOUBLE,
     DATE
 }
 
 fun String.toAttributeType() = AttributeType.STRING
-fun Int.toAttributeType() = AttributeType.INT
+fun Int.toAttributeType() = AttributeType.INTEGER
 fun Double.toAttributeType() = AttributeType.DOUBLE
 fun java.util.Date.toAttributeType() = AttributeType.DATE
