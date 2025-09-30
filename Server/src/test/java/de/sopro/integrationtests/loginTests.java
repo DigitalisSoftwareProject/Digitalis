@@ -31,6 +31,14 @@ public class loginTests {
     }
 
     @Test
+    public void invalidUserLogin() throws Exception {
+        mockMvc.perform(MockMvcRequestBuilders.post("/login")
+                .param("username", "user").param("password", "WRONGpassword").with(csrf()))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login?error"));
+    }
+
+    @Test
     public void register() throws Exception {
 
     }
