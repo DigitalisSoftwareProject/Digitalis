@@ -167,7 +167,7 @@ public ResponseEntity<Map<String, Object>> registerUser(@RequestBody RegisterReq
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(errorResponse);
     }
 }
-
+    // Returns object by passing the ID
     @GetMapping("/api/user/objekte/{objektID}")
     public ResponseEntity<String> specificObject(@PathVariable Long objektID) throws Exception{
         try {
