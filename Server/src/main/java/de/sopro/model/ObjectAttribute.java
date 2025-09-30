@@ -48,6 +48,7 @@ public class ObjectAttribute {
 
     // eine Referenz (in Form einer ID) auf ein bereits gespeichertes DataObject
     // (die ID die wir benutzen gehört diesem Object)
+    // Attribut rückseite fehlt
     @Column(name = "refernceObjectID")
     @ManyToOne
     @JacksonXmlProperty(localName = "referenceObjectID")
