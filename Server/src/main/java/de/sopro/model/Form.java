@@ -1,5 +1,6 @@
 package de.sopro.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 
@@ -9,6 +10,7 @@ import java.util.List;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import de.sopro.model.Form;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 
 import lombok.Getter;
@@ -28,7 +30,7 @@ public class Form {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     @JacksonXmlProperty(isAttribute = true, localName = "id") // attribut is better for id's.
-    private Long FormId;
+    private Long formId;
 
     @NotBlank
     @JacksonXmlProperty(localName = "name") // tag for content data, more flexible
@@ -58,7 +60,8 @@ public class Form {
     @OneToMany(mappedBy = "form")
     @JacksonXmlElementWrapper(localName = "dataObjects") // DataObject-List-Wrapper
     @JacksonXmlProperty(localName = "dataObjects")
-    @JsonManagedReference("form-dataObject") // to avoid cycle error: @JsonBackReference in DataObject
+    //@JsonManagedReference("form-dataObject") // to avoid cycle error: @JsonBackReference in DataObject
+    @JsonIgnore
     private List<DataObject> dataObject = new ArrayList<>();
 
     public Form() {
@@ -86,7 +89,7 @@ public class Form {
     }
 
     public Long getFormId() {
-        return FormId;
+        return formId;
     }
 
     public Form(String description, String name) {
