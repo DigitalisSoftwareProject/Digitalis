@@ -125,7 +125,6 @@
 
 .Button:hover {
     background: #1458CC;
-    /* dunkleres Blau beim Hover */
     transform: scale(1.02);
 }
 
@@ -159,26 +158,19 @@
 
 #removeBtn {
     display: inline-flex !important;
-    /* schrumpft auf Inhalt */
     align-items: center;
     justify-content: center;
     margin: 12px auto 0 !important;
-    /* zentriert horizontal */
     width: auto !important;
-    /* überschreibt evtl. width:100% */
     padding: 10px 18px;
     border-radius: 12px;
 }
 
 #removeBtn {
     display: block;
-    /* nimmt ganze Zeile ein → zentrierbar */
     margin: 12px auto 0;
-    /* auto = zentriert, 12px Abstand nach oben */
     max-width: 520px;
-    /* gleiche max-Breite wie Import-Button */
     width: 100%;
-    /* streckt sich, passt sich an */
 
 }
 

@@ -1,10 +1,10 @@
 //XML-Erkennung + Fehlermeldung
 const XML_MIMES = new Set(['application/xml', 'text/xml']);
-const statusEl = document.getElementById('statusMsg'); // falls vorhanden (optional)
+const statusEl = document.getElementById('dropError');
 
 function looksLikeXml(file) {
     const nameOk = /\.xml$/i.test(file.name || '');
-    const typeOk = XML_MIMES.has(file.type) || file.type === ''; // manche Browser liefern ''
+    const typeOk = XML_MIMES.has(file.type) || file.type === '';
     return nameOk && typeOk;
 }
 
