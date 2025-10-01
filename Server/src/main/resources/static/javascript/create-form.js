@@ -29,6 +29,7 @@ function addRow(e) {
                     <option value="INTEGER">Ganzzahl</option>
                     <option value="DOUBLE">Kommazahl</option>
                     <option value="DATE">Datum</option>
+                    <option value="REFERENCE">Referenz</option>
             </td>
 
             <td>
