@@ -1,32 +1,29 @@
 /* Layout */
+
 .toolbar {
     position: sticky;
     top: 0;
     z-index: 100;
     background: #334155;
     padding: 10px 20px;
-}
-
-.toolbar,
-.toolbar>.toolbar-left,
-.toolbar>.toolbar-center,
-.toolbar>.toolbar-right {
     display: flex;
+    justify-content: space-between;
     align-items: center;
 }
 
-/* Links*/
+/* Links: Logo */
 .toolbar-left .logo {
     height: 40px;
 }
 
-/* Mitte */
-.toolbar-center {
-    flex: 1;
-    justify-content: center;
+/* Rechts: Icons */
+.toolbar-right {
+    display: flex;
+    gap: 16px;
+    align-items: center;
 }
 
-.nav {
+/* .nav {
     display: flex;
     gap: 40px;
 }
@@ -49,14 +46,7 @@
 .nav-link.is-active {
     color: #63a8ed;
     font-weight: 600;
-}
-
-/* Rechts */
-.toolbar-right {
-    gap: 16px;
-    display: flex;
-    align-items: center;
-}
+} */
 
 .icon-link {
     display: inline-flex;
