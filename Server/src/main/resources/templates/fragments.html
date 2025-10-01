@@ -1,4 +1,5 @@
-<header class="toolbar" xmlns:th="http://www.thymeleaf.org" th:fragment="toolbar(items, activeHref='', showIcons=true)">
+<header class="toolbar" xmlns:th="http://www.thymeleaf.org" th:fragment="toolbar(items, activeHref, showIcons)"
+    th:with="activeHref=${activeHref} ?: '', showIcons=${showIcons} ?: true">
     <div class="toolbar-left">
         <a th:href="@{/user/home}" href="/home" class="logo-link">
             <img th:src="@{/images/logo_white.png}" src="../static/images/logo_white.png" alt="Digitalis Logo"
