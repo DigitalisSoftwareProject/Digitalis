@@ -131,4 +131,13 @@ public class TriggerService {
       return 0; // if it is not a number
     }
   }
+
+  // for test
+  public TriggerService(AttributeRepository attributeRepository,
+      TriggerRepository triggerRepository,
+      FormRepository formRepository) {
+    this.attributeRepository = attributeRepository;
+    this.triggerRepository = triggerRepository;
+    this.formRepository = formRepository;
+  }
 }

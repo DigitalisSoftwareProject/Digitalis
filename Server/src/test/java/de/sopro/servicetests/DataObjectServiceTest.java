@@ -107,29 +107,6 @@ class DataObjectServiceTest {
 
     }
 
-    /*
-     * TEST 2
-     * 
-     * @Transactional
-     * public DataObject getReferencedObject(Long sourceObjectID, String
-     * attributeName) {
-     * 
-     * // loading Source-Object
-     * DataObject source = objectRepository.findById(sourceObjectID)
-     * .orElseThrow(() -> new IllegalArgumentException(
-     * "Datenobjekt mit ID: " + sourceObjectID + " nicht gefunden."));
-     * 
-     * // find referenceAttribute and load targetAttribute
-     * return source.getObjectAttributes().stream()
-     * .filter(a -> a.getAttributeType() == AttributeType.REFERENCE
-     * && attributeName.equals(a.getName()))
-     * .findFirst()
-     * .map(ObjectAttribute::getReferenceObjectID) // get saved ID
-     * .flatMap(objectRepository::findById) // load Object
-     * .orElse(null); // if not found = NULL
-     * }
-     */
-
     @Test
     void getReferenced_sourceNotFound() {
 
@@ -196,29 +173,6 @@ class DataObjectServiceTest {
         assertNull(result, "Wenn das Target-Objekt nicht gefunden wurde, sollte NULL zurückgegeben werden");
 
     }
-
-    // TEST 3
-    /*
-     * @Transactional
-     * public void removeReferenceAttribute(Long sourceObjectID, String
-     * attributeName) {
-     * 
-     * DataObject source = objectRepository.findById(sourceObjectID)
-     * .orElseThrow(() -> new IllegalArgumentException(
-     * "Datenobjekt mit ID: " + sourceObjectID + " nicht gefunden."));
-     * 
-     * // remove Attribute from list
-     * source.getObjectAttributes().removeIf(a -> a.getAttributeType() ==
-     * AttributeType.REFERENCE
-     * && attributeName.equals(a.getName()));
-     * 
-     * // save
-     * objectRepository.save(source);
-     * }
-     * 
-     * 
-     * }
-     */
 
     @Test
     void removeReference_removeAttribute() {
