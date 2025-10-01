@@ -15,6 +15,7 @@ document.getElementById("form").addEventListener("submit", async (e) => {
 // for the revision of an existing object
 document.getElementById("revisionForm")?.addEventListener("submit", async (e) => {
     const { finalObject, username, formName } = await getDataObject(e);
+    print(location.pathname.split("/")[3])
 
     const response = await fetch(`/api/user/objekt/revision/${location.pathname.split("/")[3]}`,
         {

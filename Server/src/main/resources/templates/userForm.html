@@ -21,8 +21,8 @@
             <h1 th:text="${title}"></h1>
             <h2>Bitte füllen Sie das Meldeformular aus</h2>
         </div>
-        <!-- <form action="" th:id="${actiontype == 'revision' ? revisionForm : form}"> -->
-        <form action="" id="form">
+        <form action="" th:id="${actionType == 'revision' ? revisionForm : form}">
+            <!-- <form action="" id="form"> -->
             <div class="form-input" th:each="item : ${items}">
                 <div th:text="${actionType}">a</div>
                 <div th:text="${item.previousValue}"></div>
