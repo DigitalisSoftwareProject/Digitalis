@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 
 interface NotificationRepository {
-    fun getAllNotificationsByName(username: String): Flow<List<Notification>>
+    fun getAllNotificationsByName(): Flow<List<Notification>>
 }
 
 
@@ -24,10 +24,10 @@ class DefaultNotificationRepository(
         private const val TAG = "DefaultNotificationRepository"
     }
 
-    override fun getAllNotificationsByName(username: String): Flow<List<Notification>> = flow {
+    override fun getAllNotificationsByName(): Flow<List<Notification>> = flow {
         try {
-            Log.d(DefaultNotificationRepository.Companion.TAG, "Fetching all Notifiactions with name: $username")
-            val notifications = NotificationService.getAllNotificationsByName(username)
+            Log.d(DefaultNotificationRepository.Companion.TAG, "Fetching all Notifiactions")
+            val notifications = NotificationService.getAllNotificationsByName()
             Log.d(DefaultNotificationRepository.Companion.TAG, "Fetched ${notifications.size} notifications.")
             emit(notifications)
         } catch (e: Exception) {
@@ -38,5 +38,5 @@ class DefaultNotificationRepository(
 }
 
 class EmptyNotificationRepository : NotificationRepository {
-    override fun getAllNotificationsByName(username: String) = flowOf(emptyList<Notification>())
+    override fun getAllNotificationsByName() = flowOf(emptyList<Notification>())
 }

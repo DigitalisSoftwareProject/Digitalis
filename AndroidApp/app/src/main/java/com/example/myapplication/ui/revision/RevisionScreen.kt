@@ -18,6 +18,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.example.myapplication.model.AttributeType
 import com.example.myapplication.model.DataObjectAttribute
+import com.example.myapplication.ui.navigation.AppDestination
+import com.example.myapplication.ui.navigation.navigateTopLevel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,7 +80,7 @@ fun RevisionScreen(
             TopAppBar(
                 title = { Text("Revision erstellen") },
                 navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
+                    IconButton(onClick = { navController.navigateTopLevel(AppDestination.ShowMyDataObjectsDestination) }) {
                         Icon(Icons.Default.ArrowBack, "Zurück")
                     }
                 },
@@ -183,7 +185,8 @@ fun RevisionScreen(
                         // Speichern Button
                         Button(
                             onClick = {
-                                vm.saveRevision(attributeValues)
+                                vm.saveRevision(attributeValues);
+                                navController.navigateTopLevel(AppDestination.ShowMyDataObjectsDestination)
                             },
                             modifier = Modifier.fillMaxWidth(),
                             enabled = !isSaving
@@ -279,6 +282,16 @@ fun RevisionAttributeInputField(
                     label = { Text(attribute.name) }
                 )
             }
+            AttributeType.REFERENCE -> {
+                OutlinedTextField(
+                    value = value,
+                    onValueChange = onValueChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text("ReferenceId") },
+                    label = { Text(attribute.name) }
+                )
+            }
         }
     }
 }
+

@@ -19,7 +19,7 @@ class HomeViewModel (
     private val username: String
 ) : ViewModel() {
     private val _isSyncing = MutableStateFlow(false)
-    private val notificationsFlow = notificationRepository.getAllNotificationsByName(username)//TODO usrename einfüge
+    private val notificationsFlow = notificationRepository.getAllNotificationsByName()
 
     val uiState: StateFlow<HomeScreenUiState> =
         combine(notificationsFlow, _isSyncing) { notifications, syncing ->

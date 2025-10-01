@@ -45,7 +45,7 @@ fun AppNavHost (
             route = RootGraph.Home.route,
             startDestination = RootGraph.Home.startingDestination.route
         ) {
-            composable(AppDestination.HomeDestination.route) {HomeScreen(navController)}
+            composable(AppDestination.HomeDestination.route) {HomeScreen(navController,  navigateBack = { navController.popBackStack() })}
         }
 
         //eine navigation für die ShowDataObjects Seite
@@ -69,7 +69,7 @@ fun AppNavHost (
             route = RootGraph.FormFillout.route,
             startDestination = RootGraph.FormFillout.startingDestination.route
         ) {
-            composable (AppDestination.FormFilloutDestination.route) { FormFilloutScreen(navController) }
+            composable (AppDestination.FormFilloutDestination.route) { FormFilloutScreen(navController, navigateBack = { navController.popBackStack()}) }
         }
 
         //eine navigation für die Login Seite

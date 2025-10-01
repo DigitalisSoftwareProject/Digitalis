@@ -7,12 +7,9 @@
     /* Slate-900 */
 }
 
-/* Kopfzeile */
+/* Kopfzeile - jetzt zentriert */
 .page-header {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 1rem;
+    text-align: center;
     margin-bottom: 18px;
 }
 
@@ -22,35 +19,6 @@
     line-height: 1.1;
 }
 
-/* Primär-Button rechts */
-.btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    padding: .6rem 1rem;
-    border-radius: .7rem;
-    font-weight: 600;
-    text-decoration: none;
-    color: #f8fafc;
-    background: var(--color-primary, #27407a);
-    transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
-}
-
-.btn-primary:hover {
-    background: var(--color-primary-hover, #1458cc);
-    transform: translateY(-1px);
-}
-
-.btn-primary:active {
-    transform: none;
-}
-
-.btn-primary .icon {
-    width: 20px;
-    height: 20px;
-    stroke: currentColor;
-    /* übernimmt Textfarbe */
-}
 
 /* Suche */
 .searchbar {
@@ -146,17 +114,4 @@
     border: 0;
     padding: 0;
     margin: -1px;
-}
-
-/* Mobile */
-@media (max-width: 520px) {
-    .page-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: .6rem;
-    }
-
-    .btn-primary {
-        align-self: flex-start;
-    }
 }
