@@ -125,12 +125,14 @@ fun HomeScreen(
                             Icon(Icons.Default.Menu, contentDescription = "Menu")
                         }
                     },
-                    action = {
+                    actions = {
                         Box {
                             BadgedBox(
                                 badge = {
-                                    if (uiState.notifications.count { notification -> !notification.read } > 0) {                                        Badge {
-                                        Text("${uiState.notifications.count { notification -> !notification.read }}")                                        }
+                                    if (uiState.notifications.count { notification -> !notification.read } > 0) {
+                                        Badge {
+                                        Text("${uiState.notifications.count { notification -> !notification.read }}")
+                                        }
                                     }
                                 }
                             ) {
@@ -454,7 +456,7 @@ fun NotificationItem(
                 }
                 Text(
                     text = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())
-                        .format(Date(notification.creationDate)),
+                        .format(Date(notification.creationDate as Long)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp)

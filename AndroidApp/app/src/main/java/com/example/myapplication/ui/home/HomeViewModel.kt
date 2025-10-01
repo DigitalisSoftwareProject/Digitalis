@@ -12,10 +12,12 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import com.example.myapplication.DigitalisApplication
 
 class HomeViewModel (
-    private val notificationRepository: NotificationRepository
-) : ViewModel {
+    private val notificationRepository: NotificationRepository,
+    private val username: String
+) : ViewModel() {
     private val _isSyncing = MutableStateFlow(false)
     private val notificationsFlow = notificationRepository.getAllNotificationsByName(username)//TODO usrename einfüge
 
@@ -36,8 +38,9 @@ class HomeViewModel (
         val Factory = viewModelFactory {
             initializer {
                 val application = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as DigitalisApplication
-                val notificationRepository = application.container.applicationRepository
-                HomeViewModel(notificationRepository)
+                val notificationRepository = application.container.notificationRepository
+                val username = "user"
+                HomeViewModel(notificationRepository, username)
             }
         }
     }
