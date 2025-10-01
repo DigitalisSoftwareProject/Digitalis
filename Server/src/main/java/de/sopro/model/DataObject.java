@@ -86,7 +86,7 @@ public class DataObject {
     private Integer revisionNo = 0; // Revisionsnummer
 
     @Column(name = "is_current")
-    private Boolean isCurrent = false; // aktuelle Version, nur 1 darf true sein pro Object
+    private Boolean isCurrent = true; // aktuelle Version, nur 1 darf true sein pro Object
 
     // DIREKTER Vorgänger
     @ManyToOne
