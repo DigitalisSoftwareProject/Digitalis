@@ -1,68 +1,45 @@
-<!DOCTYPE html>
-<html lang="de" xmlns:th="http://www.thymeleaf.org">
-
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Formulare · Digitalis</title>
-
-    <!-- erst Basis, dann Seite-spezifisch -->
-    <link rel="stylesheet" th:href="@{/css/main.css}">
-    <link rel="stylesheet" th:href="@{/css/list.css}">
-    <link rel="stylesheet" th:href="@{/css/fragments.css}">
-    <!-- Fallbacks für lokales Öffnen ohne Thymeleaf -->
-    <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
-    <link th:if="${false}" rel="stylesheet" href="../static/css/fragments.css">
-    <link th:if="${false}" rel="stylesheet" href="../static/css/list.css">
-</head>
-
-
-<body>
-    <header th:replace="fragments :: toolbar(${navItems ?: null}, '/list', true)"></header>
-    <div class="content">
-
-        <!-- Kopfzeile: Titel links, Aktion rechts -->
-        <div class="page-header">
-            <h1>Bitte wählen Sie ein Formular</h1>
-            <a class="btn-primary" th:href="@{/import}" href="/import"> <svg xmlns="http://www.w3.org/2000/svg"
-                    width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-file-input-icon lucide-file-input">
-                    <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" />
-                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-                    <path d="M2 15h10" />
-                    <path d="m9 18 3-3-3-3" />
-                </svg>Meldeformular importieren</a>
-        </div>
-
-        <!-- Suche -->
-        <div class="searchbar">
-            <label for="searchbar" class="sr-only">Formular suchen</label>
-            <input type="search" id="searchbar" data-filter-target="#list" data-filter-item="li"
-                data-filter-empty=".empty" placeholder="Formular suchen…" autocomplete="off">
-
-        </div>
-
-        <!-- Liste bleibt <ul>, wird aber als Grid gestylt -->
-        <ul id="list" role="list">
-            <li role="listitem" th:each="item : ${items}">
-                <a class="card" th:href="${item.link}" th:text="${item.name}">
-                    Hier sollte ein Meldeformular stehen
-                </a>
-            </li>
-
-        </ul>
-
-        <!-- leerer Zustand -->
-        <div class="empty" aria-live="polite" th:attr="hidden=${!#lists.isEmpty(items)}">
-            Keine Formulare gefunden.
-        </div>
-
-
+<header class="toolbar" xmlns:th="http://www.thymeleaf.org" th:fragment="toolbar(items, activeHref, showIcons)"
+    th:with="activeHref=${activeHref} ?: '', showIcons=${showIcons} ?: true">
+    <div class="toolbar-left">
+        <a th:href="@{/home}" href="/home" class="logo-link">
+            <img th:src="@{/images/logo_white.png}" src="../static/images/logo_white.png" alt="Digitalis Logo"
+                class="logo">
+        </a>
     </div>
-    <script th:src="@{/javascript/search.js}" defer></script>
-    <!-- Fallback für lokales Öffnen -->
-    <script th:if="${false}" src="../static/javascript/search.js" defer></script>
-</body>
 
-</html>
+    <div class="toolbar-center" th:if="${items}">
+        <nav class="nav">
+            <a class="nav-link" th:each="it : ${items}" th:href="${it.link}" th:text="${it.name}"
+                th:classappend="${activeHref != null and activeHref != '' and (it.link == activeHref or activeHref.startsWith(it.link))} ? ' is-active' : ''">
+            </a>
+        </nav>
+    </div>
+
+    <div class="toolbar-right">
+        <a th:href="@{/postfach}" href="/postfach" class="icon-link" aria-label="Postfach">
+            <svg width="24" height="24" viewBox="0 0 24 24" class="icon-svg">
+                <path
+                    d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+                <path d="M12 8v4" />
+                <path d="M12 16h.01" />
+            </svg>
+        </a>
+
+        <a th:href="@{/settings}" href="/settings" class="icon-link" aria-label="Einstellungen">
+            <svg width="24" height="24" viewBox="0 0 24 24" class="icon-svg">
+                <path
+                    d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+                <circle cx="12" cy="12" r="3" />
+            </svg>
+        </a>
+
+        <a th:href="@{/login}" href="/login" class="icon-link" aria-label="Ausloggen">
+            <svg width="24" height="24" viewBox="0 0 24 24" class="icon-svg">
+                <path d="m16 17 5-5-5-5" />
+                <path d="M21 12H9" />
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            </svg>
+        </a>
+    </div>
+
+</header>
