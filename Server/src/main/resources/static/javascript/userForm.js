@@ -10,6 +10,8 @@ document.getElementById("form")?.addEventListener("submit", async (e) => {
     }
 
     )
+
+    location.pathname = "/user/home"
 });
 
 // for the revision of an existing object
@@ -25,6 +27,8 @@ document.getElementById("revisionForm")?.addEventListener("submit", async (e) =>
             },
             body: JSON.stringify(finalObject)
         })
+
+    location.pathname = "/user/home"
 
 });
 

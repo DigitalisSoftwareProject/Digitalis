@@ -202,7 +202,7 @@ function submitForm() {
         body: JSON.stringify(formObject),
         credentials: "same-origin"   // <---- wichtig!
     })
-        .then(res => alert(res))
+        .then(res => alert(res)).then(location.pathname = "/admin/home")
 }
 document.getElementById("submit").addEventListener("click", submitForm)
 
