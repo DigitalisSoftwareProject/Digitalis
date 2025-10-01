@@ -189,7 +189,9 @@ public class AdminController {
             List<List<String>> objects = tableOfObjects(Status.RELEASED, name, strings);
             if (objects != null) {
                 model.addAttribute("items", objects);
-                model.addAttribute("action","delete");
+                List<String> actions = new ArrayList<>();
+                actions.add("delete");
+                model.addAttribute("action",actions);
                 return "overview";
             } else {
                 model.addAttribute("error", "Ein Fehler bei der Suche nach dem Formular oder Objekten ist aufgetreten");
