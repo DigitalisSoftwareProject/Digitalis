@@ -1,4 +1,4 @@
-<header class="toolbar" xmlns:th="http://www.thymeleaf.org" th:fragment="toolbar(items, activeHref, showIcons=true)">
+<header class="toolbar" xmlns:th="http://www.thymeleaf.org" th:fragment="toolbar(items, activeHref='', showIcons=true)">
     <div class="toolbar-left">
         <a th:href="@{/user/home}" href="/home" class="logo-link">
             <img th:src="@{/images/logo_white.png}" src="../static/images/logo_white.png" alt="Digitalis Logo"
@@ -8,15 +8,14 @@
 
     <div class="toolbar-center" th:if="${items}">
         <nav class="nav">
-            <a class="nav-link" th:each="it : ${items}" th:href="${it.link}" th:text="${it.name}" th:classappend="${
-            activeHref != '' and (it.link == activeHref or activeHref.startsWith(it.link))
-          } ? ' is-active' : ''">
+            <a class="nav-link" th:each="it : ${items}" th:href="${it.link}" th:text="${it.name}"
+                th:classappend="${activeHref != null and activeHref != '' and (it.link == activeHref or activeHref.startsWith(it.link))} ? ' is-active' : ''">
             </a>
         </nav>
     </div>
 
     <div class="toolbar-right">
-        <a href="/postfach" class="icon-link" aria-label="Postfach">
+        <a th:href="@{/postfach}" href="/postfach" class="icon-link" aria-label="Postfach">
             <svg width="24" height="24" viewBox="0 0 24 24" class="icon-svg">
                 <path
                     d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
@@ -25,7 +24,7 @@
             </svg>
         </a>
 
-        <a href="/settings" class="icon-link" aria-label="Einstellungen">
+        <a th:href="@{/settings}" href="/settings" class="icon-link" aria-label="Einstellungen">
             <svg width="24" height="24" viewBox="0 0 24 24" class="icon-svg">
                 <path
                     d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
@@ -33,7 +32,7 @@
             </svg>
         </a>
 
-        <a href="/login" class="icon-link" aria-label="Ausloggen">
+        <a th:href="@{/login}" href="/login" class="icon-link" aria-label="Ausloggen">
             <svg width="24" height="24" viewBox="0 0 24 24" class="icon-svg">
                 <path d="m16 17 5-5-5-5" />
                 <path d="M21 12H9" />
