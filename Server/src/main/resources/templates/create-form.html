@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" th:href="@{/css/create-form.css}">
     <link rel="stylesheet" th:href="@{/css/main.css}">
-    <link th:if="${false}" rel="stylesheet" href="../static/css/create-form.css">
+    <link rel="stylesheet" th:href="@{/css/fragments.css}">
+    <link rel="stylesheet" th:href="@{/css/create-form.css}">
     <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/fragments.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/create-form.css">
     <title>Meldeformular konfigurieren</title>
 </head>
 
 <body>
+    <header th:replace="fragments :: toolbar(${navItems ?: null}, '/create-form', true)"></header>
     <div class="content">
         <h1>Meldeformular konfigurieren</h1>
         <input type="text" name="" id="meldeformular-name" placeholder="Name des Meldeformulars">
@@ -50,8 +53,8 @@
         <button id="save-trigger">Trigger speichern</button>
     </div>
     <div id="back"></div>
-    <script th:if="${false}" src="../static/javascript/create-form.js"></script>
-    <script th:src="@{/javascript/create-form.js}"></script>
+    <script th:if="${false}" src="../static/javascript/create-form.js" defer></script>
+    <script th:src="@{/javascript/create-form.js}" defer></script>
 </body>
 
 </html>
