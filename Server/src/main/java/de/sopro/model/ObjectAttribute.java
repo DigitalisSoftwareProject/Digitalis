@@ -86,4 +86,12 @@ public class ObjectAttribute {
     public void setAttributeType(AttributeType attributeType) {
         this.attributeType = attributeType;
     }
+
+    public @NotBlank String getName() {
+        return name;
+    }
+
+    public AttributeType getAttributeType() {
+        return attributeType;
+    }
 }
