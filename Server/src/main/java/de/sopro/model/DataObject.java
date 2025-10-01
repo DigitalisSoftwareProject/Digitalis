@@ -85,7 +85,7 @@ public class DataObject {
     @Column(nullable = false) // theoretisch doppelt
     private Integer revisionNo = 0; // Revisionsnummer
 
-    @Column(name = "is_current", nullable = false)
+    @Column(name = "is_current")
     private Boolean isCurrent = false; // aktuelle Version, nur 1 darf true sein pro Object
 
     // DIREKTER Vorgänger

@@ -75,6 +75,7 @@ public class ReporterController {
         homepageObjectsList.add(new HomepageObjects("/reporter/statistik",
                 "Statistik einsehen"));
         model.addAttribute("items", homepageObjectsList);
+        model.addAttribute("role", "reporter");
         return "homepage";
     }
 
