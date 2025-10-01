@@ -82,7 +82,7 @@ fun HomeScreen(
                 firstname = "John",
                 lastname = "Doe",
                 address = "Default Address",
-                birthdate = Date(),
+                birthdate = 10L,
             )
         )
     }
@@ -423,19 +423,13 @@ fun EditUserDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-                    val parsedDate = try {
-                        dateFormat.parse(birthdate) ?: user.birthdate
-                    } catch (e: Exception) {
-                        user.birthdate
-                    }
                     val updatedUser = User(
                         username = userName,
                         password = user.password,
                         userId = user.userId,
                         firstname = firstName,
                         lastname = lastName,
-                        birthdate = parsedDate,
+                        birthdate = birthdate.toLong(),
                         address = address
                     )
                     onSave(updatedUser)
