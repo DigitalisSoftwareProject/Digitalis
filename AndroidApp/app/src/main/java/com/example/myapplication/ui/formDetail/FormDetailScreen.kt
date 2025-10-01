@@ -256,6 +256,19 @@ fun AttributeInputField(
                     }
                 )
             }
+            AttributeType.REFERENCE -> {
+                OutlinedTextField(
+                    value = value,
+                    onValueChange = onValueChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text("ReferenceID") },
+                    supportingText = {
+                        if (attribute.required) {
+                            Text("Pflichtfeld")
+                        }
+                    }
+                )
+            }
         }
     }
 }

@@ -12,4 +12,5 @@ fun SendDataObjectAttributes.getActualValue(): Any = when (this.attributeType) {
     AttributeType.INTEGER -> attributevalue.toInt()
     AttributeType.DOUBLE -> attributevalue.toDouble()
     AttributeType.DATE -> java.util.Date(attributevalue.toLong())
+    AttributeType.REFERENCE -> attributevalue.toLong()
 }
