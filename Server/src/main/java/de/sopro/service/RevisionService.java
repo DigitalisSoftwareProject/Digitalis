@@ -37,28 +37,35 @@ public class RevisionService {
 
     // create a Revision
     @Transactional
-    public DataObject createRevision(Long rootID, DataObject newDataObject) {
+    public void createRevision(Long rootID, DataObject newDataObject) {
         // find the current version of DataObject
+        /* Logik passt nicht: rootID ist bei einzelnen Objekten sowieso null
         Optional<DataObject> maybeCurrentObject = objectRepository.findByRootIDAndIsCurrentTrue(rootID);
 
         if (maybeCurrentObject.isEmpty()) {
             throw new EntityNotFoundException("Keine aktuelle Version mit dieser rootId :" + rootID + " gefunden.");
         }
-
+         */
+        // Stattdessen nach ObjektID suchen
+        Optional<DataObject> maybeCurrentObject = objectRepository.findById(rootID);
+        if (maybeCurrentObject.isEmpty()){
+            throw new EntityNotFoundException("Keine aktuelle Version mit dieser ID :" + rootID + " gefunden.");
+        }
         DataObject currentObject = maybeCurrentObject.get();
-
-        // old Versiom is no longer up to date
+        System.out.println("Current Object ist: " + currentObject.getObjectID());
+        // old Version is no longer up to date
         currentObject.setIsCurrent(false);
         objectRepository.save(currentObject);
 
-        newDataObject.setObjectID(null); // should not have ObjectId
+        //newDataObject.setObjectID(null); // should not have ObjectId
         newDataObject.setRootID(rootID); // same rootId as the original
         newDataObject.setRevisionNo(currentObject.getRevisionNo() + 1); // RevisionNo is increased
         newDataObject.setIsCurrent(true); // this is now the current version
         newDataObject.setPredecessor(currentObject); // link to old version
         newDataObject.setCreationDate(new Date(System.currentTimeMillis())); // current date
         // saves new revision
-        return objectRepository.save(newDataObject);
+        System.out.println("Ist zu ende gelaufen vor dem Safe");
+        objectRepository.save(newDataObject);
     }
 
     // copy the attribute from old DataObject to new/current DataObject, so that not

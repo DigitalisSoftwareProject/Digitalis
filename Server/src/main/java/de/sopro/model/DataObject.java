@@ -80,14 +80,14 @@ public class DataObject {
 
     // REVISION !!!!!
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private Long rootID;// ID der Revision, wird im service = objectID gesetzt,
     // aber erst nach dem speichern
 
     @Column(nullable = false) // theoretisch doppelt
-    private Integer revisionNo; // Revisionsnummer
+    private Integer revisionNo = 0; // Revisionsnummer
 
-    @Column(name = "current", nullable = false)
+    @Column(name = "is_current", nullable = false)
     private Boolean isCurrent = false; // aktuelle Version, nur 1 darf true sein pro Object
 
     // DIREKTER Vorgänger
@@ -165,5 +165,13 @@ public class DataObject {
 
     public DataObject getPredecessor() {
         return predecessor;
+    }
+
+    public void setPredecessor(DataObject predecessor) {
+        this.predecessor = predecessor;
+    }
+
+    public void setObjectID(Long objectID) {
+        this.objectID = objectID;
     }
 }

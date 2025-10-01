@@ -1,13 +1,12 @@
 package de.sopro.controller;
 
 import de.sopro.model.*;
-import de.sopro.repository.FormRepository;
-import de.sopro.repository.NotificationboxRepository;
-import de.sopro.repository.ObjectRepository;
-import de.sopro.repository.UserRepository;
+import de.sopro.repository.*;
 import de.sopro.service.RevisionService;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -37,6 +36,9 @@ public class UserController {
 
     @Autowired
     RevisionService revisionService;
+
+    @Autowired
+    ObjectAttributeRepository objectAttributeRepository;
 
     public List<HomepageObjects> allForms(String link) {
         List<HomepageObjects> formList = new ArrayList<>();
@@ -175,6 +177,8 @@ public class UserController {
             // INNERHALB DER ATTRIBUTES SIND BEREITS DIE TRIGGER
             System.out.println(attributes.size());
             model.addAttribute("items", attributes);
+            // Zusätzlicher Wert für neue userForm, der sagt ob neues Objekt oder Revision angelegt wird
+            model.addAttribute("actionType", "userForm");
             return "userForm";
         } else {
             model.addAttribute("error", "Meldeformular konnte nicht gefunden werden");
@@ -185,6 +189,48 @@ public class UserController {
     // Returns the notificationbox of the user
     @GetMapping("/user/postfach")
     public String userNotificationBox(Authentication authentication, Model model) {
+        Optional<User> maybeUser = userRepository.findByUsername(authentication.getName());
+        if (maybeUser.isPresent()) {
+            User user = maybeUser.get();
+            Optional<List<UserNotification>> maybeUserNotificationList = notificationboxRepository.findByGeneralUser(user);
+            if (maybeUserNotificationList.isPresent()){
+                List<UserNotification> userNotificationList = maybeUserNotificationList.get();
+                List<UserNotification> newMessages = new ArrayList<>();
+                for (UserNotification userNotification : userNotificationList){
+                    if (!userNotification.getRead()){
+                        newMessages.add(userNotification);
+                        // update message, so it will not appear in the next call
+                        userNotification.setRead(true);
+                        notificationboxRepository.save(userNotification);
+                    }
+                }
+                List<String> strings = new ArrayList<>();
+                strings.add("Gemeldetes Objekt");
+                strings.add("Nachricht");
+                strings.add("Status");
+                model.addAttribute("attributes", strings);
+                List<List<String>> messages = new ArrayList<>();
+                for (UserNotification userNotification : newMessages){
+                    List<String> row = new ArrayList<>();
+                    row.add(userNotification.getDataObject().getObjectID().toString());
+                    row.add(userNotification.getContent());
+                    row.add(userNotification.getDataObject().getStatus().toString());
+                    messages.add(row);
+                }
+                model.addAttribute("items", messages);
+                model.addAttribute("action", "None");
+                return "overview";
+            } else {
+                model.addAttribute("Notifications konnten nicht gefunden werden");
+                return "error";
+            }
+        } else {
+            model.addAttribute("User konnte nicht gefunden werden");
+            return "error";
+        }
+
+
+        /*
         String username = authentication.getName();
         Optional<User> maybeUser = userRepository.findByUsername(username);
         if (maybeUser.isPresent()) {
@@ -202,6 +248,8 @@ public class UserController {
             model.addAttribute("error", "Es gab Probleme beim Usertoken");
             return "error";
         }
+
+         */
     }
 
     // Returns all own objects of an specific form
@@ -224,7 +272,7 @@ public class UserController {
             List<List<String>> objects = tableOfOwnObjects(form.getName(), username);
             if (objects != null) {
                 model.addAttribute("items", objects);
-                model.addAttribute("action", "nothing");
+                model.addAttribute("action", "revision");
                 return "overview";
             } else {
                 model.addAttribute("error", "Bei der Datenbank sind Fehler aufgetreten");
@@ -257,7 +305,7 @@ public class UserController {
             List<List<String>> table = tableOfObjects(Status.RELEASED, name);
             if (table != null) {
                 model.addAttribute("items", table);
-                model.addAttribute("action", "nothing");
+                model.addAttribute("action", "None");
                 return "overview";
             } else {
                 model.addAttribute("error", "Ein Fehler bei der Suche nach dem Formular oder Objekten ist aufgetreten");
@@ -270,8 +318,11 @@ public class UserController {
     }
 
     // Returns the page to fill a revision
+    // Daniel braucht: pro Item vergangenen Wert (previousValue)
+    // brauch actiontype mit Werten "revision" oder "userForm" => ÜBERARBEITE NEUES OBJEKT MELDEN!!
     @GetMapping("/user/objekt/{objektID}/revision")
     public String fillRevision(@PathVariable Long objektID, Model model) {
+        Long currentObjectID;
         Optional<DataObject> maybeObject = objectRepository.findById(objektID);
         if (maybeObject.isEmpty()){
             model.addAttribute("error", "Objekt mit ID" + objektID + "konnte nicht gefunden werden.");
@@ -279,24 +330,54 @@ public class UserController {
         }
         DataObject dataObject = maybeObject.get();
         //is it the current version?
-        if(!dataObject.getIsCurrent()){ //is not the current version
+        if(!dataObject.getIsCurrent()) { //is not the current version
             Optional<DataObject> currentVersion = revisionService.getCurrentVersion(dataObject.getRootID());
-        
-        if(currentVersion.isPresent()){
-            Long currentObjectID = currentVersion.get().getObjectID();
-            return  //pfad??;
+            if (currentVersion.isPresent()) {
+                currentObjectID = currentVersion.get().getObjectID();
+            } else {
+                    model.addAttribute("error", "ID des neuesten Objekts nicht gefunden"); //sollte eigtl nicht passieren, wird vorher geprüft
+                    return "error";
+            }
         } else {
-            model.addAttribute("error", "Kein aktuelle Version für dieses Objekt gefunden"); //sollte eigtl nicht passieren, wird vorher geprüft
+                currentObjectID = dataObject.getObjectID();
+        }
+        Optional<DataObject> maybeCurrentDataObject = objectRepository.findById(currentObjectID);
+        if (maybeCurrentDataObject.isPresent()){
+            DataObject currentDataObject = maybeCurrentDataObject.get();
+            Optional<Form> maybeForm = formRepository.findByDataObject(currentDataObject);
+            if (maybeForm.isPresent()) {
+                Form form = maybeForm.get();
+                model.addAttribute("title", form.getName());
+                model.addAttribute("actionType", "revision");
+                List<Attribute> attributes = form.getAttributes();
+                List<RevisionWebsiteObject> revisionWebsiteObjectList = new ArrayList<>();
+                // gebe neben den items auch den previousValue des Objekts an
+                // Dafür neue Klasse definiert: RevisionWebsiteObject
+                for (Attribute attribute : attributes) {
+                    RevisionWebsiteObject revisionWebsiteObject = new RevisionWebsiteObject();
+                    revisionWebsiteObject.setName(attribute.getName());
+                    revisionWebsiteObject.setRequired(attribute.getRequired());
+                    revisionWebsiteObject.setAttributeType(attribute.getAttributeType());
+                    // Finde den alten Wert des Attributs
+                    List<ObjectAttribute> objectAttributes = objectAttributeRepository.findByDataObject(currentDataObject);
+                    for (ObjectAttribute objectAttribute : objectAttributes) {
+                        if (objectAttribute.getName() == attribute.getName()) {
+                            revisionWebsiteObject.setPreviousValue(objectAttribute.getAttributevalue());
+                            break;
+                        }
+                    }
+                    revisionWebsiteObjectList.add(revisionWebsiteObject);
+                }
+                model.addAttribute("items", revisionWebsiteObjectList);
+                return "userForm";
+            } else {
+                model.addAttribute("error", "Zugehöriges Formular konnte nicht gefunden werden");
+                return "error";
+            }
+        } else {
+            model.addAttribute("error", "Aktuelles Objekt konnte nicht gefunden werden");
             return "error";
         }
-    }
-    //von dir (Shaham):
-    model.addAttribute("title", "test");
-    model.addAttribute("items", dataObject);
-    //von mir ergänzt (Kathi): wenn es unsinn ist gerne löschen :)
-    model.addAttribute("isRevision", true); //für frontend maybe???
-    model.addAttribute("rootID", dataObject.getRootID());
-    return "userForm";
     }
 
     /*

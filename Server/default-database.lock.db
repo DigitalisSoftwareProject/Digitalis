@@ -1,6 +1,6 @@
 #FileLock
-#Wed Oct 01 00:32:39 CEST 2025
-hostName=Firefly.fritz.box
-id=1999cc15f6c6fea95792e3eb25aaebb9f30f153046b
+#Wed Oct 01 15:31:00 CEST 2025
+hostName=172.25.29.207
+id=1999ff810550a2452916c68948db454ce238eaf389c
 method=file
-server=192.168.178.21\:49685
+server=172.25.29.207\:57727
