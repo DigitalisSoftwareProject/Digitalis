@@ -36,6 +36,7 @@
 
             <!-- Data -->
             <tr th:each="row : ${items}">
+                <div th:text="${row[0]}">abc</div>
                 <td th:each="item : ${row}" th:text="${item}">Wert</td>
 
                 <!-- Action -->
