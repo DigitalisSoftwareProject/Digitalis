@@ -49,7 +49,7 @@ public class AdminController {
     }
 
     // Method to create a 2D-List of objects for a table
-    public List<List<String>> tableOfObjects(Status status, String name) {
+    public List<List<String>> tableOfObjects(Status status, String name, List<String> col) {
         Optional<Form> maybeForm = formRepository.findByName(name);
         if (maybeForm.isPresent()) {
             Form form = maybeForm.get();
@@ -66,7 +66,11 @@ public class AdminController {
                         objectattributes.add(dataObject.getUser().getUserId().toString());
                         List<ObjectAttribute> objectAttributeList = dataObject.getObjectAttributes();
                         for (ObjectAttribute objectAttribute : objectAttributeList) {
-                            objectattributes.add(objectAttribute.getAttributevalue());
+                            if(objectAttribute.getAttributevalue() == null){
+                                objectattributes.add("");
+                            } else {
+                                objectattributes.add(objectAttribute.getAttributevalue());
+                            }
                         }
                         objects.add(objectattributes);
                     }
@@ -95,6 +99,7 @@ public class AdminController {
         homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare/import",
                 "Meldeformular importieren"));
         model.addAttribute("items", homepageObjectsList);
+        model.addAttribute("role", "admin");
         return "homepage";
     }
 
@@ -181,10 +186,12 @@ public class AdminController {
             }
             model.addAttribute("attributes", strings);
             // Frontend needs a 2D-List: first rows (all objects), then columns (object attributes)
-            List<List<String>> objects = tableOfObjects(Status.RELEASED, name);
+            List<List<String>> objects = tableOfObjects(Status.RELEASED, name, strings);
             if (objects != null) {
                 model.addAttribute("items", objects);
-                model.addAttribute("action","delete");
+                List<String> actions = new ArrayList<>();
+                actions.add("delete");
+                model.addAttribute("action",actions);
                 return "overview";
             } else {
                 model.addAttribute("error", "Ein Fehler bei der Suche nach dem Formular oder Objekten ist aufgetreten");
@@ -294,7 +301,7 @@ public class AdminController {
             }
             model.addAttribute("attributes", strings);
             // Frontend needs a 2D-List: first rows (all objects), then columns (object attributes)
-            List<List<String>> objects = tableOfObjects(Status.OPEN, name);
+            List<List<String>> objects = tableOfObjects(Status.OPEN, name, strings);
             if (objects != null) {
                 model.addAttribute("items", objects);
                 List<String> actions = new ArrayList<>();
@@ -431,6 +438,7 @@ public class AdminController {
                 return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
             }
         } catch (Exception e) {
+            System.out.println(e.getMessage());
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }

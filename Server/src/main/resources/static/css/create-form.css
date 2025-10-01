@@ -413,3 +413,11 @@ div {
         justify-content: flex-start;
     }
 }
+
+td.trigger-column {
+    transform: scale(0);
+}
+
+td.trigger-column.active {
+    transform: scale(1);
+}

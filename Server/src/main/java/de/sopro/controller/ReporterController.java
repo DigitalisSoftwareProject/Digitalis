@@ -72,9 +72,10 @@ public class ReporterController {
         List<HomepageObjects> homepageObjectsList = new ArrayList<>();
         homepageObjectsList.add(new HomepageObjects("/reporter/meldeformulare",
                 "alle Meldeformulare"));
-        homepageObjectsList.add(new HomepageObjects("/reporter/statistik",
-                "Statistik einsehen"));
+        //homepageObjectsList.add(new HomepageObjects("/reporter/statistik",
+        //        "Statistik einsehen"));
         model.addAttribute("items", homepageObjectsList);
+        model.addAttribute("role", "reporter");
         return "homepage";
     }
 
@@ -118,10 +119,13 @@ public class ReporterController {
         }
     }
 
+    /*
     // Returns the statistic page of all objects
     @GetMapping("/reporter/statistik")
     public String statistics(Model model) {
         model.addAttribute("objects", objectRepository.findAll());
         return "statistik";
     }
+
+     */
 }

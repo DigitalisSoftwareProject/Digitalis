@@ -12,6 +12,6 @@ interface FormService {
     suspend fun getAllForms(): List<Form>
 
     //ein Meldeformular anhand des Formnames bekommen
-    @GET("api/user/meldeformulare/{formname}")
+    @GET("/api/user/meldeformulare/{formname}")
     suspend fun getFormByName(@Path("formname") formname: String): Form
 }

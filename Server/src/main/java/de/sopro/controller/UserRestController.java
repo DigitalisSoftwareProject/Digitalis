@@ -4,6 +4,7 @@ import de.sopro.model.*;
 import de.sopro.repository.*;
 import de.sopro.security.JwtUtil;
 import de.sopro.service.RevisionService;
+import de.sopro.service.TriggerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier; // ← WICHTIG: Dieses Import fehlt!
 import org.springframework.http.HttpStatus;
@@ -14,10 +15,7 @@ import org.springframework.http.MediaType;
 import org.springframework.security.core.Authentication;
 import java.text.SimpleDateFormat;
 
-import java.util.Map;
-import java.util.Optional;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -49,11 +47,22 @@ public class UserRestController {
     @Autowired
     RevisionService revisionService;
 
+    @Autowired
+    TriggerService triggerService;
+
     private final ObjectMapper objectMapper;
 
     // Constructor mit @Qualifier für JSON Mapper
     public UserRestController(@Qualifier("jsonMapper") ObjectMapper objectMapper) {
         this.objectMapper = objectMapper;
+    }
+
+    private Map<String, Object> buildDataObjectMap(DataObject dataObject) {
+        Map<String, Object> map = new HashMap<>();
+        for (ObjectAttribute oa : dataObject.getObjectAttributes()) {
+            map.put(oa.getName(), oa.getAttributevalue());
+        }
+        return map;
     }
 
     @PostMapping(value = "/api/login", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
@@ -241,6 +250,24 @@ public class UserRestController {
     @PutMapping("/api/user/objekt/revision/{objektID}")
     public ResponseEntity<?> sendRevision(@RequestBody DataObject dataObject, @PathVariable Long objektID) {
         try{
+            Optional<DataObject> maybeObject = objectRepository.findById(objektID);
+            if (maybeObject.isEmpty()){
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            }
+            DataObject dataObject1 = maybeObject.get();
+            Optional<Form> maybeForm = formRepository.findByDataObject(dataObject1);
+            if (maybeForm.isEmpty()){
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+            }
+            Form form = maybeForm.get();
+            // Map aus DataObject bauen
+            Map<String, Object> dataMap = buildDataObjectMap(dataObject);
+            // Trigger prüfen
+            boolean triggerActive = triggerService.checkTrigger(form.getFormId(), dataMap);
+            if (triggerActive) {
+                System.out.println("Mindestens ein Trigger wurde ausgelöst!");
+                return ResponseEntity.status(HttpStatus.CONFLICT).build();
+            }
             revisionService.createRevision(objektID, dataObject);
             return ResponseEntity.ok().build();
         } catch (Exception e){
@@ -286,6 +313,14 @@ public class UserRestController {
                     User user = maybeUser.get();
                     System.out.println("Zugehöriger User: " + user.getUsername());
                     dataObject.setUser(user);
+                    // Map aus DataObject bauen
+                    Map<String, Object> dataMap = buildDataObjectMap(dataObject);
+                    // Trigger prüfen
+                    boolean triggerActive = triggerService.checkTrigger(form.getFormId(), dataMap);
+                    if (triggerActive) {
+                        System.out.println("Mindestens ein Trigger wurde ausgelöst!");
+                        return ResponseEntity.status(HttpStatus.CONFLICT).build();
+                    }
                     objectRepository.save(dataObject);
                     return ResponseEntity.ok().build();
                 } else {
