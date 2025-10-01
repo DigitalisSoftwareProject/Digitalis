@@ -1,0 +1,46 @@
+package com.example.myapplication.ui.home
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.example.myapplication.data.NotificationRepository
+import com.example.myapplication.model.Notification
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+
+class HomeViewModel (
+    private val notificationRepository: NotificationRepository
+) : ViewModel {
+    private val _isSyncing = MutableStateFlow(false)
+    private val notificationsFlow = notificationRepository.getFormByName(username)//TODO usrename einfüge
+
+    val uiState: StateFlow<HomeScreenUiState> =
+        combine(notificationsFlow, _isSyncing) { notifications, syncing ->
+            HomeScreenUiState(
+                notifications = notifications
+                isSyncing = syncing
+            )
+        }.stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(TIMEOUT_MILLIS)
+            initialValue = HomeScreenUiState()
+        )
+    companion object {
+        private const val TIMEOUT_MILLIS = 5_000L
+
+        val Factory = viewModelFactory {
+            initializer {
+                val application = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as DigitalisApplication
+                val notificationRepository = application.container.applicationRepository
+                HomeViewModel(notificationRepository)
+            }
+        }
+    }
+}
+
+data class HomeScreenUiState(
+    val notifications: List<Notification> = emptyList(),
+    val isSyncing: Boolean = false
+)
