@@ -19,8 +19,8 @@ object NetworkModule {
     private var configRepository: ConfigRepository? = null
 
     // Default URL when nothing is configured
-    //private const val DEFAULT_BASE_URL = "http://134.245.1.240:1100/"
-    private const val DEFAULT_BASE_URL = "http://10.0.2.2:8080/"
+    private const val DEFAULT_BASE_URL = "http://134.245.1.240:1100/"
+    //private const val DEFAULT_BASE_URL = "http://10.0.2.2:8080/"
 
     fun initialize(context: Context) {
         configRepository = ConfigRepository(context)
