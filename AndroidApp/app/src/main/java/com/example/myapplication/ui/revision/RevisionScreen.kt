@@ -282,6 +282,16 @@ fun RevisionAttributeInputField(
                     label = { Text(attribute.name) }
                 )
             }
+            AttributeType.REFERENCE -> {
+                OutlinedTextField(
+                    value = value,
+                    onValueChange = onValueChange,
+                    modifier = Modifier.fillMaxWidth(),
+                    placeholder = { Text("ReferenceId") },
+                    label = { Text(attribute.name) }
+                )
+            }
         }
     }
 }
+

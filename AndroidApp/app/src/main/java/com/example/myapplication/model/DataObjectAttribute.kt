@@ -11,11 +11,12 @@ data class DataObjectAttribute (
     val attributeType: AttributeType
 )
 
-fun DataObjectAttribute.getActualValue(): Any = when (this.attributeType) {  // Use attributeType, not attributeValue
+fun DataObjectAttribute.getActualValue(): Any = when (this.attributeType) {
     AttributeType.STRING -> attributevalue
     AttributeType.INTEGER -> attributevalue.toInt()
     AttributeType.DOUBLE -> attributevalue.toDouble()
     AttributeType.DATE -> java.util.Date(attributevalue.toLong())
+    AttributeType.REFERENCE -> attributeType
 }
 
 fun createStringAttribute(id: Long, name: String, value: String) =
@@ -29,3 +30,6 @@ fun createDoubleAttribute(id: Long, name: String, value: Double) =
 
 fun createDateAttribute(id: Long, name: String, value: java.util.Date) =
     DataObjectAttribute(id, name, value.time.toString(), AttributeType.DATE)
+
+fun createRefernceAttribute(id: Long, name: String, value: Long) =
+    DataObjectAttribute(id, name, value.toString(), AttributeType.REFERENCE)

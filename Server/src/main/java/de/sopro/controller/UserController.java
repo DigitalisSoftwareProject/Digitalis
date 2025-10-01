@@ -51,7 +51,7 @@ public class UserController {
     }
 
     // Method to create a 2D-List of objects for a table
-    public List<List<String>> tableOfObjects(Status status, String name) {
+    public List<List<String>> tableOfObjects(Status status, String name, List<String> col) {
         Optional<Form> maybeForm = formRepository.findByName(name);
         if (maybeForm.isPresent()) {
             Form form = maybeForm.get();
@@ -69,7 +69,11 @@ public class UserController {
                         objectattributes.add(dataObject.getUser().getUserId().toString());
                         List<ObjectAttribute> objectAttributeList = dataObject.getObjectAttributes();
                         for (ObjectAttribute objectAttribute : objectAttributeList) {
-                            objectattributes.add(objectAttribute.getAttributevalue());
+                            if (objectAttribute.getAttributevalue() == null){
+                                objectattributes.add("");
+                            } else {
+                                objectattributes.add(objectAttribute.getAttributevalue());
+                            }
                         }
                         objects.add(objectattributes);
                     }
@@ -83,7 +87,7 @@ public class UserController {
         }
     }
 
-    public List<List<String>> tableOfOwnObjects(String formName, String username) {
+    public List<List<String>> tableOfOwnObjects(String formName, String username, List<String> col) {
         Optional<Form> maybeForm = formRepository.findByName(formName);
         if (maybeForm.isPresent()) {
             Form form = maybeForm.get();
@@ -109,7 +113,11 @@ public class UserController {
                         objectattributes.add(dataObject.getUser().getUserId().toString());
                         List<ObjectAttribute> objectAttributeList = dataObject.getObjectAttributes();
                         for (ObjectAttribute objectAttribute : objectAttributeList) {
-                            objectattributes.add(objectAttribute.getAttributevalue());
+                            if (objectAttribute.getAttributevalue() == null){
+                                objectattributes.add("");
+                            } else {
+                                objectattributes.add(objectAttribute.getAttributevalue());
+                            }
                         }
                         objects.add(objectattributes);
                     }
@@ -141,6 +149,7 @@ public class UserController {
         homepageObjectsList.add(new HomepageObjects("/user/eigeneobjekte/meldeformulare",
                 "eigene Objekte einsehen"));
         model.addAttribute("items", homepageObjectsList);
+        model.addAttribute("role", "user");
         return "homepage";
     }
 
@@ -218,7 +227,8 @@ public class UserController {
                     messages.add(row);
                 }
                 model.addAttribute("items", messages);
-                model.addAttribute("action", "None");
+                List<String> actions = new ArrayList<>();
+                model.addAttribute("action", actions);
                 return "overview";
             } else {
                 model.addAttribute("Notifications konnten nicht gefunden werden");
@@ -269,10 +279,12 @@ public class UserController {
                 strings.add(attribute.getName());
             }
             model.addAttribute("attributes", strings);
-            List<List<String>> objects = tableOfOwnObjects(form.getName(), username);
+            List<List<String>> objects = tableOfOwnObjects(form.getName(), username, strings);
             if (objects != null) {
                 model.addAttribute("items", objects);
-                model.addAttribute("action", "revision");
+                List<String> action = new ArrayList<>();
+                action.add("revision");
+                model.addAttribute("action", action);
                 return "overview";
             } else {
                 model.addAttribute("error", "Bei der Datenbank sind Fehler aufgetreten");
@@ -302,10 +314,11 @@ public class UserController {
             model.addAttribute("attributes", strings);
             // Frontend needs a 2D-List: first rows (all objects), then columns (object
             // attributes)
-            List<List<String>> table = tableOfObjects(Status.RELEASED, name);
+            List<List<String>> table = tableOfObjects(Status.RELEASED, name, strings);
             if (table != null) {
                 model.addAttribute("items", table);
-                model.addAttribute("action", "None");
+                List<String> actions = new ArrayList<>();
+                model.addAttribute("action", actions);
                 return "overview";
             } else {
                 model.addAttribute("error", "Ein Fehler bei der Suche nach dem Formular oder Objekten ist aufgetreten");
