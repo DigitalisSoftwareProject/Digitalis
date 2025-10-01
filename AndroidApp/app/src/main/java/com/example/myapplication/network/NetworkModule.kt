@@ -6,6 +6,7 @@ import com.example.myapplication.data.TokenManager
 import com.example.myapplication.network.api.AuthService
 import com.example.myapplication.network.api.DataObjectService
 import com.example.myapplication.network.api.FormService
+import com.example.myapplication.network.api.NotificationService
 import okhttp3.ConnectionPool
 import okhttp3.Dns
 import okhttp3.OkHttpClient
@@ -82,6 +83,10 @@ object NetworkModule {
 
     fun provideFormService(retrofit: Retrofit): FormService {
         return retrofit.create(FormService::class.java)
+    }
+
+    fun provideNotificationService(retrofit: Retrofit): NotificationService {
+        return retrofit.create(NotificationService::class.java)
     }
 
     fun updateBaseUrl(newBaseUrl: String) {
