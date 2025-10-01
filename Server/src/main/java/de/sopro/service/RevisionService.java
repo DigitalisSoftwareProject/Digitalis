@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+import de.sopro.model.Form;
+import de.sopro.model.User;
+import de.sopro.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,6 +15,8 @@ import de.sopro.model.ObjectAttribute;
 import de.sopro.repository.ObjectRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
+
+import javax.swing.text.html.Option;
 import java.sql.Date;
 
 @Service
@@ -21,6 +26,9 @@ public class RevisionService {
     // history
     @Autowired
     private ObjectRepository objectRepository;
+
+    @Autowired
+    private UserRepository userRepository;
 
     // save the DataObject for the very first time
     @Transactional
@@ -63,6 +71,10 @@ public class RevisionService {
         newDataObject.setIsCurrent(true); // this is now the current version
         newDataObject.setPredecessor(currentObject); // link to old version
         newDataObject.setCreationDate(new Date(System.currentTimeMillis())); // current date
+        User user = currentObject.getUser();
+        newDataObject.setUser(user);
+        Form form = currentObject.getForm();
+        newDataObject.setForm(form);
         // saves new revision
         System.out.println("Ist zu ende gelaufen vor dem Safe");
         objectRepository.save(newDataObject);
