@@ -31,4 +31,5 @@ public interface ObjectRepository extends CrudRepository<DataObject, Long> {
             throw new EntityNotFoundException("Kein Objekt mit ID " + objectID);
         }
     }
+    List<DataObject> findAllByForm(Form form);
 }

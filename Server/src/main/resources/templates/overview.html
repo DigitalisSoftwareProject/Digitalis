@@ -39,15 +39,23 @@
                 <td th:each="item : ${row}" th:text="${item}">Wert</td>
 
                 <!-- Action -->
-                <td class="action" th:if="${action.size() > 0}">
-                    <button th:if="${action.contains('reject')}"
-                        th:onclick="rejectObject(' + ${row[0]} + ')">Ablehnen</button>
-                    <button th:if="${action.contains('delete')}"
-                        th:onclick="deleteObject(' + ${row[0]} + ')">Löschen</button>
-                    <button th:if="${action.contains('accept')}"
-                        th:onclick="acceptObject(' + ${row[0]} + ')">Annehmen</button>
-                    <button th:if="${action.contains('publish')}"
-                        th:onclick="publishObject(' + ${row[0]} + ')">Veröffentlichen</button>
+                <td class="action" th:if="${action != null and action != 'None'}">
+                    <button type="button" th:if="${action.contains('reject')}" th:data-id="${row[0]}"
+                        data-action="reject">
+                        Ablehnen
+                    </button>
+                    <button type="button" th:if="${action.contains('delete')}" th:data-id="${row[0]}"
+                        data-action="delete">
+                        Löschen
+                    </button>
+                    <button type="button" th:if="${action.contains('accept')}" th:data-id="${row[0]}"
+                        data-action="accept">
+                        Annehmen
+                    </button>
+                    <button type="button" th:if="${action.contains('publish')}" th:data-id="${row[0]}"
+                        data-action="publish">
+                        Veröffentlichen
+                    </button>
                 </td>
             </tr>
         </table>
