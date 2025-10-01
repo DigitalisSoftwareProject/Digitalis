@@ -24,6 +24,8 @@
         <!-- <form action="" th:id="${actiontype == 'revision' ? revisionForm : form}"> -->
         <form action="" id="form">
             <div class="form-input" th:each="item : ${items}">
+                <div th:text="${actionType}">a</div>
+                <div th:text="${item.previousValue}"></div>
                 <label th:for="${item.name}">
                     <div th:if="${item.required}" th:text="${item.name}">1</div>
                     <div th:if="${!item.required}" th:text="${item.name}">1</div>
