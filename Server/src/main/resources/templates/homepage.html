@@ -30,13 +30,26 @@
 <body class="home">
     <!-- Menü oben rechts -->
     <nav class="menu" aria-label="Schnellzugriff">
-        <a th:href="@{/postfach}" href="/postfach" class="icon-link" aria-label="Postfach">
-        <svg width="24" height="24" viewBox="0 0 24 24" class="icon-svg">
-            <path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
-            <path d="M12 8v4" />
-            <path d="M12 16h.01" />
-        </svg>
-    </a>
+        <a th:href="@{/admin/postfach}" th:if="${role=='admin'}" href="/admin/postfach" class="menu-link inbox" aria-label="Postfach">
+            <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <path
+                    d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+                <path d="M12 8v4" />
+                <path d="M12 16h.01" />
+            </svg>
+        </a>
+        <a th:href="@{/user/postfach}" th:if="${role=='user'}" href="/user/postfach" class="menu-link inbox" aria-label="Postfach">
+            <svg width="24" height="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <path
+                        d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" />
+                <path d="M12 8v4" />
+                <path d="M12 16h.01" />
+            </svg>
+        </a>
 
 
         <a th:href="@{/login}" href="/login" class="menu-link logout" aria-label="Ausloggen">

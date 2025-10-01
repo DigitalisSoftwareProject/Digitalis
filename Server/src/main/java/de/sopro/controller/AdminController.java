@@ -321,7 +321,7 @@ public class AdminController {
     // Get page for importing a form
     @GetMapping("/admin/meldeformulare/import")
     public String formImportGet(Model model) {
-        return "import-form";
+        return "importForm";
     }
 
     // XML-Stuff
