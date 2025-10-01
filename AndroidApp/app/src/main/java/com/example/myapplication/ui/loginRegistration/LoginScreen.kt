@@ -196,7 +196,8 @@ fun LoginScreen(
                 unfocusedBorderColor = Color.Gray.copy(alpha = 0.3f),
                 focusedLabelColor = Color.Gray,
                 unfocusedLabelColor = Color.Gray.copy(alpha = 0.7f)
-            )
+            ),
+            singleLine = true
         )
     }
 }

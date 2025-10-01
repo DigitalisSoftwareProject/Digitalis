@@ -1,15 +1,15 @@
 <resources>
     <string name="app_name">DigitalisApplication</string>
     <string name="home_title">Home</string>
-    <string name="showDataObjects_title">Objects</string>
-    <string name="showMyDataObjects_title">MyDataObjects</string>
-    <string name="formFillout_title">Form Fillout</string>
+    <string name="showDataObjects_title">Anträge</string>
+    <string name="showMyDataObjects_title">Meine Anträge</string>
+    <string name="formFillout_title">Meldeformular ausfüllen</string>
     <string name="loginRegistration_title">Login Seite</string>
-    <string name="dataObjectDetail_title">Objekt Detail Seite</string>
-    <string name="formObjectDetail_title">Form Detail Seite</string>
-    <string name="dataObjects_overview_title">Alle Freigegebenen DatenObjecte</string>
-    <string name="dataObjects_empty_message">Aktuell gibt es keine DatenObjekte</string>
-    <string name="dataObject_empty_message">Dieses DatenObjekt besitzt noch keine Werte</string>
+    <string name="dataObjectDetail_title">Antrag Seite</string>
+    <string name="formObjectDetail_title">Meldeformulare Seite</string>
+    <string name="dataObjects_overview_title">Alle Freigegebenen Anträge</string>
+    <string name="dataObjects_empty_message">Aktuell gibt es keine Anträge</string>
+    <string name="dataObject_empty_message">Dieser Antrag besitzt noch keine Werte</string>
     <string name="registration_title">Registrierungs Screen</string>
     <string name="revision_title">Revison anlegen</string>
 </resources>
