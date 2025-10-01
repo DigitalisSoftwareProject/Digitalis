@@ -1,4 +1,25 @@
+// for filling out the form
 document.getElementById("form").addEventListener("submit", async (e) => {
+    const { finalObject, username, formName } = await getDataObject(e);
+    const response = await fetch(`/api/user/meldeformulare/${formName}/${username}`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(finalObject)
+    }
+
+    )
+});
+
+// for the revision of an existing object
+document.getElementById("revisionForm").addEventListener("submit", async (e) => {
+    const { finalObject, username, formName } = await getDataObject(e);
+
+});
+
+
+async function getDataObject(e) {
     e.preventDefault();
 
     if (!e.target.checkValidity()) return;
@@ -31,14 +52,7 @@ document.getElementById("form").addEventListener("submit", async (e) => {
     console.log(username);
 
 
-    const formName = location.pathname.split("/")[3]
-    const response = await fetch(`/api/user/meldeformulare/${formName}/${username}`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(finalObject)
-    }
 
-    )
-});
+    const formName = location.pathname.split("/")[3]
+    return { finalObject, username, formName }
+}

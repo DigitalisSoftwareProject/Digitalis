@@ -20,6 +20,7 @@
             <h1 th:text="${title}"></h1>
             <h2>Bitte füllen Sie das Meldeformular aus</h2>
         </div>
+        <!-- <form action="" th:id="${actiontype == 'revision' ? revisionForm : form}"> -->
         <form action="" id="form">
             <div class="form-input" th:each="item : ${items}">
                 <label th:for="${item.name}">
