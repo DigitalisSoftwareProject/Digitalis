@@ -11,19 +11,20 @@
     <!-- Dev-Fallbacks (beim lokalen Öffnen ohne Thymeleaf) -->
     <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
     <link th:if="${false}" rel="stylesheet" href="../static/css/homepage.css">
-    <!-- SVG primär -->
-    <link rel="icon" type="image/svg+xml" href="../static/images/favicon/favicon.svg?v=1"
-        th:href="@{/images/favicon/favicon.svg?v=1}">
+    <!-- SVG (modern) -->
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/favicon/favicon.svg(v=${#dates.createNow().time})}">
+    <link th:if="${false}" rel="icon" type="image/svg+xml" href="../static/images/favicon/favicon.svg?v=dev">
 
     <!-- PNG-Fallbacks -->
-    <link rel="icon" type="image/png" sizes="32x32" href="../static/images/favicon/favicon-32x32.png?v=1"
-        th:href="@{/images/favicon/favicon-32x32.png?v=1}">
-    <link rel="icon" type="image/png" sizes="16x16" href="../static/images/favicon/favicon-16x16.png?v=1"
-        th:href="@{/images/favicon/favicon-16x16.png?v=1}">
+    <link rel="icon" type="image/png" sizes="32x32"
+        th:href="@{/images/favicon/favicon-32x32.png(v=${#dates.createNow().time})}">
+    <link th:if="${false}" rel="icon" type="image/png" sizes="32x32"
+        href="../static/images/favicon/favicon-32x32.png?v=dev">
 
-    <!-- (optional) Manifest -->
-    <link rel="manifest" href="../static/images/favicon/site.webmanifest" th:href="@{/images/favicon/site.webmanifest}">
-
+    <link rel="icon" type="image/png" sizes="16x16"
+        th:href="@{/images/favicon/favicon-16x16.png(v=${#dates.createNow().time})}">
+    <link th:if="${false}" rel="icon" type="image/png" sizes="16x16"
+        href="../static/images/favicon/favicon-16x16.png?v=dev">
 </head>
 
 <body class="home">
