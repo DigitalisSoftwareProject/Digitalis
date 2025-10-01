@@ -45,8 +45,16 @@ async function getDataObject(e) {
     // check triggers
     console.log(formData);
     console.log(finalObject);
+    const usernameResponse = await fetch("/api/user/name");
+    const username = await (await usernameResponse.text()).replaceAll('"', '')
+    console.log(username);
 
-});
+
+
+    const formName = location.pathname.split("/")[3]
+    return { finalObject, username, formName }
+}
+
 
 
 // function loadReferenceObjects(id) {
@@ -66,12 +74,3 @@ window.addEventListener("load", async (e) => {
     }
 });
 
-const usernameResponse = await fetch("/api/user/name");
-const username = await(await usernameResponse.text()).replaceAll('"', '')
-console.log(username);
-
-
-
-const formName = location.pathname.split("/")[3]
-return { finalObject, username, formName }
-}
