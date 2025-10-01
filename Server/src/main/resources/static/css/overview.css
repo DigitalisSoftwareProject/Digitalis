@@ -52,11 +52,18 @@ table#table {
 
 #table th,
 #table td {
-    flex: 1;
+    flex: 1 1 auto;
     min-width: 120px;
     padding: .75rem 1rem;
     text-align: left;
     white-space: nowrap;
+}
+
+/* Action-Spalte bekommt mehr Platz */
+#table th:last-child,
+#table td.action {
+    flex: 0 0 180px;
+    min-width: 180px;
 }
 
 #table #header-row th {
@@ -79,7 +86,6 @@ table#table {
     display: flex;
     flex-wrap: wrap;
     gap: .4rem;
-    min-width: 150px;
 }
 
 .action button {
