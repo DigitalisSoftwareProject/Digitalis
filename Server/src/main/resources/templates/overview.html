@@ -41,14 +41,14 @@
 
                 <!-- Action -->
                 <td class="action" th:if="${action.size() > 0}">
-                    <button th:if="${action.contains('reject')}"
-                        th:onclick="rejectObject(' + ${row[0]} + ')">Ablehnen</button>
-                    <button th:if="${action.contains('delete')}"
-                        th:onclick="deleteObject(' + ${row[0]} + ')">Löschen</button>
-                    <button th:if="${action.contains('accept')}"
-                        th:onclick="acceptObject(' + ${row[0]} + ')">Annehmen</button>
-                    <button th:if="${action.contains('publish')}"
-                        th:onclick="publishObject(' + ${row[0]} + ')">Veröffentlichen</button>
+                    <button th:if="${action.contains('reject')}" th:id="${row[0]}"
+                        th:onclick="rejectObject(this.id)">Ablehnen</button>
+                    <button th:if="${action.contains('delete')}" th:id="${row[0]}"
+                        th:onclick="deleteObject(this.id)">Löschen</button>
+                    <button th:if="${action.contains('accept')}" th:id="${row[0]}"
+                        th:onclick="acceptObject(this.id)">Annehmen</button>
+                    <button th:if="${action.contains('publish')}" th:id="${row[0]}"
+                        th:onclick="publishObject(this.id)">Veröffentlichen</button>
                     <button th:if="${action.contains('revision')}" th:id="${row[0]}"
                         th:onclick="revisionObject(this.id)">Revision</button>
                 </td>
