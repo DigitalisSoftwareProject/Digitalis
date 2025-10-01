@@ -39,7 +39,6 @@ import lombok.Setter;
 @Table(name = "dataObject", uniqueConstraints = {
         @UniqueConstraint(name = "rootIDRevision", columnNames = { "rootID", "revisionNo" }) })
 
-// Im Klassendiagramm NUR Object !!!
 public class DataObject {
 
     @Id
@@ -56,13 +55,13 @@ public class DataObject {
     /*
      * brauchen wir glaub ich nicht
      */
-    //@JsonBackReference("DataObject-User")
-    @JsonIgnoreProperties({"dataObjects", "password"})
+    // @JsonBackReference("DataObject-User")
+    @JsonIgnoreProperties({ "dataObjects", "password" })
     @JacksonXmlProperty(localName = "user")
     private User user; // Owner of the Object
 
     @ManyToOne(optional = false)
-    //@JsonBackReference("form-dataObject")
+    // @JsonBackReference("form-dataObject")
     @JsonIgnoreProperties("dataObject")
     @JacksonXmlProperty(localName = "form")
     private Form form;
@@ -79,35 +78,23 @@ public class DataObject {
 
     }
 
-    /*
-     * // REVISION !!!!!
-     * 
-     * @Column(nullable = false)
-     * private Long rootID;// ID der Revision, wird im service = objectID gesetzt,
-     * aber erst nach dem
-     * // speichern
-     * 
-     * 
-     */
+    // REVISION !!!!!
+
+    @Column(nullable = false)
+    private Long rootID;// ID der Revision, wird im service = objectID gesetzt,
+    // aber erst nach dem speichern
+
+    @Column(nullable = false) // theoretisch doppelt
+    private Integer revisionNo; // Revisionsnummer
+
+    @Column(name = "current", nullable = false)
+    private Boolean isCurrent = false; // aktuelle Version, nur 1 darf true sein pro Object
+
+    // DIREKTER Vorgänger
     @ManyToOne
-    @JoinColumn(name = "predecessorID") // (=Vorgänger)???
+    @JoinColumn(name = "predecessorId")
     private DataObject predecessor;
 
-    /*
-     * @Column(nullable = false)
-     * 
-     * @NotNull
-     * private Integer revisionNo; // Revisionsnummer
-     * 
-     * 
-     */
-    /*
-     * @Column(name = "current", nullable = false)
-     * private Boolean isCurrent = false; // aktuelle Version, nur 1 darf true sein
-     * pro Object
-     * 
-     * 
-     */
     public void setStatus(Status status) {
         this.status = status;
     }
@@ -122,6 +109,18 @@ public class DataObject {
 
     public void setCreationDate(@NotNull Date creationDate) {
         this.creationDate = creationDate;
+    }
+
+    public void setRootID(Long rootID) {
+        this.rootID = rootID;
+    }
+
+    public void setRevisionNo(Integer revisionNo) {
+        this.revisionNo = revisionNo;
+    }
+
+    public void setIsCurrent(Boolean isCurrent) {
+        this.isCurrent = isCurrent;
     }
 
     public Form getForm() {
@@ -152,7 +151,19 @@ public class DataObject {
         this.objectAttributes = objectAttributes;
     }
 
-    public void setPredecessor(DataObject predecessor) {
-        this.predecessor = predecessor;
+    public Long getRootID() {
+        return rootID;
+    }
+
+    public Integer getRevisionNo() {
+        return revisionNo;
+    }
+
+    public Boolean getIsCurrent() {
+        return isCurrent;
+    }
+
+    public DataObject getPredecessor() {
+        return predecessor;
     }
 }

@@ -5,12 +5,13 @@ import de.sopro.repository.FormRepository;
 import de.sopro.repository.NotificationboxRepository;
 import de.sopro.repository.ObjectRepository;
 import de.sopro.repository.UserRepository;
+import de.sopro.service.RevisionService;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-import de.sopro.model.DataObject;
 
 import javax.xml.crypto.Data;
 import java.time.LocalDate;
@@ -21,20 +22,23 @@ import java.util.Optional;
 
 @Controller
 public class UserController {
- 
+
     @Autowired
     FormRepository formRepository;
-     
+
     @Autowired
     ObjectRepository objectRepository;
-    
+
     @Autowired
     NotificationboxRepository notificationboxRepository;
-    
+
     @Autowired
     UserRepository userRepository;
 
-    public List<HomepageObjects> allForms(String link){
+    @Autowired
+    RevisionService revisionService;
+
+    public List<HomepageObjects> allForms(String link) {
         List<HomepageObjects> formList = new ArrayList<>();
         List<Form> formRepoList = (List<Form>) formRepository.findAll();
         for (Form form : formRepoList) {
@@ -52,7 +56,8 @@ public class UserController {
             Optional<List<DataObject>> maybeObjects = objectRepository.findByForm(form);
             if (maybeObjects.isPresent()) {
                 List<DataObject> dataObjectList = maybeObjects.get();
-                // Frontend needs a 2D-List: first rows (all objects), then columns (object attributes)
+                // Frontend needs a 2D-List: first rows (all objects), then columns (object
+                // attributes)
                 List<List<String>> objects = new ArrayList<>();
                 for (DataObject dataObject : dataObjectList) {
                     if (dataObject.getStatus() == status) {
@@ -76,23 +81,24 @@ public class UserController {
         }
     }
 
-    public List<List<String>> tableOfOwnObjects(String formName, String username){
+    public List<List<String>> tableOfOwnObjects(String formName, String username) {
         Optional<Form> maybeForm = formRepository.findByName(formName);
-        if (maybeForm.isPresent()){
+        if (maybeForm.isPresent()) {
             Form form = maybeForm.get();
             Optional<User> maybeUser = userRepository.findByUsername(username);
-            if (maybeUser.isPresent()){
+            if (maybeUser.isPresent()) {
                 User user = maybeUser.get();
                 Optional<List<DataObject>> maybeObjects = objectRepository.findByUser(user);
-                if (maybeObjects.isPresent()){
+                if (maybeObjects.isPresent()) {
                     List<DataObject> dataObjectList = maybeObjects.get();
                     List<DataObject> formDataObjectList = new ArrayList<>();
-                    for (DataObject dataObject : dataObjectList){
-                        if (dataObject.getForm() == form){
+                    for (DataObject dataObject : dataObjectList) {
+                        if (dataObject.getForm() == form) {
                             formDataObjectList.add(dataObject);
                         }
                     }
-                    // Frontend needs a 2D-List: first rows (all objects), then columns (object attributes)
+                    // Frontend needs a 2D-List: first rows (all objects), then columns (object
+                    // attributes)
                     List<List<String>> objects = new ArrayList<>();
                     for (DataObject dataObject : formDataObjectList) {
                         List<String> objectattributes = new ArrayList<>();
@@ -144,7 +150,7 @@ public class UserController {
     }
 
     @GetMapping("/user/eigeneobjekte/meldeformulare")
-    public String ownObjectListForm(Model model){
+    public String ownObjectListForm(Model model) {
         List<HomepageObjects> websiteObjects = allForms("/user/meldeformular/objekte/eigene/");
         model.addAttribute("items", websiteObjects);
         return "list";
@@ -157,16 +163,16 @@ public class UserController {
         model.addAttribute("items", websiteObjects);
         return "list";
     }
-    
+
     // Returns the page to fill a specific form
     @GetMapping("/user/meldeformulare/{name}")
     public String fillForm(@PathVariable String name, Model model) {
         Optional<Form> maybeForm = formRepository.findByName(name);
-        if (maybeForm.isPresent()){
+        if (maybeForm.isPresent()) {
             Form form = maybeForm.get();
             model.addAttribute("title", form.getName());
             List<Attribute> attributes = form.getAttributes();
-            //INNERHALB DER ATTRIBUTES SIND BEREITS DIE TRIGGER
+            // INNERHALB DER ATTRIBUTES SIND BEREITS DIE TRIGGER
             System.out.println(attributes.size());
             model.addAttribute("items", attributes);
             return "userForm";
@@ -232,7 +238,7 @@ public class UserController {
 
     // Returns a list of a specific form of all released objects
     @GetMapping("/user/meldeformular/objekte/öffentlich/{name}")
-    public String releasedObjects (@PathVariable String name, Model model){
+    public String releasedObjects(@PathVariable String name, Model model) {
         Optional<Form> maybeForm = formRepository.findByName(name);
         if (maybeForm.isPresent()) {
             Form form = maybeForm.get();
@@ -246,7 +252,8 @@ public class UserController {
                 strings.add(attribute.getName());
             }
             model.addAttribute("attributes", strings);
-            // Frontend needs a 2D-List: first rows (all objects), then columns (object attributes)
+            // Frontend needs a 2D-List: first rows (all objects), then columns (object
+            // attributes)
             List<List<String>> table = tableOfObjects(Status.RELEASED, name);
             if (table != null) {
                 model.addAttribute("items", table);
@@ -266,16 +273,45 @@ public class UserController {
     @GetMapping("/user/objekt/{objektID}/revision")
     public String fillRevision(@PathVariable Long objektID, Model model) {
         Optional<DataObject> maybeObject = objectRepository.findById(objektID);
-        if (maybeObject.isPresent()) {
-            DataObject dataObject = maybeObject.get();
-            model.addAttribute("title", "test");
-            model.addAttribute("items", dataObject);
-            return "userForm";
-        } else {
-            model.addAttribute("error", "Objekt konnte nicht gefunden werden");
+        if (maybeObject.isEmpty()) {
+            model.addAttribute("error", "Objekt mit ID" + objektID + "konnte nicht gefunden werden.");
             return "error";
         }
+        DataObject dataObject = maybeObject.get();
+        // is it the current version?
+        if (!dataObject.getIsCurrent()) { // is not the current version
+            Optional<DataObject> currentVersion = revisionService.getCurrentVersion(dataObject.getRootID());
+
+            if (currentVersion.isPresent()) {
+                Long currentObjectID = currentVersion.get().getObjectID();
+                return "redirect:/user/objekt/" + currentObjectID + "/revision"; // pfad??;
+            } else {
+                model.addAttribute("error", "Kein aktuelle Version für dieses Objekt gefunden"); // sollte eigtl nicht
+                                                                                                 // passieren, wird
+                                                                                                 // vorher geprüft
+                return "error";
+            }
+        }
+        // von dir (Shaham):
+        model.addAttribute("title", "test");
+        model.addAttribute("items", dataObject);
+        // von mir ergänzt (Kathi): wenn es unsinn ist gerne löschen :)
+        model.addAttribute("isRevision", true); // für frontend maybe???
+        model.addAttribute("rootID", dataObject.getRootID());
+        return "userForm";
     }
+
+    /*
+     * if (maybeObject.isPresent()) {
+     * DataObject dataObject = maybeObject.get();
+     * model.addAttribute("title", "test");
+     * model.addAttribute("items", dataObject);
+     * return "userForm";
+     * } else {
+     * model.addAttribute("error", "Objekt konnte nicht gefunden werden");
+     * return "error";
+     * }
+     */
 
     // Returns the page of the user settings
     @GetMapping("/user/einstellungen")

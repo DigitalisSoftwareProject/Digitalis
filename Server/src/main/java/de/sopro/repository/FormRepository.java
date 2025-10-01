@@ -8,6 +8,5 @@ import java.util.Optional;
 
 public interface FormRepository extends CrudRepository<Form, Long> {
     Optional<Form> findByName(String name);
-    //Optional<Form> findById(Integer formId);
 
 }
