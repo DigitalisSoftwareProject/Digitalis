@@ -33,6 +33,17 @@ import androidx.compose.ui.unit.sp
 
 import com.example.myapplication.ui.navigation.AppDestination
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.layout.ContentScale
+import com.example.myapplication.R
+
+// Icons
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Login
+import androidx.compose.material3.Icon
+
 @Composable
 fun LoginScreen(
     navController: NavHostController,
@@ -43,21 +54,17 @@ fun LoginScreen(
     var password by remember { mutableStateOf("") }
     var baseUrl by remember { mutableStateOf(viewModel.getCurrenetBaseURl()) }
 
-    // Observe the login state
+
     val loginState by viewModel.loginState
 
-    // Handle navigation when login is successful
+
     LaunchedEffect(loginState) {
         when (loginState) {
             is LoginState.Success -> {
-                // Navigate to home screen after successful login
                 navController.navigateTopLevel(AppDestination.HomeDestination)
-                // Reset the state to prevent re-navigation
                 viewModel.resetState()
             }
-            else -> {
-                // Do nothing for other states
-            }
+            else -> {}
         }
     }
     Box(modifier = Modifier.fillMaxSize()) {
@@ -66,13 +73,24 @@ fun LoginScreen(
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text("Login")
+
+            Image(
+                painter = painterResource(id = R.drawable.blume),
+                contentDescription = "Digitalis Logo",
+                modifier = Modifier
+                    .height(150.dp)
+                    .padding(vertical = 16.dp),
+                contentScale = ContentScale.Fit
+            )
 
             OutlinedTextField(
                 value = username,
                 onValueChange = { username = it },
                 label = { Text("Name") },
-                enabled = loginState !is LoginState.Loading
+                enabled = loginState !is LoginState.Loading,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
             )
 
             OutlinedTextField(
@@ -80,21 +98,33 @@ fun LoginScreen(
                 onValueChange = { password = it },
                 label = { Text("Passwort") },
                 enabled = loginState !is LoginState.Loading,
-                visualTransformation = PasswordVisualTransformation(), // Versteckt die Zeichen als Punkte
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password) // Optimiert die Tastatur
+                visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
             )
+
 
             Button(
                 onClick = { viewModel.login(username, password) },
-                modifier = Modifier.padding(16.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
                 enabled = loginState !is LoginState.Loading && baseUrl.isNotBlank()
             ) {
                 if (loginState is LoginState.Loading) {
                     CircularProgressIndicator(color = Color.White)
                 } else {
+                    Icon(
+                        imageVector = Icons.Default.Login,
+                        contentDescription = "Login Icon",
+                        modifier = Modifier.padding(end = 8.dp)
+                    )
                     Text("Login")
                 }
             }
+
 
             Button(
                 onClick = { navController.navigateTopLevel(AppDestination.RegistrationDestination)},
@@ -106,7 +136,6 @@ fun LoginScreen(
                     Text("Register")
                 }
             }
-
         }
 
         OutlinedTextField(
@@ -116,7 +145,8 @@ fun LoginScreen(
                 viewModel.updateBaseUrl(it)
             },
             label = {
-                Text(text ="Base URL",
+                Text(
+                    text ="Base URL",
                     style = TextStyle(
                         color = Color.Gray,
                         fontSize = 10.sp,
@@ -127,7 +157,7 @@ fun LoginScreen(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .padding(horizontal = 32.dp, vertical = 8.dp),
+                .padding(horizontal = 12.dp, vertical = 8.dp),
             textStyle = TextStyle(
                 fontSize = 10.sp,
                 color = Color.Gray
