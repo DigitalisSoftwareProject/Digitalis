@@ -11,7 +11,7 @@ function acceptObject(id) {
 }
 
 function publishObject(id) {
-    changeStatus(id, "PUBLISHED")
+    changeStatus(id, "RELEASED")
 }
 
 function changeStatus(id, status) {
