@@ -29,6 +29,11 @@ import androidx.navigation.NavHostController
 import com.example.myapplication.model.DataObject
 import com.example.myapplication.ui.navigation.AppDestination
 import com.example.myapplication.ui.navigation.navigateTopLevel
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -360,4 +365,9 @@ private fun chipLabelForStatus(s: String): Color {
         listOf("rejected","declined","closed","error","failed").any { key.contains(it) } -> Color(0xFF7F0000)
         else -> MaterialTheme.colorScheme.onSecondaryContainer
     }
+}
+
+
+private fun Long.toDateString(pattern: String = "dd.MM.yyyy"): String {
+    return SimpleDateFormat(pattern, Locale.GERMAN).format(Date(this))
 }

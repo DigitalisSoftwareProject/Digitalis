@@ -9,6 +9,9 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
+<<<<<<< HEAD
+    <list default="true" id="2c50498d-b78a-4fbf-a1ed-81f67f8b0ae8" name="Changes" comment="added screen and some backend connectivity for my Objects Screen. Missing Real Connection, Edit screen (revision). Need to adapt DataObjects class" />
+=======
     <list default="true" id="2c50498d-b78a-4fbf-a1ed-81f67f8b0ae8" name="Changes" comment="added screen and some backend connectivity for my Objects Screen. Missing Real Connection, Edit screen (revision). Need to adapt DataObjects class">
       <change beforePath="$PROJECT_DIR$/.gradle/8.13/executionHistory/executionHistory.bin" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/executionHistory/executionHistory.bin" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.gradle/8.13/executionHistory/executionHistory.lock" beforeDir="false" afterPath="$PROJECT_DIR$/.gradle/8.13/executionHistory/executionHistory.lock" afterDir="false" />
@@ -23,6 +26,7 @@
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/myapplication/ui/loginRegistration/LoginScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/myapplication/ui/loginRegistration/LoginScreen.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/app/src/main/java/com/example/myapplication/ui/openDataObjects/ShowMyDataObjectsScreen.kt" beforeDir="false" afterPath="$PROJECT_DIR$/app/src/main/java/com/example/myapplication/ui/openDataObjects/ShowMyDataObjectsScreen.kt" afterDir="false" />
     </list>
+>>>>>>> faa170ac8cd0d802a7a04f7ecbea01649cb2b8c1
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
