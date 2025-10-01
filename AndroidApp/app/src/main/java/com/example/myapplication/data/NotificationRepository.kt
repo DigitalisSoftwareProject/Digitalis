@@ -11,8 +11,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 
 interface NotificationRepository {
-    fun getAllForms(): Flow<List<Form>>
-    fun getFormByName(name: String): Flow<Form?>
+    fun getAllNotificationsByName(username: String): Flow<List<Notification>>
 }
 
 
