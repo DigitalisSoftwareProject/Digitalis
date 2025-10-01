@@ -16,6 +16,15 @@ document.getElementById("form").addEventListener("submit", async (e) => {
 document.getElementById("revisionForm")?.addEventListener("submit", async (e) => {
     const { finalObject, username, formName } = await getDataObject(e);
 
+    const response = await fetch(`/api/user/objekt/revision/${location.pathname.split("/")[3]}`,
+        {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(finalObject)
+        })
+
 });
 
 
