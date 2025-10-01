@@ -20,6 +20,7 @@
             <h1 th:text="${title}"></h1>
             <h2>Bitte füllen Sie das Meldeformular aus</h2>
         </div>
+        <!-- <form action="" th:id="${actiontype == 'revision' ? revisionForm : form}"> -->
         <form action="" id="form">
             <div class="form-input" th:each="item : ${items}">
                 <label th:for="${item.name}">
@@ -28,17 +29,21 @@
                     <div th:text="${item.attributeType}" class="input-datatype">2</div>
                 </label>
                 <!-- inputs for different datatypes -->
-                <input th:if="${item.attributeType.name() == 'STRING'}" type="text" th:name="${item.name}"
-                    th:id="${item.name}" th:attr="required=${item.required}">
+                <input th:if="${item.attributeType.name() == 'STRING'}" type="text"
+                    th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
+                    th:attr="required=${item.required}">
 
-                <input th:if="${item.attributeType.name() == 'INTEGER'}" type="number" step="1" th:name="${item.name}"
-                    th:id="${item.name}" th:attr="required=${item.required}">
+                <input th:if="${item.attributeType.name() == 'INTEGER'}" type="number" step="1"
+                    th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
+                    th:attr="required=${item.required}">
 
                 <input th:if="${item.attributeType.name() == 'DOUBLE'}" type="number" pattern="[0-9,]+"
-                    th:name="${item.name}" th:id="${item.name}" th:attr="required=${item.required}">
+                    th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
+                    th:attr="required=${item.required}">
 
-                <input th:if="${item.attributeType.name() == 'DATE'}" type="date" th:name="${item.name}"
-                    th:id="${item.name}" th:attr="required=${item.required}">
+                <input th:if="${item.attributeType.name() == 'DATE'}" type="date"
+                    th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
+                    th:attr="required=${item.required}">
             </div>
             <div class="information">Pflichtfelder sind mit * markiert</div>
             <input type="submit" value="submit">

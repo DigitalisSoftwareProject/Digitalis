@@ -1,7 +1,167 @@
-.form-input {
-    display: flex;
+/* Seite & Header */
+.content {
+    max-width: 60rem;
+    width: min(90vw, 60rem);
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
 }
 
-.input-datatype {
-    color: grey;
+.content .header h1 {
+    margin: 0 0 .25rem 0;
+    line-height: 1.2;
+    color: rgb(30, 40, 60);
+    text-align: center;
+}
+
+.content .header h2 {
+    margin: 0 0 1.5rem 0;
+    font-weight: 500;
+    color: rgb(30, 40, 60);
+    text-align: center;
+}
+
+/* Formular-Spaltenraster */
+.content #form {
+    display: grid;
+    gap: 1rem;
+}
+
+/* Eine Zeile: Label links und Feld rechts */
+.content #form .form-input {
+    display: grid;
+    grid-template-columns: 18rem 1fr;
+    /* feste Labelbreite | flexibles Feld */
+    column-gap: 1rem;
+    align-items: center;
+    padding: .125rem 0;
+}
+
+/* Labelblock (enthält Feldname + Datentyp-Badge) */
+.content #form .form-input>label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 600;
+    color: #0f172a;
+    /* sehr dunkles Grau */
+    line-height: 1.2;
+    min-width: 0;
+    /* verhindert Überlauf bei langen Namen */
+}
+
+/* Feldname links wächst, Badge bleibt rechts kompakt */
+.content #form .form-input>label>div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    word-break: break-word;
+}
+
+/* Datentyp-Badge*/
+.content #form .input-datatype {
+    flex: 0 0 auto;
+    padding: .1rem .5rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    letter-spacing: .02em;
+    background: #f3f4f6;
+    color: #6b7280;
+    border: 1px solid #e5e7eb;
+    user-select: none;
+}
+
+/* Eingabefelder rechts */
+.content #form .form-input>input[type="text"],
+.content #form .form-input>input[type="number"],
+.content #form .form-input>input[type="date"] {
+    width: 100%;
+    padding: .625rem .75rem;
+    border: 1px solid #e5e7eb;
+    border-radius: .5rem;
+    background: #fff;
+    color: #111827;
+    font-size: 1rem;
+    line-height: 1.4;
+    outline: none;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.content #form .form-input>input::placeholder {
+    color: #9ca3af;
+}
+
+
+.content #form .form-input>input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
+}
+
+/* Invalid subtil rot 
+.content #form .form-input>input:invalid {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, .08);
+}*/
+
+/* Nummern-Pfeile (WebKit) neutralisieren */
+.content #form .form-input>input[type="number"]::-webkit-outer-spin-button,
+.content #form .form-input>input[type="number"]::-webkit-inner-spin-button {
+    margin: 0;
+}
+
+/* Infozeile */
+.content #form .information {
+    margin-top: .25rem;
+    font-size: .875rem;
+    color: #6b7280;
+}
+
+/* Submit-Button  */
+.content #form>input[type="submit"] {
+    display: block;
+    width: 50%;
+    margin: 1rem auto 0;
+    padding: 0.7rem;
+    background: rgb(44, 64, 104);
+    /* Primärblau */
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.content #form>input[type="submit"]:hover {
+    background: #1458CC;
+    transform: scale(1.02);
+}
+
+.content #form>input[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+
+/* Responsiv: unter 700px Label über dem Feld */
+@media (max-width: 700px) {
+    .content #form .form-input {
+        grid-template-columns: 1fr;
+        row-gap: .5rem;
+        align-items: stretch;
+    }
+
+    .content #form>input[type="submit"] {
+        width: 100%;
+    }
+}
+
+/* sehr lange Feldnamen */
+@supports (-webkit-line-clamp: 2) {
+    .content #form .form-input>label>div:first-child {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        /* max. zwei Zeilen, dann Umbruch */
+        overflow: hidden;
+    }
 }

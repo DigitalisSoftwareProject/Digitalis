@@ -2,6 +2,7 @@ package com.example.myapplication.model
 
 import kotlinx.serialization.Serializable
 
+//types a Value can have
 @Serializable
 enum class AttributeType {
     STRING,

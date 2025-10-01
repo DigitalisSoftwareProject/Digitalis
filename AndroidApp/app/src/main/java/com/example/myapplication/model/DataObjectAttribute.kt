@@ -2,6 +2,7 @@ package com.example.myapplication.model
 
 import kotlinx.serialization.Serializable
 
+//One Attribute of a dataObject that holds data
 @Serializable
 data class DataObjectAttribute (
     val objectAttributeId: Long,

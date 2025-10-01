@@ -1,5 +1,6 @@
 package com.example.myapplication.model
 
+//a Attribute for sending to the Server
 data class SendDataObjectAttributes(
     val attributeType: AttributeType,
     val attributevalue: String,

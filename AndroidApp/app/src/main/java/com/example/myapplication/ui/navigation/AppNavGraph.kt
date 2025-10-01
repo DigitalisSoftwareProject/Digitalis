@@ -201,14 +201,14 @@ sealed class AppDestination(
     }
 
     data object RevisionDestination : AppDestination(
-        route = "dataObject/{${RouteArgs2.OLD_DATAOBJECT_ID}}",
+        route = "oldDataObject/{${RouteArgs2.OLD_DATAOBJECT_ID}}",
         titleRes = R.string.revision_title,
         arguments = listOf(
             navArgument(RouteArgs2.OLD_DATAOBJECT_ID) { type = NavType.LongType }
         )
     ) {
         const val ARG_ID = "oldDataObjectId"
-        fun createRoute(id: Long) = "oldataObject/$id"
+        fun createRoute(id: Long) = "oldDataObject/$id"
     }
 
     data object FormDetailDestination : AppDestination(

@@ -126,7 +126,7 @@ fun FormDetailScreen(
 
                     Spacer(modifier = Modifier.height(24.dp))
 
-                    // Attribute als Eingabefelder
+                    // Attribute als Eingabefelder - für alle attribute in der Attribut Liste
                     currentForm.attributeList.forEach { attribute ->
                         AttributeInputField(
                             attribute = attribute,
