@@ -82,7 +82,8 @@ import java.util.Locale
 fun HomeScreen(
     navController: NavHostController,
     modifier: Modifier = Modifier,
-    vm: HomeViewModel = viewModel(factory = HomeViewModel.Factory)
+    vm: HomeViewModel = viewModel(factory = HomeViewModel.Factory),
+    navigateBack: () -> Unit = {}
 ) {
     val uiState by if (LocalInspectionMode.current) {
         vm.uiState.collectAsState()

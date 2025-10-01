@@ -38,12 +38,14 @@ import androidx.navigation.NavHostController
 import com.example.myapplication.model.Form
 import com.example.myapplication.ui.formFillout.FormFilloutViewModel.FormFilloutViewModel
 import com.example.myapplication.ui.navigation.AppDestination
+import com.example.myapplication.ui.navigation.navigateTopLevel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FormFilloutScreen(
     navController: NavHostController,
     modifier: Modifier = Modifier,
+    navigateBack: () -> Unit,
     vm: FormFilloutViewModel = viewModel(factory = FormFilloutViewModel.Factory)
 ) {
     val uiState by if (LocalInspectionMode.current) {
@@ -67,7 +69,7 @@ fun FormFilloutScreen(
             CenterAlignedTopAppBar(
                 title = { Text("Formulare", color = Color.White) },
                 navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
+                    IconButton(onClick = { navController.navigateTopLevel(AppDestination.HomeDestination) }) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Zurück", tint = Color.White)
                     }
                 },
