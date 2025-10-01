@@ -93,4 +93,9 @@ public class Form {
     public Long getFormId() {
         return formId;
     }
+
+    public Form(String description, String name) {
+        this.description = description;
+        this.name = name;
+    }
 }

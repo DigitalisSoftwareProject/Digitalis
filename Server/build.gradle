@@ -56,10 +56,14 @@ dependencies {
 
 	testCompileOnly 'org.projectlombok:lombok'
 	testAnnotationProcessor 'org.projectlombok:lombok'
+	// testImplementation "com.h2databast:h2"
 }
 
 test {
 	useJUnitPlatform()
+	testLogging {
+		events "PASSED", "FAILED", "SKIPPED"
+	}
 }
 
 // Make implicit dependency explicit

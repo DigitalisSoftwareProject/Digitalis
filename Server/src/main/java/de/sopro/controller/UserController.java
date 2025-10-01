@@ -273,32 +273,30 @@ public class UserController {
     @GetMapping("/user/objekt/{objektID}/revision")
     public String fillRevision(@PathVariable Long objektID, Model model) {
         Optional<DataObject> maybeObject = objectRepository.findById(objektID);
-        if (maybeObject.isEmpty()) {
+        if (maybeObject.isEmpty()){
             model.addAttribute("error", "Objekt mit ID" + objektID + "konnte nicht gefunden werden.");
             return "error";
         }
         DataObject dataObject = maybeObject.get();
-        // is it the current version?
-        if (!dataObject.getIsCurrent()) { // is not the current version
+        //is it the current version?
+        if(!dataObject.getIsCurrent()){ //is not the current version
             Optional<DataObject> currentVersion = revisionService.getCurrentVersion(dataObject.getRootID());
-
-            if (currentVersion.isPresent()) {
-                Long currentObjectID = currentVersion.get().getObjectID();
-                return "redirect:/user/objekt/" + currentObjectID + "/revision"; // pfad??;
-            } else {
-                model.addAttribute("error", "Kein aktuelle Version für dieses Objekt gefunden"); // sollte eigtl nicht
-                                                                                                 // passieren, wird
-                                                                                                 // vorher geprüft
-                return "error";
-            }
+        
+        if(currentVersion.isPresent()){
+            Long currentObjectID = currentVersion.get().getObjectID();
+            return  //pfad??;
+        } else {
+            model.addAttribute("error", "Kein aktuelle Version für dieses Objekt gefunden"); //sollte eigtl nicht passieren, wird vorher geprüft
+            return "error";
         }
-        // von dir (Shaham):
-        model.addAttribute("title", "test");
-        model.addAttribute("items", dataObject);
-        // von mir ergänzt (Kathi): wenn es unsinn ist gerne löschen :)
-        model.addAttribute("isRevision", true); // für frontend maybe???
-        model.addAttribute("rootID", dataObject.getRootID());
-        return "userForm";
+    }
+    //von dir (Shaham):
+    model.addAttribute("title", "test");
+    model.addAttribute("items", dataObject);
+    //von mir ergänzt (Kathi): wenn es unsinn ist gerne löschen :)
+    model.addAttribute("isRevision", true); //für frontend maybe???
+    model.addAttribute("rootID", dataObject.getRootID());
+    return "userForm";
     }
 
     /*

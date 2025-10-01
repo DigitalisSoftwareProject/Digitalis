@@ -417,6 +417,13 @@ public class AdminController {
                 DataObject object = maybeObject.get();
                 object.setStatus(status);
                 objectRepository.save(object);
+                // Create a Notification to the user that the status of his object has changed
+                UserNotification userNotification = new UserNotification();
+                userNotification.setDataObject(object);
+                userNotification.setContent("Status geändert");
+                userNotification.setRead(false);
+                userNotification.setGeneralUser(object.getUser());
+                notificationboxRepository.save(userNotification);
                 return ResponseEntity.status(HttpStatus.SEE_OTHER).location(URI.create("/admin/home")).build();
             } else {
                 return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();

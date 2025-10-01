@@ -1,4 +1,4 @@
-package com.example.myapplication.ui.dataObjects
+package com.example.myapplication.ui.openDataObjects
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
@@ -9,21 +9,26 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.myapplication.DigitalisApplication
 import com.example.myapplication.data.DataObjectRepository
+import com.example.myapplication.data.TokenManager
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import com.example.myapplication.model.DataObject
+import com.example.myapplication.network.NetworkModule
 import com.example.myapplication.ui.navigation.AppDestination
 import kotlin.coroutines.cancellation.CancellationException
 
 class DataObjectDetailViewModel(
     savedStateHandle: SavedStateHandle,
     //übergabe des Repos
-    private val dataObjectRepository: DataObjectRepository
-    //private val dataObjectRepository: FakeDataObjectRepository
+    private val dataObjectRepository: DataObjectRepository,
+    private val tokenManager: TokenManager
 ) : ViewModel() {
+
+    //User name
+    private val currentUsername = tokenManager.getUsername() ?: "unknown"
 
     //die Id des Objektes
     private val dataObjectId: Long = savedStateHandle[AppDestination.DataObjectDetailDestination.ARG_ID] ?: -1
@@ -44,24 +49,7 @@ class DataObjectDetailViewModel(
         }
     }
 
-    fun synchronizeDataObjects() {
-        if(_isSyncing.value) return
-
-        viewModelScope.launch {
-            _isSyncing.value = true
-            try{
-                dataObjectRepository.syncAll()
-            } catch(e: CancellationException) {
-                throw e //always throw this exeption
-            } catch(e: Exception) {
-                //handle other exeptions
-            } finally {
-                _isSyncing.value = false
-            }
-        }
-    }
-
-
+    fun getCurrentUsername(): String = currentUsername
 
     companion object {
         fun createFactory(dataObjectId: Long): ViewModelProvider.Factory {
@@ -73,7 +61,8 @@ class DataObjectDetailViewModel(
                     }
                     DataObjectDetailViewModel(
                         savedStateHandle = savedStateHandle,
-                        dataObjectRepository = application.container.dataObjectRepository
+                        dataObjectRepository = application.container.dataObjectRepository,
+                        tokenManager = NetworkModule.provideTokenManager(application.applicationContext)
                     )
                 }
             }
@@ -81,7 +70,6 @@ class DataObjectDetailViewModel(
     }
 }
 
-// Update the UI State to match what your Composable expects
 data class DataObjectDetailScreenUiState(
     val dataObjects: List<DataObject>
 )

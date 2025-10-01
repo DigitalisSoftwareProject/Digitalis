@@ -21,7 +21,7 @@ build-gradle:
   script:
     - cd ./Server
     - chmod +x gradlew
-    - ./gradlew assemble
+    - ./gradlew build
     #- ls Server/build/libs
     #- ls -a Server
 

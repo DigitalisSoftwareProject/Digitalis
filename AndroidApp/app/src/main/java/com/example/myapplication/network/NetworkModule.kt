@@ -5,6 +5,7 @@ import com.example.myapplication.data.ConfigRepository
 import com.example.myapplication.data.TokenManager
 import com.example.myapplication.network.api.AuthService
 import com.example.myapplication.network.api.DataObjectService
+import com.example.myapplication.network.api.FormService
 import okhttp3.ConnectionPool
 import okhttp3.Dns
 import okhttp3.OkHttpClient
@@ -17,7 +18,8 @@ object NetworkModule {
     private var configRepository: ConfigRepository? = null
 
     // Default URL when nothing is configured
-    private const val DEFAULT_BASE_URL = "http://134.245.1.240:1100/"
+    //private const val DEFAULT_BASE_URL = "http://134.245.1.240:1100/"
+    private const val DEFAULT_BASE_URL = "http://10.0.2.2:8080/"
 
     fun initialize(context: Context) {
         configRepository = ConfigRepository(context)
@@ -78,6 +80,10 @@ object NetworkModule {
         return retrofit.create(DataObjectService::class.java)
     }
 
+    fun provideFormService(retrofit: Retrofit): FormService {
+        return retrofit.create(FormService::class.java)
+    }
+
     fun updateBaseUrl(newBaseUrl: String) {
         android.util.Log.d("NetworkModule", "=== Updating Base URL ===")
         android.util.Log.d("NetworkModule", "Old URL: ${configRepository?.getBaseUrl()}")
@@ -123,6 +129,7 @@ object NetworkModule {
         """.trimIndent()
     }
 
+    /*
     // Test method to verify URL changes work
     fun testUrlChanges() {
         android.util.Log.d("NetworkModule", "=== Testing URL Changes ===")
@@ -134,4 +141,6 @@ object NetworkModule {
         updateBaseUrl("http://134.245.1.240:1100/")
         android.util.Log.d("NetworkModule", "After setting 1100: ${getCurrentBaseUrl()}")
     }
+
+     */
 }
