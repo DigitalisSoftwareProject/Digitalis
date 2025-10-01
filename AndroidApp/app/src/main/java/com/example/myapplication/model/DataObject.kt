@@ -15,7 +15,7 @@ data class DataObject (
     val creationDate: Long,
     @Embedded
     val user: User? = null,
-    val form: Form? = null,
+    val form: Form,
     val objectAttributes: List<DataObjectAttribute>,
     val status: Status
 )

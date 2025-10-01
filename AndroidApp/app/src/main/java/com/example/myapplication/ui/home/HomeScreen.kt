@@ -13,21 +13,29 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -36,9 +44,11 @@ import androidx.compose.material3.ModalDrawerSheet
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -51,6 +61,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -60,9 +72,9 @@ import com.example.myapplication.model.User
 import com.example.myapplication.ui.home.UserDrawerContent
 import com.example.myapplication.ui.navigation.AppDestination
 import com.example.myapplication.ui.navigation.navigateTopLevel
-import java.util.Date
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -89,7 +101,7 @@ fun HomeScreen(
                 firstname = "John",
                 lastname = "Doe",
                 address = "Default Address",
-                birthdate = 1012313,
+                birthdate = 10L,
             )
         )
     }
@@ -102,29 +114,28 @@ fun HomeScreen(
             UserDrawerContent(
                 user = user,
                 onEditClick = { showEditDialog = true },
-                onCloseDrawer = {
-                    scope.launch {
-                        drawerState.close()
-                    }
-                }
+                onCloseDrawer = { scope.launch { drawerState.close() } }
             )
         }
     ) {
         Scaffold(
             topBar = {
                 TopAppBar(
-                    title = { Text("Home") },
+                    title = {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        }
+                    },
                     navigationIcon = {
-                        IconButton(
-                            onClick = {
-                                scope.launch {
-                                    drawerState.open()
-                                }
-                            }
-                        ) {
+                        IconButton(onClick = { scope.launch { drawerState.open() } }) {
                             Icon(Icons.Default.Menu, contentDescription = "Menu")
                         }
                     },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color(0xFF2C4068),
+                        titleContentColor = Color.White,
+                        navigationIconContentColor = Color.White,
+                        actionIconContentColor = Color.White
+                    ),
                     actions = {
                         Box {
                             BadgedBox(
@@ -196,38 +207,58 @@ fun HomeScreen(
                 )
             }
         ) { paddingValues ->
-            Column(
+            Surface(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
+                color = MaterialTheme.colorScheme.surface
             ) {
-                Text("Home Screen")
-
-                Button(
-                    onClick = {
-                        navController.navigateTopLevel(AppDestination.ShowDataObjectsDestination)
-                    },
-                    modifier = Modifier.padding(16.dp)
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text("Show DataObjects")
-                }
+                    HeroHeader()
+                    ElevatedCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(20.dp)
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Text(
+                                "Optionen:",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold
+                            )
 
-                Button(
-                    onClick = {
-                        navController.navigateTopLevel(AppDestination.ShowMyDataObjectsDestination)
+                            ActionButton(
+                                text = "Meldeformualre Ansehen",
+                                icon = Icons.Default.List
+                            ) {
+                                navController.navigateTopLevel(AppDestination.ShowDataObjectsDestination)
+                            }
+
+                            ActionButton(
+                                text = "Eigene Objekte Ansehen",
+                                icon = Icons.Default.AccountCircle
+                            ) {
+                                navController.navigateTopLevel(AppDestination.ShowMyDataObjectsDestination)
+                            }
+
+                            ActionButton(
+                                text = "Meldeformular einreichen",
+                                icon = Icons.Default.Description
+                            ) {
+                                navController.navigateTopLevel(AppDestination.FormFilloutDestination)
+                            }
+                        }
                     }
-                ) {
-                    Text("Show my Objects")
-                }
-
-                Button(
-                    onClick = {
-                        navController.navigateTopLevel(AppDestination.FormFilloutDestination)
-                    }
-                ) {
-                    Text("Form Fillout")
                 }
             }
         }
@@ -246,6 +277,77 @@ fun HomeScreen(
 }
 
 @Composable
+private fun HeroHeader() {
+    ElevatedCard(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.elevatedCardColors(
+            containerColor = Color(0xFF2C4068)
+        )
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.05f),
+                            Color.Transparent
+                        )
+                    )
+                )
+                .padding(20.dp)
+        ) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    "DIGITALIS",
+                    color = Color.White,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    "Digitalisierung ab der Wurzel",
+                    color = Color.White.copy(alpha = 0.95f),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+        }
+    }
+}
+
+
+
+@Composable
+private fun ActionButton(
+    text: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    onClick: () -> Unit
+) {
+    FilledTonalButton(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(icon, contentDescription = null)
+                Spacer(Modifier.width(10.dp))
+                Text(text, style = MaterialTheme.typography.titleSmall)
+            }
+            Icon(Icons.Default.ArrowForward, contentDescription = null)
+        }
+    }
+}
+
+@Composable
 fun UserDrawerContent(
     user: User,
     onEditClick: () -> Unit,
@@ -253,12 +355,13 @@ fun UserDrawerContent(
     modifier: Modifier = Modifier
 ) {
     ModalDrawerSheet(
-        modifier = modifier.width(300.dp)
+        modifier = modifier.width(320.dp)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp)
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -267,7 +370,7 @@ fun UserDrawerContent(
             ) {
                 Text(
                     text = "User Info",
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
                 IconButton(onClick = onEditClick) {
@@ -275,33 +378,32 @@ fun UserDrawerContent(
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
-
-            Card(
-                modifier = Modifier
-                    .size(80.dp)
-                    .clip(CircleShape)
-                    .align(Alignment.CenterHorizontally),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer
-                )
+            Row(
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Box(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier
+                        .size(56.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         Icons.Default.AccountCircle,
                         contentDescription = "Profile Icon",
-                        modifier = Modifier.size(48.dp),
-                        tint = MaterialTheme.colorScheme.onPrimaryContainer
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(36.dp)
                     )
+                }
+                Spacer(Modifier.width(12.dp))
+                Column {
+                    Text("${user.firstname} ${user.lastname}", fontWeight = FontWeight.SemiBold)
+                    Text(user.username, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.2f))
 
-            // User Info fields
             UserField("User Name", user.username)
             UserField("First Name", user.firstname)
             UserField("Last Name", user.lastname)
@@ -310,8 +412,9 @@ fun UserDrawerContent(
 
             Spacer(modifier = Modifier.weight(1f))
 
-            Button(
+            FilledTonalButton(
                 onClick = onCloseDrawer,
+                shape = RoundedCornerShape(14.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text("Close")
@@ -327,7 +430,7 @@ fun UserField(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier.padding(vertical = 8.dp)
+        modifier = modifier.padding(vertical = 6.dp)
     ) {
         Text(
             text = label,
@@ -337,11 +440,11 @@ fun UserField(
         Text(
             text = value,
             style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.padding(top = 4.dp)
+            modifier = Modifier.padding(top = 2.dp)
         )
         HorizontalDivider(
             modifier = Modifier.padding(top = 8.dp),
-            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.15f)
         )
     }
 }
@@ -408,19 +511,20 @@ fun EditUserDialog(
                             userId = user.userId,
                             firstname = firstName,
                             lastname = lastName,
-                            birthdate = birthdate.toLong(),
+                        birthdate = try {
+                            SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
+                                .parse(birthdate)?.time ?: user.birthdate
+                        } catch (e: Exception) {
+                            user.birthdate
+                        },
                             address = address
                         )
                     onSave(updatedUser)
                 }
-            ) {
-                Text("Save")
-            }
+            ) { Text("Save") }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancel")
-            }
+            TextButton(onClick = onDismiss) { Text("Cancel") }
         }
     )
 }
