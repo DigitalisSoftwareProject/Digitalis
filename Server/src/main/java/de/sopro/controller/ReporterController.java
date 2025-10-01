@@ -119,13 +119,12 @@ public class ReporterController {
         }
     }
 
-    /*
+    /* Nicht mehr geschafft
     // Returns the statistic page of all objects
     @GetMapping("/reporter/statistik")
     public String statistics(Model model) {
         model.addAttribute("objects", objectRepository.findAll());
         return "statistik";
     }
-
      */
 }
