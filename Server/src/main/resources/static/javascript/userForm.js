@@ -13,7 +13,7 @@ document.getElementById("form").addEventListener("submit", async (e) => {
 });
 
 // for the revision of an existing object
-document.getElementById("revisionForm").addEventListener("submit", async (e) => {
+document.getElementById("revisionForm")?.addEventListener("submit", async (e) => {
     const { finalObject, username, formName } = await getDataObject(e);
 
 });
@@ -56,3 +56,17 @@ async function getDataObject(e) {
     const formName = location.pathname.split("/")[3]
     return { finalObject, username, formName }
 }
+
+window.addEventListener("load", async (e) => {
+
+    const selectTags = document.getElementsByClassName("reference-datatype")
+
+    // load the objects to select
+    const dataObjectsRequest = await fetch("/api/user/objekte/eigene");
+    const dataObjects = await dataObjectsRequest.json();
+
+    for (let selectTag of selectTags) {
+        for (let dataObject of dataObjects)
+            selectTag.innerHTML += `<option value="${dataObject.objectID}">ID${dataObject.objectID}</option>`
+    }
+});

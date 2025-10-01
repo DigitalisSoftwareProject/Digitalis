@@ -27,6 +27,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import com.example.myapplication.model.DataObject
 import com.example.myapplication.ui.navigation.AppDestination
+import com.example.myapplication.ui.navigation.navigateTopLevel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -67,13 +68,8 @@ fun ShowMyDataObjectsScreen(
             CenterAlignedTopAppBar(
                 title = { Text("Meine Datenobjekte", color = Color.White) },
                 navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
+                    IconButton(onClick = { navController.navigateTopLevel(AppDestination.HomeDestination) }) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Zurück", tint = Color.White)
-                    }
-                },
-                actions = {
-                    IconButton(onClick = { /* TODO: vm.refresh()? */ }) {
-                        Icon(Icons.Default.Refresh, contentDescription = "Aktualisieren", tint = Color.White)
                     }
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
@@ -84,11 +80,6 @@ fun ShowMyDataObjectsScreen(
                 )
             )
         },
-        floatingActionButton = {
-            FloatingActionButton(onClick = { /* TODO: vm.refresh()? */ }) {
-                Icon(Icons.Default.Refresh, contentDescription = "Aktualisieren")
-            }
-        }
     ) { innerPadding ->
         ShowMyDataObjectsContent(
             uiState = uiState,

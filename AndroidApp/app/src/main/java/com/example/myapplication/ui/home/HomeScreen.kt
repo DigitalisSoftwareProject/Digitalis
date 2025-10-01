@@ -21,6 +21,8 @@ import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.List
+import androidx.compose.material.icons.filled.Login
+import androidx.compose.material.icons.filled.Logout
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material3.AlertDialog
@@ -82,7 +84,8 @@ import java.util.Locale
 fun HomeScreen(
     navController: NavHostController,
     modifier: Modifier = Modifier,
-    vm: HomeViewModel = viewModel(factory = HomeViewModel.Factory)
+    vm: HomeViewModel = viewModel(factory = HomeViewModel.Factory),
+    navigateBack: () -> Unit = {}
 ) {
     val uiState by if (LocalInspectionMode.current) {
         vm.uiState.collectAsState()
@@ -113,6 +116,7 @@ fun HomeScreen(
         drawerContent = {
             UserDrawerContent(
                 user = user,
+                navController = navController,
                 onEditClick = { showEditDialog = true },
                 onCloseDrawer = { scope.launch { drawerState.close() } }
             )
@@ -350,6 +354,7 @@ private fun ActionButton(
 @Composable
 fun UserDrawerContent(
     user: User,
+    navController: NavHostController,
     onEditClick: () -> Unit,
     onCloseDrawer: () -> Unit,
     modifier: Modifier = Modifier
@@ -411,6 +416,19 @@ fun UserDrawerContent(
             UserField("Address", user.address)
 
             Spacer(modifier = Modifier.weight(1f))
+
+            FilledTonalButton(
+                onClick = {navController.navigateTopLevel(AppDestination.LoginDestination)},
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Logout,
+                    contentDescription = "Login Icon",
+                    modifier = Modifier.padding(end = 8.dp)
+                )
+                Text("Ausloggen")
+            }
 
             FilledTonalButton(
                 onClick = onCloseDrawer,

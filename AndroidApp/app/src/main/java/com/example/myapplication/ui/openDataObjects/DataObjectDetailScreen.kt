@@ -97,7 +97,7 @@ fun DataObjectDetailScreen(
                     }
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = Color(0xFF323796),
+                    containerColor = Color(0xFF2C4068),
                     titleContentColor = Color.White,
                     navigationIconContentColor = Color.White
                 )
@@ -121,7 +121,7 @@ fun DataObjectDetailScreen(
                             shape = RoundedCornerShape(14.dp),
                             modifier = Modifier.weight(1f),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = Color(0xFF323796),
+                                containerColor = Color(0xFF2C4068),
                                 contentColor = Color.White
                             )
                         ) { Text("Bearbeiten") }
@@ -187,7 +187,7 @@ private fun HeaderCard(dataObject: DataObject) {
     ElevatedCard(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.elevatedCardColors(containerColor = Color(0xFF323796))
+        colors = CardDefaults.elevatedCardColors(containerColor = Color(0xFF2C4068))
     ) {
         Box(
             modifier = Modifier

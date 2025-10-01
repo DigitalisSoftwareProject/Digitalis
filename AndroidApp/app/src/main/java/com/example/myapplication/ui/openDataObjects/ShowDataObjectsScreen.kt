@@ -25,10 +25,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavController
 import androidx.navigation.NavHostController
 import com.example.myapplication.R
 import com.example.myapplication.model.DataObject
 import com.example.myapplication.ui.navigation.AppDestination
+import com.example.myapplication.ui.navigation.navigateTopLevel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,16 +57,11 @@ fun ShowDataObjectsScreen(
             CenterAlignedTopAppBar(
                 title = { Text("Datenobjekte", color = Color.White) },
                 navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
+                    IconButton(onClick = { navController.navigateTopLevel(AppDestination.HomeDestination) }) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Zurück", tint = Color.White)
                     }
                 },
-                actions = {
-                    IconButton(onClick = { /* TODO: vm.refresh()? */ }) {
-                        Icon(Icons.Default.Refresh, contentDescription = "Aktualisieren", tint = Color.White)
-                    }
-                },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
                     containerColor = Color(0xFF2C4068),
                     titleContentColor = Color.White,
                     navigationIconContentColor = Color.White,
@@ -72,11 +69,6 @@ fun ShowDataObjectsScreen(
                 )
             )
         },
-        floatingActionButton = {
-            FloatingActionButton(onClick = { /* TODO: vm.refresh()? */ }) {
-                Icon(Icons.Default.Refresh, contentDescription = "Aktualisieren")
-            }
-        }
     ) { innerPadding ->
         ShowDataObjectsContent(
             uiState = uiState,
