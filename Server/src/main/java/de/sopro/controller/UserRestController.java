@@ -3,6 +3,7 @@ package de.sopro.controller;
 import de.sopro.model.*;
 import de.sopro.repository.*;
 import de.sopro.security.JwtUtil;
+import de.sopro.service.RevisionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier; // ← WICHTIG: Dieses Import fehlt!
 import org.springframework.http.HttpStatus;
@@ -44,6 +45,9 @@ public class UserRestController {
 
     @Autowired
     PasswordEncoder passwordEncoder;
+
+    @Autowired
+    RevisionService revisionService;
 
     private final ObjectMapper objectMapper;
 
@@ -235,13 +239,13 @@ public class UserRestController {
 
     // User send the revision and backend updates his DB
     @PutMapping("/api/user/objekt/revision/{objektID}")
-    public String sendRevision(@RequestBody DataObject dataObject, @RequestParam Long objektID) {
-        try {
-            objectRepository.deleteByObjectID(objektID);
-            objectRepository.save(dataObject);
-            return "Revision wurde gespeichert";
-        } catch (Exception e) {
-            return "Revision konnte nicht gespeichert werden";
+    public ResponseEntity<?> sendRevision(@RequestBody DataObject dataObject, @PathVariable Long objektID) {
+        try{
+            revisionService.createRevision(objektID, dataObject);
+            return ResponseEntity.ok().build();
+        } catch (Exception e){
+            System.out.println(e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
@@ -298,23 +302,38 @@ public class UserRestController {
         }
     }
 
-    // Returns the notificationbox of the user for the app
-    @GetMapping("/api/user/postfach")
-    public ResponseEntity<List<UserNotification>> userNotificationBox(Authentication authentication) {
-        String username = authentication.getName();
-        Optional<User> maybeUser = userRepository.findByUsername(username);
-        if (maybeUser.isPresent()) {
-            User user = maybeUser.get();
-            Optional<List<UserNotification>> maybeNotifications = notificationboxRepository.findByGeneralUser(user);
-            if (maybeNotifications.isPresent()) {
-                List<UserNotification> userNotificationList = maybeNotifications.get();
-                return ResponseEntity.ok(userNotificationList);
-            } else {
-                return ResponseEntity.noContent().build();
-            }
-        } else {
-            return ResponseEntity.notFound().build();
-        }
-    }
+        // Returns the notificationbox of the user for the app
+  @GetMapping("/api/user/postfach")
+  public ResponseEntity<?> userNotificationBox(Authentication authentication) throws Exception {
+      try {
+          Optional<User> maybeUser = userRepository.findByUsername(authentication.getName());
+          if (maybeUser.isPresent()) {
+              User user = maybeUser.get();
+              Optional<List<UserNotification>> maybeUserNotificationList = notificationboxRepository.findByGeneralUser(user);
+              if (maybeUserNotificationList.isPresent()) {
+                  List<UserNotification> userNotificationList = maybeUserNotificationList.get();
+                  List<UserNotification> newMessages = new ArrayList<>();
+                  for (UserNotification userNotification : userNotificationList) {
+                      if (!userNotification.getRead()) {
+                          newMessages.add(userNotification);
+                          // update message, so it will not appear in the next call
+                          userNotification.setRead(true);
+                          notificationboxRepository.save(userNotification);
+                      }
+                  }
+                  String json = objectMapper.writeValueAsString(newMessages);
+                  return ResponseEntity.ok().header("Content-Type", "application/json").body(json);
+              } else {
+                  return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+              }
+          } else {
+              return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+          }
+      } catch (Exception e){
+          return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+      }
+  }
+
+
 
 }

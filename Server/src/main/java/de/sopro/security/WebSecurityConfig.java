@@ -29,13 +29,14 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**", "/h2-console/**","/admin/meldeformulare/new", "/api/user/meldeformulare/**", "/admin/objekt/status-ändern/**", "/admin/objekt/loeschen/**"))
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**", "/h2-console/**","/admin/meldeformulare/new", "/api/user/meldeformulare/**", "/admin/objekt/status-ändern/**", "/admin/objekt/loeschen/**", "/api/user/objekt/revision/**"))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests((requests) -> requests
                 // API-Endpunkte: Nur POST-Anfragen für Login/Register, Rest ist geschützt
                 .requestMatchers(HttpMethod.POST, "/api/login").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/registrieren").permitAll() // Benennung des API-Endpunkts korrigieren
                 .requestMatchers(HttpMethod.POST, "/api/user/meldeformulare/**").permitAll()
+                    .requestMatchers(HttpMethod.PUT, "/api/user/objekt/revision/**").permitAll()
                 .requestMatchers("/api/**").authenticated()
 
                 // Web-Interface:
