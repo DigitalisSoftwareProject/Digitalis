@@ -1,5 +1,5 @@
 // for filling out the form
-document.getElementById("form").addEventListener("submit", async (e) => {
+document.getElementById("form")?.addEventListener("submit", async (e) => {
     const { finalObject, username, formName } = await getDataObject(e);
     const response = await fetch(`/api/user/meldeformulare/${formName}/${username}`, {
         method: "POST",
