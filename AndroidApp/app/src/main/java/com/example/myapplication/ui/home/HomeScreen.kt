@@ -129,10 +129,8 @@ fun HomeScreen(
                         Box {
                             BadgedBox(
                                 badge = {
-                                    if (uiState.notifications.count {!it.read} > 0) {
-                                        Badge {
-                                            Text("${uiState.notifications.count { !it.read }}")
-                                        }
+                                    if (uiState.notifications.count { notification -> !notification.read } > 0) {                                        Badge {
+                                        Text("${uiState.notifications.count { notification -> !notification.read }}")                                        }
                                     }
                                 }
                             ) {
@@ -305,7 +303,7 @@ fun UserDrawerContent(
             UserField("User Name", user.username)
             UserField("First Name", user.firstname)
             UserField("Last Name", user.lastname)
-            UserField("Birthdate", SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(user.birthdate))
+            UserField("Birthdate", SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date(user.birthdate)))
             UserField("Address", user.address)
 
             Spacer(modifier = Modifier.weight(1f))
@@ -356,7 +354,7 @@ fun EditUserDialog(
     var userName by remember { mutableStateOf(user.username) }
     var firstName by remember { mutableStateOf(user.firstname) }
     var lastName by remember { mutableStateOf(user.lastname) }
-    var birthdate by remember { mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(user.birthdate)) }
+    var birthdate by remember { mutableStateOf(SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date(user.birthdate))) }
     var address by remember { mutableStateOf(user.address) }
 
     AlertDialog(
@@ -456,7 +454,7 @@ fun NotificationItem(
                 }
                 Text(
                     text = SimpleDateFormat("dd.MM.yyyy HH:mm", Locale.getDefault())
-                        .format(notification.creationDate),
+                        .format(Date(notification.creationDate)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 4.dp)

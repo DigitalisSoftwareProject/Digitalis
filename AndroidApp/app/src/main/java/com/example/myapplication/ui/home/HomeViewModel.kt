@@ -9,22 +9,25 @@ import com.example.myapplication.data.NotificationRepository
 import com.example.myapplication.model.Notification
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 
 class HomeViewModel (
     private val notificationRepository: NotificationRepository
 ) : ViewModel {
     private val _isSyncing = MutableStateFlow(false)
-    private val notificationsFlow = notificationRepository.getFormByName(username)//TODO usrename einfüge
+    private val notificationsFlow = notificationRepository.getAllNotificationsByName(username)//TODO usrename einfüge
 
     val uiState: StateFlow<HomeScreenUiState> =
         combine(notificationsFlow, _isSyncing) { notifications, syncing ->
             HomeScreenUiState(
-                notifications = notifications
+                notifications = notifications,
                 isSyncing = syncing
             )
         }.stateIn(
             scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(TIMEOUT_MILLIS)
+            started = SharingStarted.WhileSubscribed(TIMEOUT_MILLIS),
             initialValue = HomeScreenUiState()
         )
     companion object {
