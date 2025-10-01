@@ -6,13 +6,9 @@ h1 {
 }
 
 div.content {
-    max-width: 1100px;
+    max-width: 100%;
     margin: 0 auto;
     padding: 40px min(5vw, 32px) 60px;
-    display: grid;
-    justify-content: center;
-    gap: 1rem;
-    justify-items: stretch;
 }
 
 /* ---------- Suchleiste ---------- */
@@ -33,39 +29,41 @@ div.content {
     box-shadow: 0 0 0 4px rgba(20, 88, 204, .15);
 }
 
-/* ---------- Tabelle (normales Layout, sauber gestylt) ---------- */
+/* ---------- Tabelle mit Scroll ---------- */
 table#table {
+    display: block;
     width: 100%;
-    max-width: 1100px;
-    /* schmaler */
-    margin: 0 auto;
-    /* zentriert */
+    max-width: 100%;
+    overflow-x: auto;
     border: 1px solid rgb(44, 64, 104);
     border-radius: 12px;
     border-collapse: separate;
     border-spacing: 0;
     background: #fff;
-    overflow: hidden;
-    justify-self: stretch;
+}
+
+#table thead,
+#table tbody,
+#table tr {
+    display: table;
+    width: 100%;
+    table-layout: auto;
 }
 
 #table th,
 #table td {
     padding: .75rem 1rem;
     text-align: left;
+    white-space: nowrap;
 }
 
 #table #header-row th {
     background: rgb(44, 64, 104);
     color: #f8fafc;
     font-weight: 700;
-    position: sticky;
-    /* bleibt beim Scrollen am Seitenrand kleben */
-    top: 0;
-    z-index: 1;
 }
 
-/* Zebra + Hover (Header ausnehmen) */
+/* Zebra + Hover */
 #table tr:not(#header-row):nth-child(even) {
     background: #f8fafc;
 }
@@ -79,6 +77,7 @@ table#table {
     display: flex;
     flex-wrap: wrap;
     gap: .4rem;
+    min-width: 150px;
 }
 
 .action button {
@@ -91,6 +90,8 @@ table#table {
     color: rgb(44, 64, 104);
     font-weight: 600;
     cursor: pointer;
+    transition: background 0.15s ease;
+    white-space: nowrap;
 }
 
 .action button:hover {
