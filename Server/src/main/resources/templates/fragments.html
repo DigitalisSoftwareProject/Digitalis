@@ -8,8 +8,9 @@
 
     <div class="toolbar-center" th:if="${items}">
         <nav class="nav">
-            <a class="nav-link" th:each="it : ${items}" th:href="${it.link}" th:text="${it.name}"
-                th:classappend="${#httpServletRequest.requestURI.startsWith(it.link)} ? ' is-active' : ''">
+            <a class="nav-link" th:each="it : ${items}" th:href="${it.link}" th:text="${it.name}" th:classappend="${
+            activeHref != '' and (it.link == activeHref or activeHref.startsWith(it.link))
+          } ? ' is-active' : ''">
             </a>
         </nav>
     </div>
