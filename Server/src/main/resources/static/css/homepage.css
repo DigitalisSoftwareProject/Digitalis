@@ -1,31 +1,133 @@
-h1,
-h2 {
-    text-align: center;
+/* ===== Hintergrundbild & Overlay ===== */
+body.home {
+    background: url("../images/Gemälde_dunkel.png") center/cover no-repeat fixed;
+    min-height: 100vh;
+    position: relative;
 }
 
-div.container-list {
-    /* background-color: red; */
-    display: flex;
-    padding: 1rem;
-}
 
-div.container {
-    background-color: lightgray;
-    border: 1px solid grey;
-    border-radius: 1rem;
-    width: 20rem;
-    height: 9rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 1rem;
-}
-
-div.menu {
+/* ===== Menü oben rechts ===== */
+.menu {
     position: fixed;
     top: 1rem;
     right: 1rem;
-    background-color: aqua;
-    /* width: 1rem; */
-    height: 1rem;
+    display: flex;
+    gap: .75rem;
+    z-index: 10;
+}
+
+.menu-link {
+    display: inline-block;
+    line-height: 0;
+    color: rgb(44, 64, 104);
+    text-decoration: none;
+}
+
+.menu-link svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.menu-link:hover svg {
+    stroke: #1458CC;
+    cursor: pointer;
+}
+
+/* ===== Hero / Typografie ===== */
+.hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: #e6eef9;
+    padding-top: 14vh;
+    padding-bottom: 3vh;
+}
+
+.hero h1 {
+    margin: 0 0 .5rem;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    letter-spacing: .2px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .25);
+}
+
+.hero-sub {
+    margin: 0;
+    font-size: clamp(16px, 2.2vw, 22px);
+    font-weight: 600;
+    opacity: .92;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, .2);
+}
+
+/* ===== Karten-Grid ===== */
+.cards {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem 6rem;
+}
+
+.cards-grid {
+    width: min(1100px, 92vw);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+}
+
+/* ===== Einzelne Karte (Glassmorphism) ===== */
+.card {
+    display: grid;
+    place-items: center;
+    height: 9rem;
+    padding: 1.75rem 1.25rem;
+    border-radius: 1rem;
+    text-decoration: none;
+    color: #e6eef9;
+    background: rgba(18, 42, 92, 0.7);
+    /* border: 1px solid rgba(255, 255, 255, 0.18); */
+    /* backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px); */
+    /* transition: transform .15s ease, box-shadow .15s ease, background .15s ease; */
+}
+
+.card:hover {
+    /* transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .22); */
+    background: rgba(18, 42, 92, 0.55);
+}
+
+.card:focus-visible {
+    outline: 3px solid #A3C5FF;
+    outline-offset: 3px;
+}
+
+.card-title {
+    font-size: 1.05rem;
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* ===== Barrierearme Motion ===== */
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+        box-shadow: none;
+    }
+}
+
+/* ===== Kleinere Geräte ===== */
+@media (max-width: 480px) {
+    .hero {
+        padding-top: 12vh;
+    }
+
+    .cards {
+        padding-bottom: 4rem;
+    }
 }
