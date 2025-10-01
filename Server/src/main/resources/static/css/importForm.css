@@ -50,67 +50,69 @@
     position: absolute;
     inset: 0;
     opacity: 0;
-    /* unsichtbar, aber klickbar */
     cursor: pointer;
 }
 
-.DropzoneTitle {
-    margin: 0;
-    font-weight: 600;
-    color: #0f172a;
+.Dropzone__hint {
+    margin: 12px 0 0;
+    font-size: 14px;
+    color: #475569;
 }
 
-/* Visuelles Feedback beim Drag */
 .Dropzone--over {
     border-color: #2563eb;
     background-color: #eef2ff;
     box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12) inset;
 }
 
-/* ===== Datei-Anzeige + Aktionen ===== */
-.FileList {
+/* ===== Datei-Anzeige nebeneinander ===== */
+.FileList,
+#removeFileBtn {
+    display: inline-block;
+    vertical-align: middle;
     margin-top: 14px;
-    display: grid;
-    gap: 8px;
-    text-align: left;
 }
 
-.FileItem {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.FileList {
     padding: 10px 12px;
     border: 1px solid #e2e8f0;
     border-radius: 10px;
     background: #ffffff;
     font-size: 14px;
-}
-
-.FileName {
-    flex: 1;
+    color: #0f172a;
+    max-width: calc(100% - 140px);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    color: #0f172a;
+    margin-right: 8px;
 }
 
-.FileMeta {
-    font-size: 12px;
-    color: #64748b;
+.FileList:empty {
+    display: none;
 }
 
-
-/* Namen anzeigen: */
-#fileList {
-    color: #0f172a;
-    font-size: 14px;
+#removeFileBtn {
+    padding: 10px 16px;
+    font-size: 0.875rem;
+    background: #e2e8f0;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    box-shadow: none;
 }
 
-/* ===== Buttons ===== */
-.Button {
+#removeFileBtn:hover {
+    background: #cbd5e1;
+}
+
+/* ===== Submit Button ===== */
+input[type="submit"].Button {
     display: block;
     width: 50%;
-    margin: 1rem auto 0;
+    margin: 1.5rem auto 0;
     padding: 0.7rem;
     background: rgb(44, 64, 104);
     color: white;
@@ -123,91 +125,55 @@
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.Button:hover {
+input[type="submit"].Button:hover {
     background: #1458CC;
     transform: scale(1.02);
 }
 
-.Button:active {
+input[type="submit"].Button:active {
     transform: scale(0.98);
 }
 
-
-.Button:focus-visible {
+input[type="submit"].Button:focus-visible {
     outline: 3px solid rgba(37, 99, 235, 0.35);
     outline-offset: 2px;
 }
 
-.Button--secondary {
-    background: #e2e8f0;
-    color: #1e293b;
-    border: 1px solid #cbd5e1;
-    margin-left: 10px;
-}
-
-.Button--secondary:hover {
-    background: #cbd5e1;
-}
-
-.Button.is-disabled,
-.Button:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-    filter: grayscale(.2);
-}
-
-#removeBtn {
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    margin: 12px auto 0 !important;
-    width: auto !important;
-    padding: 10px 18px;
-    border-radius: 12px;
-}
-
-#removeBtn {
-    display: block;
-    margin: 12px auto 0;
-    max-width: 520px;
-    width: 100%;
-
-}
-
-
-
-/* ===== Hinweise/Fehler (falls ihr Flash-Messages nutzt) ===== */
-.Notice {
-    margin-top: 16px;
+/* ===== Fehlermeldung ===== */
+.StatusMsg {
+    margin-top: 12px;
     padding: 10px 12px;
     border-radius: 10px;
-    background: #ecfeff;
-    color: #065f46;
-    border: 1px solid #99f6e4;
+    font-size: 14px;
 }
 
-.Error {
-    margin-top: 16px;
-    padding: 10px 12px;
-    border-radius: 10px;
+.StatusMsg--err {
     background: #fef2f2;
     color: #7f1d1d;
     border: 1px solid #fecaca;
 }
 
-/* ===== Kleinzeug ===== */
+/* ===== Form ===== */
 form {
     display: block;
 }
 
+/* ===== Responsive ===== */
 @media (max-width: 480px) {
-    .Button {
+    input[type="submit"].Button {
         width: 100%;
     }
 
-    .Button--secondary {
+    .FileList {
+        display: block;
+        max-width: 100%;
+        margin-right: 0;
+        margin-bottom: 8px;
+    }
+
+    #removeFileBtn {
+        display: block;
         width: 100%;
-        margin-left: 0;
     }
 }
 

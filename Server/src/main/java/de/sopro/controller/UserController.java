@@ -281,6 +281,8 @@ public class UserController {
             model.addAttribute("attributes", strings);
             List<List<String>> objects = tableOfOwnObjects(form.getName(), username, strings);
             if (objects != null) {
+                System.out.println(objects.get(0));
+                System.out.println(objects);
                 model.addAttribute("items", objects);
                 List<String> action = new ArrayList<>();
                 action.add("revision");
