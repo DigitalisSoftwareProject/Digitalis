@@ -1,13 +1,16 @@
 function rejectObject(id) {
-
+    changeStatus(id, "REJECTED")
 }
 
 function deleteObject(id) {
-
+    // changeStatus(id, "")
+    fetch("/admin/objekt/loeschen/" + id, {
+        method: "PUT"
+    })
 }
 
 function acceptObject(id) {
-
+    changeStatus(id, "AGREED")
 }
 
 function publishObject(id) {
