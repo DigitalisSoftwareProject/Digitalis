@@ -243,14 +243,14 @@ fun HomeScreen(
                             )
 
                             ActionButton(
-                                text = "Meldeformualre Ansehen",
+                                text = "Anträge Ansehen",
                                 icon = Icons.Default.List
                             ) {
                                 navController.navigateTopLevel(AppDestination.ShowDataObjectsDestination)
                             }
 
                             ActionButton(
-                                text = "Eigene Objekte Ansehen",
+                                text = "Eigene Anträge Ansehen",
                                 icon = Icons.Default.AccountCircle
                             ) {
                                 navController.navigateTopLevel(AppDestination.ShowMyDataObjectsDestination)

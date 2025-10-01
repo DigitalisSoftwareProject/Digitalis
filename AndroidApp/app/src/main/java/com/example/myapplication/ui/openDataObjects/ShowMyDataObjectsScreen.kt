@@ -72,7 +72,7 @@ fun ShowMyDataObjectsScreen(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Meine Datenobjekte", color = Color.White) },
+                title = { Text("Meine Anträge", color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateTopLevel(AppDestination.HomeDestination) }) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Zurück", tint = Color.White)
@@ -168,7 +168,7 @@ private fun ShowMyDataObjectsContent(
             if (list.isEmpty()) {
                 EmptyState(
                     title = if (search.isBlank() && selectedStatus == "Alle")
-                        "Keine eigenen Datenobjekte gefunden"
+                        "Keine eigenen Anträge gefunden"
                     else
                         "Keine Treffer für aktuelle Filter",
                     showReset = search.isNotBlank() || selectedStatus != "Alle",
@@ -222,7 +222,7 @@ private fun HeroHeader() {
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    "Deine Datenobjekte",
+                    "Deine Anträge",
                     color = Color.White,
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold

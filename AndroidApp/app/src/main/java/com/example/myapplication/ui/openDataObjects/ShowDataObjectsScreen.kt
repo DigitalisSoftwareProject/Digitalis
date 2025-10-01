@@ -55,7 +55,7 @@ fun ShowDataObjectsScreen(
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Datenobjekte", color = Color.White) },
+                title = { Text("Anträge", color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = { navController.navigateTopLevel(AppDestination.HomeDestination) }) {
                         Icon(Icons.Default.ArrowBack, contentDescription = "Zurück", tint = Color.White)
@@ -121,9 +121,9 @@ private fun ShowDataObjectsContent(
                 val count = list.size
                 Text(
                     text = if (searchText.isBlank())
-                        "Verfügbar: ${uiState.dataObjects.size} Objekte"
+                        "Verfügbar: ${uiState.dataObjects.size} Anträge"
                     else
-                        "Gefunden: $count ${if (count == 1) "Objekt" else "Objekte"}",
+                        "Gefunden: $count ${if (count == 1) "Antrag" else "Anträge"}",
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -182,13 +182,13 @@ private fun HeroHeader() {
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(
-                    "Alle Datenobjekte",
+                    "Alle Anträge",
                     color = Color.White,
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    "Suche oben oder tippe ein Objekt an, um Details zu sehen.",
+                    "Suche oben oder tippe ein Antrag an, um Details zu sehen.",
                     color = Color.White.copy(alpha = 0.95f),
                     style = MaterialTheme.typography.bodyMedium
                 )
