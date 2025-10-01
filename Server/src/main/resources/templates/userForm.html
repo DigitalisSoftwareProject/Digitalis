@@ -20,28 +20,70 @@
             <h1 th:text="${title}"></h1>
             <h2>Bitte füllen Sie das Meldeformular aus</h2>
         </div>
-        <form action="" id="form">
+        <!-- <form action="" th:id="${actiontype == 'revision' ? revisionForm : form}"> -->
+        <!-- <form action="" id="form">
             <div class="form-input" th:each="item : ${items}">
                 <label th:for="${item.name}">
                     <div th:if="${item.required}" th:text="${item.name}">1</div>
                     <div th:if="${!item.required}" th:text="${item.name}">1</div>
                     <div th:text="${item.attributeType}" class="input-datatype">2</div>
-                </label>
-                <!-- inputs for different datatypes -->
-                <input th:if="${item.attributeType} == 'STRING'" type="text" th:name="${item.name}" th:id="${item.name}"
+                </label> -->
+        <!-- inputs for different datatypes -->
+        <!-- <input th:if="${item.attributeType.name() == 'STRING'}" type="text"
+                    th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
                     th:attr="required=${item.required}">
 
-                <input th:if="${item.attributeType} == 'INT'" type="number" step="1" th:name="${item.name}"
-                    th:id="${item.name}" th:attr="required=${item.required}">
+                <input th:if="${item.attributeType.name() == 'INTEGER'}" type="number" step="1"
+                    th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
+                    th:attr="required=${item.required}">
 
-                <input th:if="${item.attributeType} == 'DOUBLE'" type="number" pattern="[0-9,]+" th:name="${item.name}"
-                    th:id="${item.name}" th:attr="required=${item.required}">
+                <input th:if="${item.attributeType.name() == 'DOUBLE'}" type="number" pattern="[0-9,]+"
+                    th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
+                    th:attr="required=${item.required}">
 
-                <input th:if="${item.attributeType} == 'DATE'" type="date" th:name="${item.name}" th:id="${item.name}"
+                <input th:if="${item.attributeType.name() == 'DATE'}" type="date"
+                    th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
                     th:attr="required=${item.required}">
             </div>
             <div class="information">Pflichtfelder sind mit * markiert</div>
-            <input type="submit" value="Formular einreichen">
+            <input type="submit" value="submit">
+        </form> -->
+        <form id="form" action="">
+            <div class="form-input">
+                <label for="vorname">
+                    <div>Vorname</div>
+                    <div class="input-datatype">STRING</div>
+                </label>
+                <input id="vorname" name="STRING,;,Vorname" type="text" required placeholder="Max" />
+            </div>
+
+            <div class="form-input">
+                <label for="anzahl">
+                    <div>Anzahl Mitarbeitende</div>
+                    <div class="input-datatype">INTEGER</div>
+                </label>
+                <input id="anzahl" name="INTEGER,;,Anzahl Mitarbeitende" type="number" step="1" placeholder="42" />
+            </div>
+
+            <div class="form-input">
+                <label for="umsatz">
+                    <div>Monatlicher Umsatz (€, mit Komma)</div>
+                    <div class="input-datatype">DOUBLE</div>
+                </label>
+                <input id="umsatz" name="DOUBLE,;,Monatlicher Umsatz" type="number" inputmode="decimal"
+                    placeholder="12.345,67" />
+            </div>
+
+            <div class="form-input">
+                <label for="datum">
+                    <div>Meldedatum</div>
+                    <div class="input-datatype">DATE</div>
+                </label>
+                <input id="datum" name="DATE,;,Meldedatum" type="date" required />
+            </div>
+
+            <div class="information">Pflichtfelder sind mit * markiert</div>
+            <input type="submit" value="Formular einreichen" />
         </form>
     </div>
     <script th:if="false" src="../static/javascript/userForm.js"></script>

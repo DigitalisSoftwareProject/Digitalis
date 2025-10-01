@@ -1,40 +1,66 @@
-/* Seite: Meldeformular — an main.css angelehnt, ohne HTML-Änderung */
+/* ========== Meldeformular (passt zu deiner main.css) ========== */
 
-
-
-/* Grundraster fürs Formular */
-.content #form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
+/* Seite & Header */
+.content {
+    max-width: 60rem;
+    width: min(90vw, 60rem);
+    margin: 0 auto;
+    padding: 2rem 1rem 4rem;
 }
 
-/* Jede Zeile: Label | Input */
-.content #form .form-input {
-    display: flex;
-    /* bleibt Flex wie gehabt */
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    /* bricht sauber auf kleineren Screens */
-    padding: .25rem 0;
-}
-
-/* Label links – stabil breit, damit nix ins Feld rutscht */
-.content #form .form-input>label {
-    display: inline-flex;
-    align-items: baseline;
-    gap: .5rem;
-    min-width: clamp(12rem, 35%, 20rem);
-    /* gleiche Optik wie deine anderen Seiten */
-    font-weight: 600;
-    color: #111827;
+.content .header h1 {
+    margin: 0 0 .25rem 0;
     line-height: 1.2;
-    flex: 0 0 auto;
+    color: rgb(30, 40, 60);
+    text-align: center;
 }
 
-/* Datentyp-Badge dezent, bricht bei wenig Platz in die nächste Zeile */
-.content #form .form-input .input-datatype {
+.content .header h2 {
+    margin: 0 0 1.5rem 0;
+    font-weight: 500;
+    color: rgb(30, 40, 60);
+    text-align: center;
+}
+
+/* Formular-Spaltenraster */
+.content #form {
+    display: grid;
+    gap: 1rem;
+}
+
+/* Eine Zeile: Label links und Feld rechts */
+.content #form .form-input {
+    display: grid;
+    grid-template-columns: 18rem 1fr;
+    /* feste Labelbreite | flexibles Feld */
+    column-gap: 1rem;
+    align-items: center;
+    padding: .125rem 0;
+}
+
+/* Labelblock (enthält Feldname + Datentyp-Badge) */
+.content #form .form-input>label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-weight: 600;
+    color: #0f172a;
+    /* sehr dunkles Grau */
+    line-height: 1.2;
+    min-width: 0;
+    /* verhindert Überlauf bei langen Namen */
+}
+
+/* Feldname links wächst, Badge bleibt rechts kompakt */
+.content #form .form-input>label>div:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+    word-break: break-word;
+}
+
+/* Datentyp-Badge*/
+.content #form .input-datatype {
+    flex: 0 0 auto;
     padding: .1rem .5rem;
     border-radius: 999px;
     font-size: .75rem;
@@ -42,17 +68,13 @@
     background: #f3f4f6;
     color: #6b7280;
     border: 1px solid #e5e7eb;
-    flex: 0 0 auto;
+    user-select: none;
 }
 
-/* Eingabefelder rechts, füllen die Zeile */
+/* Eingabefelder rechts */
 .content #form .form-input>input[type="text"],
 .content #form .form-input>input[type="number"],
 .content #form .form-input>input[type="date"] {
-    flex: 1 1 18rem;
-    /* wächst, aber hat einen sinnvollen Startwert */
-    max-width: 36rem;
-    /* damit’s nicht endlos breit wird */
     width: 100%;
     padding: .625rem .75rem;
     border: 1px solid #e5e7eb;
@@ -69,31 +91,33 @@
     color: #9ca3af;
 }
 
+
 .content #form .form-input>input:focus {
     border-color: #2563eb;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
 }
 
-/* Dezentes Invalid-State, falls required + invalid */
+/* Invalid subtil rot */
 .content #form .form-input>input:invalid {
     border-color: #dc2626;
     box-shadow: 0 0 0 3px rgba(220, 38, 38, .08);
 }
 
-/* Zahl-Pfeile sanfter (WebKit) */
+/* Nummern-Pfeile (WebKit) neutralisieren */
 .content #form .form-input>input[type="number"]::-webkit-outer-spin-button,
 .content #form .form-input>input[type="number"]::-webkit-inner-spin-button {
     margin: 0;
 }
 
-/* Hinweiszeile unter dem Raster */
+/* Infozeile */
 .content #form .information {
     margin-top: .25rem;
     font-size: .875rem;
     color: #6b7280;
 }
 
-form>input[type="submit"] {
+/* Submit-Button  */
+.content #form>input[type="submit"] {
     display: block;
     width: 50%;
     margin: 1rem auto 0;
@@ -110,33 +134,36 @@ form>input[type="submit"] {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-form>input[type="submit"]:hover {
+.content #form>input[type="submit"]:hover {
     background: #1458CC;
-    /* dunkleres Blau beim Hover */
     transform: scale(1.02);
-    /* leichter "Lift"-Effekt */
 }
 
-form>input[type="submit"]:active {
+.content #form>input[type="submit"]:active {
     transform: scale(0.98);
-    /* Feedback beim Klicken */
 }
 
-/* Mobil: Label über dem Feld, Badge zieht mit runter */
+
+/* Responsiv: unter 700px Label über dem Feld */
 @media (max-width: 700px) {
     .content #form .form-input {
+        grid-template-columns: 1fr;
+        row-gap: .5rem;
         align-items: stretch;
-    }
-
-    .content #form .form-input>label {
-        min-width: 100%;
-    }
-
-    .content #form .form-input>input {
-        max-width: 100%;
     }
 
     .content #form>input[type="submit"] {
         width: 100%;
+    }
+}
+
+/* sehr lange Feldnamen */
+@supports (-webkit-line-clamp: 2) {
+    .content #form .form-input>label>div:first-child {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        /* max. zwei Zeilen, dann Umbruch */
+        overflow: hidden;
     }
 }
