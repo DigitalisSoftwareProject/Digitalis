@@ -227,7 +227,8 @@ public class UserController {
                     messages.add(row);
                 }
                 model.addAttribute("items", messages);
-                model.addAttribute("action", "None");
+                List<String> actions = new ArrayList<>();
+                model.addAttribute("action", actions);
                 return "overview";
             } else {
                 model.addAttribute("Notifications konnten nicht gefunden werden");
@@ -281,7 +282,9 @@ public class UserController {
             List<List<String>> objects = tableOfOwnObjects(form.getName(), username, strings);
             if (objects != null) {
                 model.addAttribute("items", objects);
-                model.addAttribute("action", "revision");
+                List<String> action = new ArrayList<>();
+                action.add("revision");
+                model.addAttribute("action", action);
                 return "overview";
             } else {
                 model.addAttribute("error", "Bei der Datenbank sind Fehler aufgetreten");
@@ -314,7 +317,8 @@ public class UserController {
             List<List<String>> table = tableOfObjects(Status.RELEASED, name, strings);
             if (table != null) {
                 model.addAttribute("items", table);
-                model.addAttribute("action", "None");
+                List<String> actions = new ArrayList<>();
+                model.addAttribute("action", actions);
                 return "overview";
             } else {
                 model.addAttribute("error", "Ein Fehler bei der Suche nach dem Formular oder Objekten ist aufgetreten");
