@@ -19,7 +19,7 @@ function revisionObject(id) {
 }
 
 function changeStatus(id, status) {
-    fetch("admin/objekt/status-ändern/" + id, {
+    fetch("/admin/objekt/status-ändern/" + id, {
         method: "PUT",
         body: status
     })
