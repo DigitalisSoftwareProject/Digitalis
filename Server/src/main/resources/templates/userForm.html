@@ -34,23 +34,23 @@
                 <!-- inputs for different datatypes -->
                 <input th:if="${item.attributeType.name() == 'STRING'}" type="text"
                     th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
-                    th:attr="required=${item.required}">
-                <!-- th:value="${actionType == 'revision'} ? ${item.previousValue} : ''" -->
+                    th:attr="required=${item.required}"
+                    th:value="${actionType == 'revision'} ? ${item.previousValue} : ''">
 
                 <input th:if="${item.attributeType.name() == 'INTEGER'}" type="number" step="1"
                     th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
-                    th:attr="required=${item.required}">
-                <!-- th:value="${actionType == 'revision'} ? ${item.previousValue} : ''"> -->
+                    th:attr="required=${item.required}"
+                    th:value="${actionType == 'revision'} ? ${item.previousValue} : ''">
 
                 <input th:if="${item.attributeType.name() == 'DOUBLE'}" type="number" pattern="[0-9,]+"
                     th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
-                    th:attr="required=${item.required}">
-                <!-- th:value="${actionType == 'revision'} ? ${item.previousValue} : ''"> -->
+                    th:attr="required=${item.required}"
+                    th:value="${actionType == 'revision'} ? ${item.previousValue} : ''">
 
                 <input th:if="${item.attributeType.name() == 'DATE'}" type="date"
                     th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
-                    th:attr="required=${item.required}">
-                <!-- th:value="${actionType == 'revision'} ? ${item.previousValue} : ''"> -->
+                    th:attr="required=${item.required}"
+                    th:value="${actionType == 'revision'} ? ${item.previousValue} : ''">
 
                 <select th:if="${item.attributeType.name() == 'REFERENCE'}"
                     th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
