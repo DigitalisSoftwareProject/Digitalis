@@ -30,9 +30,11 @@ public class UserNotification {
     @NotBlank
     private String content;
 
+    /* Brauchen wir nicht
     @NotNull
     @JsonIgnore
     private Date creatioDate;
+     */
 
     @NotNull
     private Boolean read = false;
@@ -49,4 +51,35 @@ public class UserNotification {
 
     }
 
+    public @NotBlank String getContent() {
+        return content;
+    }
+
+    public void setContent(@NotBlank String content) {
+        this.content = content;
+    }
+
+    public @NotNull Boolean getRead() {
+        return read;
+    }
+
+    public void setRead(@NotNull Boolean read) {
+        this.read = read;
+    }
+
+    public GeneralUser getGeneralUser() {
+        return generalUser;
+    }
+
+    public void setGeneralUser(GeneralUser generalUser) {
+        this.generalUser = generalUser;
+    }
+
+    public DataObject getDataObject() {
+        return dataObject;
+    }
+
+    public void setDataObject(DataObject dataObject) {
+        this.dataObject = dataObject;
+    }
 }

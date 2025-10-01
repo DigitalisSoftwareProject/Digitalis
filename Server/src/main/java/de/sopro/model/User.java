@@ -44,6 +44,10 @@ public class User extends GeneralUser {
     @JsonIgnore
     private List<DataObject> dataObjects = new ArrayList<>(); // the list can not be null.
 
+    @OneToMany(mappedBy = "generalUser", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnore
+    private List<UserNotification> userNotifications;
+
     // Default
     public User() {
     }
@@ -100,5 +104,13 @@ public class User extends GeneralUser {
 
     public void setDataObjects(List<DataObject> dataObjects) {
         this.dataObjects = dataObjects;
+    }
+
+    public List<UserNotification> getUserNotifications() {
+        return userNotifications;
+    }
+
+    public void setUserNotifications(List<UserNotification> userNotifications) {
+        this.userNotifications = userNotifications;
     }
 }
