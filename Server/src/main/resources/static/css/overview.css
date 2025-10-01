@@ -31,27 +31,29 @@ div.content {
 
 /* ---------- Tabelle mit Scroll ---------- */
 table#table {
-    display: block;
     width: 100%;
     max-width: 100%;
     overflow-x: auto;
+    display: block;
     border: 1px solid rgb(44, 64, 104);
     border-radius: 12px;
-    border-collapse: separate;
-    border-spacing: 0;
     background: #fff;
 }
 
 #table thead,
-#table tbody,
+#table tbody {
+    display: block;
+}
+
 #table tr {
-    display: table;
+    display: flex;
     width: 100%;
-    table-layout: auto;
 }
 
 #table th,
 #table td {
+    flex: 1;
+    min-width: 120px;
     padding: .75rem 1rem;
     text-align: left;
     white-space: nowrap;
