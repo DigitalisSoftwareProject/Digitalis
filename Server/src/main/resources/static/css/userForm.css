@@ -95,11 +95,11 @@
     box-shadow: 0 0 0 3px rgba(37, 99, 235, .15);
 }
 
-/* Invalid subtil rot */
+/* Invalid subtil rot 
 .content #form .form-input>input:invalid {
     border-color: #dc2626;
     box-shadow: 0 0 0 3px rgba(220, 38, 38, .08);
-}
+}*/
 
 /* Nummern-Pfeile (WebKit) neutralisieren */
 .content #form .form-input>input[type="number"]::-webkit-outer-spin-button,
