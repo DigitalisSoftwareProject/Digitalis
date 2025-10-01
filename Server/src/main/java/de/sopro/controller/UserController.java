@@ -407,26 +407,5 @@ public class UserController {
      * }
      */
 
-    // Returns the page of the user settings
-    @GetMapping("/user/einstellungen")
-    public String userSettingsGet(Authentication authentication, Model model) {
-        /*
-         * String username = authentication.getName();
-         * Optional<User> maybeUser = userRepository.findByUsername(username);
-         * if (maybeUser.isPresent()){
-         * User user = maybeUser.get();
-         * model.addAttribute("user", user);
-         * return "settings";
-         * } else {
-         * model.addAttribute("error", "Etwas ist beim Usertoken schief gelaufen");
-         * return "error";
-         * }
-         */
-        // example data for web frontend to test
-        Date birthDate = java.sql.Date.valueOf(LocalDate.of(2000, 1, 1));
-        ExampleUser testUser = new ExampleUser(1L, "testbenutzer", "Lorenor", "Zorro", "Teststraße 1, 12345 Testort",
-                birthDate);
-        model.addAttribute("user", testUser);
-        return "settings";
-    }
+
 }
