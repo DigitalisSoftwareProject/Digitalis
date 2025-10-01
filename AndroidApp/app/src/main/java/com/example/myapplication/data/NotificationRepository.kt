@@ -24,7 +24,7 @@ class DefaultNotificationRepository(
         private const val TAG = "DefaultNotificationRepository"
     }
 
-    override fun getAllNotificationsByName(username: String): Flow<List<Notification>?> = flow {
+    override fun getAllNotificationsByName(username: String): Flow<List<Notification>> = flow {
         try {
             Log.d(DefaultNotificationRepository.Companion.TAG, "Fetching all Notifiactions with name: $username")
             val notifications = NotificationService.getAllNotificationsByName(username)
@@ -32,11 +32,11 @@ class DefaultNotificationRepository(
             emit(notifications)
         } catch (e: Exception) {
             Log.e(DefaultNotificationRepository.Companion.TAG, "Error fetching Notifications: ${e.message}",e)
-            emit(null)
+            emit(emptyList())
         }
     }
 }
 
 class EmptyNotificationRepository : NotificationRepository {
-    override fun getAllNotificatinsByName(username: String) = flowOf(emptyList<Notification>())
+    override fun getAllNotificationsByName(username: String) = flowOf(emptyList<Notification>())
 }
