@@ -15,6 +15,7 @@
 </head>
 
 <body>
+    <header th:replace="fragments :: toolbar(${items ?: null}, '/create-form', true)"></header>
     <div class="content">
         <div class="header">
             <h1 th:text="${title}"></h1>
@@ -31,26 +32,30 @@
                 <!-- inputs for different datatypes -->
                 <input th:if="${item.attributeType.name() == 'STRING'}" type="text"
                     th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
-                    th:attr="required=${item.required}">
+                    th:attr="required=${item.required}"
+                    th:value="${actionType == 'revision'} ? ${item.previousValue} : ''">
 
                 <input th:if="${item.attributeType.name() == 'INTEGER'}" type="number" step="1"
                     th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
-                    th:attr="required=${item.required}">
+                    th:attr="required=${item.required}"
+                    th:value="${actionType == 'revision'} ? ${item.previousValue} : ''">
 
                 <input th:if="${item.attributeType.name() == 'DOUBLE'}" type="number" pattern="[0-9,]+"
                     th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
-                    th:attr="required=${item.required}">
+                    th:attr="required=${item.required}"
+                    th:value="${actionType == 'revision'} ? ${item.previousValue} : ''">
 
                 <input th:if="${item.attributeType.name() == 'DATE'}" type="date"
                     th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
-                    th:attr="required=${item.required}">
+                    th:attr="required=${item.required}"
+                    th:value="${actionType == 'revision'} ? ${item.previousValue} : ''">
 
                 <select th:if="${item.attributeType.name() == 'REFERENCE'}"
                     th:name="${item.attributeType.name()+',;,'+item.name}" th:id="${item.name}"
                     th:attr="required=${item.required}" class="reference-datatype"></select>
             </div>
             <div class="information">Pflichtfelder sind mit * markiert</div>
-            <input type="submit" value="submit">
+            <input type="submit" value="submit">Meldeformular einreichen</input>
         </form>
     </div>
     <script th:if="false" src="../static/javascript/userForm.js"></script>
