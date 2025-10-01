@@ -99,6 +99,7 @@ public class AdminController {
         homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare/import",
                 "Meldeformular importieren"));
         model.addAttribute("items", homepageObjectsList);
+        model.addAttribute("role", "admin");
         return "homepage";
     }
 

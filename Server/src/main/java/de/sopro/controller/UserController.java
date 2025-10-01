@@ -149,6 +149,7 @@ public class UserController {
         homepageObjectsList.add(new HomepageObjects("/user/eigeneobjekte/meldeformulare",
                 "eigene Objekte einsehen"));
         model.addAttribute("items", homepageObjectsList);
+        model.addAttribute("role", "user");
         return "homepage";
     }
 
