@@ -29,16 +29,17 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**", "/h2-console/**"))
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**", "/h2-console/**","/admin/meldeformulare/new", "/api/user/meldeformulare/**", "/admin/objekt/status-ändern/**", "/admin/objekt/loeschen/**"))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests((requests) -> requests
                 // API-Endpunkte: Nur POST-Anfragen für Login/Register, Rest ist geschützt
                 .requestMatchers(HttpMethod.POST, "/api/login").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/registrieren").permitAll() // Benennung des API-Endpunkts korrigieren
+                .requestMatchers(HttpMethod.POST, "/api/user/meldeformulare/**").permitAll()
                 .requestMatchers("/api/**").authenticated()
 
                 // Web-Interface:
-                .requestMatchers("/", "/login", "/register", "/css/**", "/h2-console/**").permitAll()
+                .requestMatchers("/", "/login", "/register", "/css/**", "/h2-console/**", "/images/**", "/admin/objekt/status-ändern/**", "/admin/objekt/loeschen/**").permitAll()
                 .requestMatchers("/home").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/reporter/**").hasRole("REPORTER")
@@ -46,11 +47,28 @@ public class WebSecurityConfig {
 
                 .anyRequest().authenticated()
             )
-            .formLogin((form) -> form
-                .loginPage("/login")
-                .successHandler(authenticationSuccessHandler())
-                .permitAll()
+            .formLogin(form -> form
+            .loginPage("/login")
+            .successHandler(authenticationSuccessHandler())
+            .failureHandler((request, response, exception) -> {
+                String requestPath = request.getRequestURI();
+                if (requestPath.startsWith("/api/")) {
+                    response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+                    response.setContentType("application/json;charset=UTF-8");
+                    response.getWriter().write("""
+                        {
+                        "error": "Login failed",
+                        "status": "error",
+                        "message": "Invalid username or password"
+                        }
+                    """);
+                } else {
+                    response.sendRedirect("/login?error");
+                }
+            })
+            .permitAll()
             )
+
             .logout((logout) -> logout
                 .logoutSuccessUrl("/login?logout")
                 .permitAll()

@@ -1,47 +1,74 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" th:href="@{/css/overview.css}">
+    <title th:text="${title} + ' · Digitalis'">Übersicht · Digitalis</title>
+
+    <!-- erst Basis, dann Seite-spezifisch -->
     <link rel="stylesheet" th:href="@{/css/main.css}">
-    <link th:if="${false}" rel="stylesheet" href="../static/css/overview.css">
+    <link rel="stylesheet" th:href="@{/css/fragments.css}">
+    <link rel="stylesheet" th:href="@{/css/overview.css}">
+
+    <!-- Fallbacks für lokales Öffnen -->
     <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/fragments.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/overview.css">
 </head>
 
 <body>
+    <header th:replace="fragments :: toolbar(${navItems ?: null}, '/overview', true)"></header>
+
     <div class="content">
         <h1 id="title" th:text="${title}">Hier sollte ein Titel stehen</h1>
-        <input type="text" name="" id="searchbar" placeholder="Nach einem Eintrag suchen">
+
+        <!-- Suchfeld -->
+        <input type="search" id="searchbar" data-filter-target="#table" data-filter-item="tr:not(#header-row)"
+            data-filter-empty=".empty" placeholder="Nach einem Eintrag suchen…" autocomplete="off">
+
         <table id="table">
-            <!-- header -->
+            <!-- Header -->
             <tr id="header-row">
                 <th th:each="attribute : ${attributes}" th:text="${attribute}">a</th>
                 <th th:if="${action.size()} != 0">Action</th>
             </tr>
 
-            <!-- data -->
+            <!-- Data -->
             <tr th:each="row : ${items}">
-                <td th:each="item : ${row}" th:text="${item}">b</td>
+                <td th:each="item : ${row}" th:text="${item}">Wert</td>
 
-
-                <!-- action -->
-                <td class="action">
-                    <button th:if="${action.contains('reject')}"
-                        th:onclick="'rejectObject(' + ${row.id} + ')'">Ablehnen</button>
-                    <button th:if="${action.contains('delete')}"
-                        th:onclick="deleteObject(' + ${row.id} + ')">Löschen</button>
-                    <button th:if="${action.contains('accept')}"
-                        th:onclick="acceptObject(' + ${row.id} + ')">Annehmen</button>
-                    <button th:if="${action.contains('publish')}"
-                        th:onclick="publishObject(' + ${row.id} + ')">Veröffentlichen</button>
+                <!-- Action -->
+                <td class="action" th:if="${action != null and action != 'None'}">
+                    <button type="button" th:if="${action.contains('reject')}" th:data-id="${row.id}"
+                        data-action="reject">
+                        Ablehnen
+                    </button>
+                    <button type="button" th:if="${action.contains('delete')}" th:data-id="${row.id}"
+                        data-action="delete">
+                        Löschen
+                    </button>
+                    <button type="button" th:if="${action.contains('accept')}" th:data-id="${row.id}"
+                        data-action="accept">
+                        Annehmen
+                    </button>
+                    <button type="button" th:if="${action.contains('publish')}" th:data-id="${row.id}"
+                        data-action="publish">
+                        Veröffentlichen
+                    </button>
                 </td>
             </tr>
         </table>
     </div>
-    <script th:src="@{/javascript/overview.js}"></script>
+
+    <!-- Empty-Box -->
+    <div class="empty" aria-live="polite" hidden>Keine Einträge gefunden.</div>
+
+    <script th:src="@{/javascript/overview.js}" defer></script>
+    <script th:src="@{/javascript/search.js}" defer></script>
+    <!-- Fallbacks für lokales Öffnen -->
+    <script th:if="${false}" src="../static/javascript/overview.js" defer></script>
+    <script th:if="${false}" src="../static/javascript/search.js" defer></script>
 </body>
 
 </html>

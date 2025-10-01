@@ -5,11 +5,12 @@ import jakarta.validation.constraints.NotNull;
 
 import lombok.Getter;
 import lombok.Setter;
+//import jakarta.persistence.DiscriminatorValue;
 
 @Entity
 @Getter
 @Setter
-// @DiscriminatorValue("REPORTER")
+//@DiscriminatorValue("Reporter")
 public class Reporter extends GeneralUser {
 
     @NotNull

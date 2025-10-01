@@ -1,5 +1,6 @@
 package de.sopro.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
@@ -13,6 +14,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 
 import lombok.Getter;
 import lombok.Setter;
+//import jakarta.persistence.DiscriminatorValue;
 
 //Additional Imports:
 import java.util.Date; //for birthdate
@@ -20,7 +22,7 @@ import java.util.Date; //for birthdate
 @Entity
 @Getter
 @Setter
-// @DiscriminatorValue("User")
+//@DiscriminatorValue("User")
 public class User extends GeneralUser {
 
     @NotBlank
@@ -38,7 +40,8 @@ public class User extends GeneralUser {
 
     // relationships: DataObject & UserNotification
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JsonManagedReference("DataObject-User")
+    //@JsonManagedReference("DataObject-User")
+    @JsonIgnore
     private List<DataObject> dataObjects = new ArrayList<>(); // the list can not be null.
 
     // Default
@@ -77,5 +80,25 @@ public class User extends GeneralUser {
 
     public List<DataObject> getDataObjects() {
         return dataObjects;
+    }
+
+    public void setFirstname(@NotBlank String firstname) {
+        this.firstname = firstname;
+    }
+
+    public void setLastname(@NotBlank String lastname) {
+        this.lastname = lastname;
+    }
+
+    public void setBirthdate(@NotNull Date birthdate) {
+        this.birthdate = birthdate;
+    }
+
+    public void setAddress(@NotBlank String address) {
+        this.address = address;
+    }
+
+    public void setDataObjects(List<DataObject> dataObjects) {
+        this.dataObjects = dataObjects;
     }
 }

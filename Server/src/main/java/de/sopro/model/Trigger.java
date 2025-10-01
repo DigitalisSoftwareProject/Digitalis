@@ -2,6 +2,7 @@ package de.sopro.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 
@@ -20,7 +21,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @JacksonXmlRootElement(localName = "trigger")
-
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Trigger {
 
     @Id
@@ -67,5 +68,21 @@ public class Trigger {
 
     public void setAttribute(Attribute attribute) {
         this.attribute = attribute;
+    }
+
+    public Attribute getAttribute() {
+        return attribute;
+    }
+
+    public @NotNull Conditiontype getConditiontype() {
+        return conditiontype;
+    }
+
+    public @NotNull String getRightCondition() {
+        return rightCondition;
+    }
+
+    public @NotNull Action getAction() {
+        return action;
     }
 }

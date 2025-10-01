@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
-import de.sopro.controller.AdminController;
 import de.sopro.repository.FormRepository;
 import de.sopro.service.dto.FormDefinitionDTO;
 //import jakarta.transaction.Transactional;
@@ -15,26 +14,19 @@ import java.util.ArrayList;
 
 //Experiment:
 import de.sopro.model.Form;
- 
+
 @Service
 
 @Transactional
 
 public class XMLFormatImpl implements XMLFormat {
 
-
-    //private final AdminController adminController;
+    // private final AdminController adminController;
     @Autowired
     FormRepository formRepository;
 
     @Autowired
     XmlMapper xmlMapper;
-    /*
-    XMLFormatImpl(AdminController adminController) {
-        this.adminController = adminController;
-    } // we get it from @Bean in XmlConfig
-    */
-
 
     // EXPORT!!!!!---------------------------
     @Override
@@ -49,7 +41,7 @@ public class XMLFormatImpl implements XMLFormat {
          * Evtl unnötig da eigtl kein lazyloading implementiert habe
          * if (form.getAttributes() != null)
          * form.getAttributes().size(); // PROBLEM GETTER Fehlt
-        */
+         */
 
         // DTO-Object converted to XML-String
         // Form converted to DTO-Object (just name and all attributes; no Id)
@@ -79,7 +71,7 @@ public class XMLFormatImpl implements XMLFormat {
         } catch (Exception e) {
             throw new IllegalStateException("XML export failed", e);
         }
-            
+
     }
 
     // "help-mapper :) as private method"
@@ -167,5 +159,3 @@ public class XMLFormatImpl implements XMLFormat {
         }
     }
 }
-
-
