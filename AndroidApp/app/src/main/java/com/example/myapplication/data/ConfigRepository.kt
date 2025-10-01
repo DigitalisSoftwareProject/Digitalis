@@ -8,8 +8,8 @@ class ConfigRepository(context: Context) {
 
     companion object {
         private const val KEY_BASE_URL = "base_url"
-        //private const val DEFAULT_BASE_URL = "http://134.245.1.240:1100" //Uni server
-        private const val DEFAULT_BASE_URL = "http://127.0.0.1:8080" //local Server
+        private const val DEFAULT_BASE_URL = "http://134.245.1.240:1100" //Uni server
+        //private const val DEFAULT_BASE_URL = "http://127.0.0.1:8080" //local Server
     }
 
     fun getBaseUrl(): String {
