@@ -111,7 +111,7 @@ fun HomeScreen(
                         }
                     },
                     colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = Color(0xFF323796),           // kräftiges Blau
+                        containerColor = Color(0xFF2C4068),
                         titleContentColor = Color.White,
                         navigationIconContentColor = Color.White,
                         actionIconContentColor = Color.White
@@ -188,15 +188,13 @@ fun HomeScreen(
     }
 }
 
-/* --------------------- Hero Header (ohne Nutzer) --------------------- */
-
 @Composable
 private fun HeroHeader() {
     ElevatedCard(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.elevatedCardColors(
-            containerColor = Color(0xFF323796)
+            containerColor = Color(0xFF2C4068)
         )
     ) {
         Box(
@@ -260,8 +258,6 @@ private fun ActionButton(
         }
     }
 }
-
-/* --------------------- Drawer (User bleibt nur hier sichtbar) --------------------- */
 
 @Composable
 fun UserDrawerContent(

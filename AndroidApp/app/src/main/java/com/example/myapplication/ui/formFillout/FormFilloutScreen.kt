@@ -72,7 +72,7 @@ fun FormFilloutScreen(
                     }
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = Color(0xFF323796),
+                    containerColor = Color(0xFF2C4068),
                     titleContentColor = Color.White,
                     navigationIconContentColor = Color.White,
                     actionIconContentColor = Color.White
@@ -92,10 +92,7 @@ fun FormFilloutScreen(
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // Hero / Intro
                 HeroHeader()
-
-                // Integrierte Suche
                 OutlinedTextField(
                     value = searchText,
                     onValueChange = { searchText = it },
@@ -114,7 +111,7 @@ fun FormFilloutScreen(
                     shape = RoundedCornerShape(16.dp)
                 )
 
-                // Treffer-Info
+
                 if (forms.isNotEmpty()) {
                     val count = filteredForms.size
                     Text(
@@ -125,7 +122,6 @@ fun FormFilloutScreen(
                     )
                 }
 
-                // Liste oder Empty State
                 if (filteredForms.isEmpty()) {
                     EmptyState(
                         title = if (searchText.isBlank()) "Keine Formulare verfügbar"
@@ -167,7 +163,7 @@ private fun HeroHeader() {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.elevatedCardColors(
-            containerColor = Color(0xFF323796)
+            containerColor = Color(0xFF2C4068)
         )
     ) {
         Box(
@@ -191,7 +187,7 @@ private fun HeroHeader() {
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    "Suche oben nach Namen oder scrolle durch die Liste.",
+                    "Such oder scrolle durch die Liste.",
                     color = Color.White.copy(alpha = 0.95f),
                     style = MaterialTheme.typography.bodyMedium
                 )
@@ -228,7 +224,7 @@ private fun EmptyState(
     }
 }
 
-/* ---------- Form Card ---------- */
+
 
 @Composable
 fun FormCard(
