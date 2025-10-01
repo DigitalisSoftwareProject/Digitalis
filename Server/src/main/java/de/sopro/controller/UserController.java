@@ -179,6 +179,46 @@ public class UserController {
     // Returns the notificationbox of the user
     @GetMapping("/user/postfach")
     public String userNotificationBox(Authentication authentication, Model model) {
+        Optional<User> maybeUser = userRepository.findByUsername(authentication.getName());
+        if (maybeUser.isPresent()) {
+            User user = maybeUser.get();
+            Optional<List<UserNotification>> maybeUserNotificationList = notificationboxRepository.findByGeneralUser(user);
+            if (maybeUserNotificationList.isPresent()){
+                List<UserNotification> userNotificationList = maybeUserNotificationList.get();
+                List<UserNotification> newMessages = new ArrayList<>();
+                for (UserNotification userNotification : userNotificationList){
+                    if (!userNotification.getRead()){
+                        newMessages.add(userNotification);
+                        // update message, so it will not appear in the next call
+                        userNotification.setRead(true);
+                        notificationboxRepository.save(userNotification);
+                    }
+                }
+                List<String> strings = new ArrayList<>();
+                strings.add("Gemeldetes Objekt");
+                strings.add("Nachricht");
+                strings.add("Status");
+                model.addAttribute("attributes", strings);
+                List<List<String>> messages = new ArrayList<>();
+                for (UserNotification userNotification : newMessages){
+                    List<String> row = new ArrayList<>();
+                    row.add(userNotification.getDataObject().getObjectID().toString());
+                    row.add(userNotification.getContent());
+                    row.add(userNotification.getDataObject().getStatus().toString());
+                    messages.add(row);
+                }
+                model.addAttribute("items", messages);
+                model.addAttribute("action", "None");
+                return "overview";
+            } else {
+                model.addAttribute("Notifications konnten nicht gefunden werden");
+                return "error";
+            }
+        } else {
+            model.addAttribute("User konnte nicht gefunden werden");
+            return "error";
+        }
+        /*
         String username = authentication.getName();
         Optional<User> maybeUser = userRepository.findByUsername(username);
         if (maybeUser.isPresent()) {
@@ -196,6 +236,7 @@ public class UserController {
             model.addAttribute("error", "Es gab Probleme beim Usertoken");
             return "error";
         }
+         */
     }
 
     // Returns all own objects of an specific form

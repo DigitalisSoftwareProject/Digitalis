@@ -1,6 +1,6 @@
 #FileLock
-#Wed Oct 01 00:56:40 CEST 2025
-hostName=ShahamLaptop
-id=1999cd79536c3a6b6a0961ed92bf651ad02aa62dcea
+#Wed Oct 01 02:56:02 CEST 2025
+hostName=host.docker.internal
+id=1999d44dc22ff2dcfb113498847e8e783bce6aec028
 method=file
-server=172.17.0.7\:53316
+server=192.168.178.27\:54153
