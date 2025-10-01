@@ -496,7 +496,7 @@ public class AdminController {
     public String createAccountGet(Model model) {
         return "create-user";
     }
-
+    /* Nicht mehr geschafft
     // Saves the user in the DB, if user doesn't already exist
     @PostMapping("/admin/user-anlegen")
     public String createAccountPost(@RequestBody User user, Model model) {
@@ -509,4 +509,5 @@ public class AdminController {
             return "error";
         }
     }
+     */
 }
