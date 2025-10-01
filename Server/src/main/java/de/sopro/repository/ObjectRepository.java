@@ -30,5 +30,5 @@ public interface ObjectRepository extends CrudRepository<DataObject, Long> {
         } else {
             throw new EntityNotFoundException("Kein Objekt mit ID " + objectID);
         }
-    };
+    }
 }
