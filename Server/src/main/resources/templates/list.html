@@ -1,32 +1,69 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" th:href="@{/css/list.css}">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Formulare · Digitalis</title>
+
+    <!-- erst Basis, dann Seite-spezifisch -->
     <link rel="stylesheet" th:href="@{/css/main.css}">
-    <link th:if="${false}" rel="stylesheet" href="../static/css/list.css">
+    <link rel="stylesheet" th:href="@{/css/list.css}">
+    <link rel="stylesheet" th:href="@{/css/fragments.css}">
+    <!-- Fallbacks für lokales Öffnen ohne Thymeleaf -->
     <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
-</head>
+    <link th:if="${false}" rel="stylesheet" href="../static/css/fragments.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/list.css">
+
+
 
 <body>
+    </head>
+    <header th:replace="fragments/toolbar :: toolbar(${items}, true)"></header>
     <div class="content">
-        <h1>Bitte wählen sie ein Formular...</h1>
-        <input type="text" name="" id="searchbar" placeholder="Formular suchen..">
-        <ul id="list" th:each="item : ${items}">
-            <li><a th:href="${item.link}" th:text="${item.name}"> Hier sollte ein Meldeformular stehen</a></li>
+
+        <!-- Kopfzeile: Titel links, Aktion rechts -->
+        <div class="page-header">
+            <h1>Bitte wählen Sie ein Formular</h1>
+            <a class="btn-primary" th:href="@{/import}" href="/import"> <svg xmlns="http://www.w3.org/2000/svg"
+                    width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-file-input-icon lucide-file-input">
+                    <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" />
+                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                    <path d="M2 15h10" />
+                    <path d="m9 18 3-3-3-3" />
+                </svg>Meldeformular importieren</a>
+        </div>
+
+        <!-- Suche -->
+        <div class="searchbar">
+            <label for="searchbar" class="sr-only">Formular suchen</label>
+            <input type="search" id="searchbar" data-filter-target="#list" data-filter-item="li"
+                data-filter-empty=".empty" placeholder="Formular suchen…" autocomplete="off">
+
+        </div>
+
+        <!-- Liste bleibt <ul>, wird aber als Grid gestylt -->
+        <ul id="list" role="list">
+            <li role="listitem" th:each="item : ${items}">
+                <a class="card" th:href="${item.link}" th:text="${item.name}">
+                    Hier sollte ein Meldeformular stehen
+                </a>
+            </li>
 
         </ul>
-    </div>
-    <div class="import">
-        <a href="">
-            <span> Meldeformular importieren</span>
-        </a>
-    </div>
+
+        <!-- leerer Zustand -->
+        <div class="empty" aria-live="polite" th:attr="hidden=${!#lists.isEmpty(items)}">
+            Keine Formulare gefunden.
+        </div>
 
 
+    </div>
+    <script th:src="@{/js/search.js}" defer></script>
+    <!-- Fallback für lokales Öffnen -->
+    <script th:if="${false}" src="../static/javascript/search.js" defer></script>
 </body>
 
 </html>
