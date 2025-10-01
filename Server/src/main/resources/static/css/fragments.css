@@ -93,12 +93,6 @@
     vector-effect: non-scaling-stroke;
 }
 
-/* helle Grau-Blau-Tönung */
-.icon-link:hover {
-    color: #78afff;
-    background: rgba(255, 255, 255, .06);
-    border-radius: 8px;
-}
 
 
 /* Optional: max Breite zentrieren */
