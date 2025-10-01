@@ -3,6 +3,7 @@ package com.example.myapplication.ui.formDetail
 import android.R.attr.enabled
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
@@ -13,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -204,7 +206,8 @@ fun AttributeInputField(
                         if (attribute.required) {
                             Text("Pflichtfeld")
                         }
-                    }
+                    },
+                    singleLine = true
                 )
             }
             AttributeType.INTEGER -> {
@@ -222,7 +225,12 @@ fun AttributeInputField(
                         if (attribute.required) {
                             Text("Pflichtfeld")
                         }
-                    }
+                    },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Number,
+                        autoCorrect = false
+                    )
                 )
             }
             AttributeType.DOUBLE -> {
@@ -240,7 +248,12 @@ fun AttributeInputField(
                         if (attribute.required) {
                             Text("Pflichtfeld")
                         }
-                    }
+                    },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Number,
+                        autoCorrect = false
+                    )
                 )
             }
             AttributeType.DATE -> {
@@ -253,7 +266,8 @@ fun AttributeInputField(
                         if (attribute.required) {
                             Text("Pflichtfeld")
                         }
-                    }
+                    },
+                    singleLine = true
                 )
             }
             AttributeType.REFERENCE -> {
