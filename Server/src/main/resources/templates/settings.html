@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="backend-url-default" content="https://httpbin.org">
+    <title>Einstellungen · Digitalis</title>
+    <!-- erst Basis, dann Seite-spezifisch -->
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/fragments.css}">
+    <link rel="stylesheet" th:href="@{/css/settings.css}">
+    <!-- Fallbacks für lokales Öffnen -->
+    <link th:if="${false}" rel="stylesheet" href="../static/css/main.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/fragments.css">
+    <link th:if="${false}" rel="stylesheet" href="../static/css/settings.css">
+</head>
+
+<body>
+    <header th:replace="fragments :: toolbar(${navItems ?: null}, '/settings', true)"></header>
+
+    <main class="Container">
+        <h1>Einstellungen</h1>
+
+        <section class="Card">
+            <h2>Persönliche Angaben</h2>
+            <form th:action="@{/settings/profile}" method="post" enctype="multipart/form-data">
+                <!-- CSRF, falls Security aktiv -->
+                <!-- <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"> -->
+
+                <div class="FormRow">
+                    <label for="firstname">Vorname</label>
+                    <input id="firstname" name="firstname" type="text" placeholder="Max" required
+                        th:value="${user?.firstname ?: ''}">
+                </div>
+
+                <div class="FormRow">
+                    <label for="lastname">Nachname</label>
+                    <input id="lastname" name="lastname" type="text" placeholder="Mustermann" required
+                        th:value="${user?.lastname ?: ''}">
+                </div>
+
+                <div class="FormRow">
+                    <label for="address">Wohnsitz</label>
+                    <input id="address" name="address" type="text" placeholder="Straße, Ort" required
+                        th:value="${user?.address ?: ''}">
+                </div>
+
+                <div class="FormRow">
+                    <label for="birthdate">Geburtsdatum</label>
+                    <input id="birthdate" name="birthdate" type="date" onfocus="this.showPicker()" required
+                        th:value="${user?.birthdate ?: ''}">
+                </div>
+
+                <div class="FormRow">
+                    <label for="username">Benutzername</label>
+                    <input id="username" name="username" type="text" placeholder="benutzername" required
+                        th:value="${user?.username ?: ''}">
+                </div>
+
+                <div class="FormRow">
+                    <label for="password">Passwort</label>
+                    <input id="password" name="password" type="password" placeholder="••••••••" required>
+                </div>
+
+                <input type="submit" class="Button" value="Änderungen speichern">
+            </form>
+        </section>
+
+        <section class="Card">
+            <h2>Verbindungs-Einstellungen</h2>
+            <form id="backend-url-form" novalidate>
+                <div class="FormRow">
+                    <label for="backendUrl">Backend-URL</label>
+                    <input id="backendUrl" name="backendUrl" type="url" placeholder="https://api.beispiel.de" required>
+                    <small class="FormHint">Nur http(s), ohne Slash am Ende.</small>
+                </div>
+
+                <div class="Actions">
+                    <div class="Actions-secondary">
+                        <button type="button" id="resetUrl" class="Button Button--secondary">Auf Standard
+                            zurücksetzen</button>
+                        <button type="button" id="testUrl" class="Button Button--ghost">Verbindung testen</button>
+                    </div>
+                    <button type="submit" class="Button">Speichern</button>
+                </div>
+
+                <p id="statusMsg" class="StatusMsg" hidden></p>
+            </form>
+        </section>
+    </main>
+
+    <script th:src="@{/javascript/settings.js}" type="module" defer></script>
+    <!-- Fallback für lokales Öffnen -->
+    <script th:if="${false}" src="../static/javascript/settings.js" type="module" defer></script>
+</body>
+
+</html>

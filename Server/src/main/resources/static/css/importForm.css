@@ -1,0 +1,218 @@
+.Container {
+    max-width: 720px;
+    margin: 36px auto 64px;
+    padding: 0 16px;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    color: #0f172a;
+}
+
+.Container h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    line-height: 1.3;
+    font-weight: 700;
+    text-align: center;
+}
+
+.Container h2 {
+    margin: 0 0 20px;
+    font-size: 14px;
+    color: #475569;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* ===== Dropzone ===== */
+.Dropzone {
+    position: relative;
+    display: block;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    background: #f8fafc;
+    padding: 72px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease, box-shadow .15s ease;
+    outline: none;
+}
+
+.Dropzone:hover {
+    border-color: #94a3b8;
+    background: #f1f5f9;
+}
+
+.Dropzone:focus-visible {
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.18);
+    border-color: #2563eb;
+}
+
+.Dropzone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    /* unsichtbar, aber klickbar */
+    cursor: pointer;
+}
+
+.DropzoneTitle {
+    margin: 0;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+/* Visuelles Feedback beim Drag */
+.Dropzone--over {
+    border-color: #2563eb;
+    background-color: #eef2ff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12) inset;
+}
+
+/* ===== Datei-Anzeige + Aktionen ===== */
+.FileList {
+    margin-top: 14px;
+    display: grid;
+    gap: 8px;
+    text-align: left;
+}
+
+.FileItem {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #ffffff;
+    font-size: 14px;
+}
+
+.FileName {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #0f172a;
+}
+
+.FileMeta {
+    font-size: 12px;
+    color: #64748b;
+}
+
+
+/* Namen anzeigen: */
+#fileList {
+    color: #0f172a;
+    font-size: 14px;
+}
+
+/* ===== Buttons ===== */
+.Button {
+    display: block;
+    width: 50%;
+    margin: 1rem auto 0;
+    padding: 0.7rem;
+    background: rgb(44, 64, 104);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.Button:hover {
+    background: #1458CC;
+    transform: scale(1.02);
+}
+
+.Button:active {
+    transform: scale(0.98);
+}
+
+
+.Button:focus-visible {
+    outline: 3px solid rgba(37, 99, 235, 0.35);
+    outline-offset: 2px;
+}
+
+.Button--secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: 1px solid #cbd5e1;
+    margin-left: 10px;
+}
+
+.Button--secondary:hover {
+    background: #cbd5e1;
+}
+
+.Button.is-disabled,
+.Button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    filter: grayscale(.2);
+}
+
+#removeBtn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    margin: 12px auto 0 !important;
+    width: auto !important;
+    padding: 10px 18px;
+    border-radius: 12px;
+}
+
+#removeBtn {
+    display: block;
+    margin: 12px auto 0;
+    max-width: 520px;
+    width: 100%;
+
+}
+
+
+
+/* ===== Hinweise/Fehler (falls ihr Flash-Messages nutzt) ===== */
+.Notice {
+    margin-top: 16px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #ecfeff;
+    color: #065f46;
+    border: 1px solid #99f6e4;
+}
+
+.Error {
+    margin-top: 16px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #7f1d1d;
+    border: 1px solid #fecaca;
+}
+
+/* ===== Kleinzeug ===== */
+form {
+    display: block;
+}
+
+@media (max-width: 480px) {
+    .Button {
+        width: 100%;
+    }
+
+    .Button--secondary {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+body {
+    background: #f8fafc;
+    color: #0f172a;
+    margin: 0;
+}

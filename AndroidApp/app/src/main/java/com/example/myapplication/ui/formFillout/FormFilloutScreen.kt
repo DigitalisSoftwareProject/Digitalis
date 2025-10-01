@@ -1,205 +1,287 @@
 package com.example.myapplication.ui.formFillout
 
-import android.R
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.ArrowForward
+import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import com.example.myapplication.model.Form
+import com.example.myapplication.ui.formFillout.FormFilloutViewModel.FormFilloutViewModel
 import com.example.myapplication.ui.navigation.AppDestination
 import com.example.myapplication.ui.navigation.navigateTopLevel
 
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun FormFilloutScreen (
+fun FormFilloutScreen(
     navController: NavHostController,
-    modifier: Modifier = Modifier) {
+    modifier: Modifier = Modifier,
+    navigateBack: () -> Unit,
+    vm: FormFilloutViewModel = viewModel(factory = FormFilloutViewModel.Factory)
+) {
+    val uiState by if (LocalInspectionMode.current) {
+        vm.uiState.collectAsState()
+    } else {
+        vm.uiState.collectAsStateWithLifecycle()
+    }
 
-    // 1. Definiert die Optionen für das Dropdown
-    val dropdownOptions = listOf("Antrag","Hunde Anmelden", "Bikebrennen Anmelden", "Option 3", "...")
+    var searchText by remember { mutableStateOf("") }
 
-    // 2. Zustand fürs Dropdown-Menü (ob es geöffnet ist oder nicht)
-    var isExpanded by remember { mutableStateOf(false) }
+    val forms = uiState.forms
+    val filteredForms by remember(forms, searchText) {
+        mutableStateOf(
+            if (searchText.isBlank()) forms
+            else forms.filter { it.name.contains(searchText, ignoreCase = true) }
+        )
+    }
 
-    // 3. Zustand für die ausgewählte Option
-    var selectedOptionText by remember { mutableStateOf(dropdownOptions[0]) }
-
-    // Zustand für die Hundedaten
-    var dogNameTextFieldValue by remember { mutableStateOf("") }
-    var dogAgeTextFieldValue by remember {mutableStateOf(value = "") }
-    var dogWeightTextValue by remember {mutableStateOf(value = "")}
-    var dogOwnerTextValue by remember { mutableStateOf(value = "") }
-
-    // Zustand für die Bikebrennen dinger
-    var bikeDateTextFieldValue by remember { mutableStateOf("") }
-    var bikeCommunityTextFieldValue by remember {mutableStateOf(value = "")}
-    var bikeResPersonTextFieldValue by remember { mutableStateOf("") }
-    var bikeNumParticipantsTextFieldValue by remember { mutableStateOf("") }
-
-    // Konstanten für die Optionen, die ein Textfeld einblenden sollen
-    // Sollten wir irgendwie anders machen
-    val DOG_OPTION = "Hunde Anmelden"
-    val BIKE_OPTION = "Bikebrennen Anmelden"
-
-    Column(
-        modifier = Modifier.fillMaxSize().padding(16.dp),
-        verticalArrangement = Arrangement.Top,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-
-
-        ExposedDropdownMenuBox(
-            expanded = isExpanded,
-            onExpandedChange = { isExpanded = !isExpanded },
-            modifier = Modifier.fillMaxWidth(0.8f)
-        ) {
-
-            TextField(
-                modifier = Modifier.menuAnchor().fillMaxWidth(),
-                readOnly = true,
-                value = selectedOptionText,
-                onValueChange = { /* Nichts tun */ },
-                label = { Text("Wählen Sie ihr Anliegen") },
-                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = isExpanded) },
-                colors = ExposedDropdownMenuDefaults.textFieldColors()
+    Scaffold(
+        topBar = {
+            CenterAlignedTopAppBar(
+                title = { Text("Formulare", color = Color.White) },
+                navigationIcon = {
+                    IconButton(onClick = { navController.navigateTopLevel(AppDestination.HomeDestination) }) {
+                        Icon(Icons.Default.ArrowBack, contentDescription = "Zurück", tint = Color.White)
+                    }
+                },
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = Color(0xFF2C4068),
+                    titleContentColor = Color.White,
+                    navigationIconContentColor = Color.White,
+                    actionIconContentColor = Color.White
+                )
             )
-
-            ExposedDropdownMenu(
-                expanded = isExpanded,
-                onDismissRequest = { isExpanded = false }
+        }
+    ) { padding ->
+        Surface(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding),
+            color = MaterialTheme.colorScheme.surface
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                dropdownOptions.forEach { selectionOption ->
-                    DropdownMenuItem(
-                        text = { Text(selectionOption) },
-                        onClick = {
-                            selectedOptionText = selectionOption // Auswahl aktualisieren
-                            isExpanded = false // Menü schließen
-                        },
+                HeroHeader()
+                OutlinedTextField(
+                    value = searchText,
+                    onValueChange = { searchText = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    label = { Text("Formular suchen") },
+                    placeholder = { Text("z. B. Hunde Meldeformular") },
+                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    trailingIcon = {
+                        if (searchText.isNotEmpty()) {
+                            IconButton(onClick = { searchText = "" }) {
+                                Icon(Icons.Default.Clear, contentDescription = "Löschen")
+                            }
+                        }
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(16.dp)
+                )
 
-                        contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding
+
+                if (forms.isNotEmpty()) {
+                    val count = filteredForms.size
+                    Text(
+                        text = if (searchText.isBlank()) "Verfügbar: ${forms.size} Formulare"
+                        else "Gefunden: $count ${if (count == 1) "Formular" else "Formulare"}",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                }
+
+                if (filteredForms.isEmpty()) {
+                    EmptyState(
+                        title = if (searchText.isBlank()) "Keine Formulare verfügbar"
+                        else "Keine Treffer für „$searchText“",
+                        onReset = { searchText = "" },
+                        showReset = searchText.isNotBlank()
+                    )
+                } else {
+                    LazyColumn(
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        items(
+                            items = filteredForms,
+                            key = { it.name }
+                        ) { form ->
+                            FormCard(
+                                form = form,
+                                onFormClick = {
+                                    navController.navigate(
+                                        AppDestination.FormDetailDestination.createRoute(form.name)
+                                    )
+                                }
+                            )
+                        }
+                        item { Spacer(Modifier.height(8.dp)) }
+                    }
                 }
             }
         }
+    }
+}
 
 
-        Spacer(modifier = Modifier.height(16.dp))
 
-        if (selectedOptionText == DOG_OPTION) {
-            // Anzeige für "Hunde Anmelden"
-            TextField(
-                value = dogNameTextFieldValue,
-                onValueChange = { dogNameTextFieldValue = it },
-                label = { Text("Name des Hundes") },
-                placeholder = { Text("Lucy") },
-                modifier = Modifier.fillMaxWidth(0.8f)
-            )
-            TextField(
-                value = dogAgeTextFieldValue,
-                onValueChange = { dogAgeTextFieldValue = it },
-                label = { Text("Alter des Hundes") },
-                placeholder = { Text("3 Jahre") },
-                modifier = Modifier.fillMaxWidth(0.8f)
-            )
-            TextField(
-                value = dogWeightTextValue,
-                onValueChange = { dogWeightTextValue = it },
-                label = { Text("Gewicht des Hundes") },
-                placeholder = { Text("Angabe in kg") },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                modifier = Modifier.fillMaxWidth(0.8f)
-            )
-
-
-            TextField(
-                value = dogOwnerTextValue,
-                onValueChange = { dogOwnerTextValue = it },
-                label = { Text("Name des Halters") },
-                placeholder = { Text("Max Mustermann") },
-                modifier = Modifier.fillMaxWidth(0.8f)
-            )
-
-
-        } else if (selectedOptionText == BIKE_OPTION) {
-            // Anzeige für "Bikebrennen Anmelden" (Datum)
-            TextField(
-                value = bikeDateTextFieldValue,
-                onValueChange = { bikeDateTextFieldValue = it },
-                label = { Text("Branddatum (TT.MM.JJJJ)") },
-                //placeholder am Tag des nächstmöglichen Bikebrennens
-                placeholder = { Text("21.02.2026") },
-                modifier = Modifier.fillMaxWidth(0.8f)
-            )
-            TextField(
-                value = bikeCommunityTextFieldValue,
-                onValueChange = { bikeCommunityTextFieldValue = it },
-                label = { Text("Ort des Bikebrennens") },
-                placeholder = { Text("Gemeinde") },
-                modifier = Modifier.fillMaxWidth(0.8f)
-            )
-            TextField(
-                value = bikeResPersonTextFieldValue,
-                onValueChange = { bikeResPersonTextFieldValue = it },
-                label = { Text("Verantworliche Person") },
-                placeholder = { Text("Vor- und Nachname") },
-                modifier = Modifier.fillMaxWidth(0.8f)
-            )
-            TextField(
-                value = bikeNumParticipantsTextFieldValue,
-                onValueChange = { bikeNumParticipantsTextFieldValue = it},
-                label = { Text("Anzahl der Teilnehmer") },
-                placeholder = { Text("Z.b 15 Personen") },
-                modifier = Modifier.fillMaxWidth(0.8f)
-            )
-        }
-        // Bei weiteren Optionen einfach ein 'else if' hinzu.
-
-        // Speichern-Button mit Abfrage aller Werte
-        Button(
-            onClick = {
-                println("Ausgewählte Option: $selectedOptionText")
-
-                // Abfrage der spezifischen Werte
-                if (selectedOptionText == DOG_OPTION) {
-                    println("Eingegebener Hundename: $dogNameTextFieldValue")
-                } else if (selectedOptionText == BIKE_OPTION) {
-                    println("Eingegebenes Datum: $bikeDateTextFieldValue")
-                }
-
-                navController.navigateTopLevel(AppDestination.HomeDestination)
-            } ,
-            modifier = Modifier.padding(top = 32.dp)
+@Composable
+private fun HeroHeader() {
+    ElevatedCard(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.elevatedCardColors(
+            containerColor = Color(0xFF2C4068)
+        )
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            Color.White.copy(alpha = 0.06f),
+                            Color.Transparent
+                        )
+                    )
+                )
+                .padding(20.dp)
         ) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    "Finde Sie hier das passende Formular",
+                    color = Color.White,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    "Such oder scrolle durch die Liste.",
+                    color = Color.White.copy(alpha = 0.95f),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+            }
+        }
+    }
+}
+
+
+
+@Composable
+private fun EmptyState(
+    title: String,
+    onReset: () -> Unit,
+    showReset: Boolean
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(top = 24.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("😕", style = MaterialTheme.typography.headlineLarge)
+            Spacer(Modifier.height(8.dp))
+            Text(title, style = MaterialTheme.typography.titleMedium)
+            if (showReset) {
+                Spacer(Modifier.height(12.dp))
+                androidx.compose.material3.OutlinedButton(onClick = onReset) {
+                    Text("Suche zurücksetzen")
+                }
+            }
+        }
+    }
+}
+
+
+
+@Composable
+fun FormCard(
+    form: Form,
+    onFormClick: (Form) -> Unit
+) {
+    ElevatedCard(
+        onClick = { onFormClick(form) },
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(18.dp)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // Linkes Icon-Badge
+            Box(
+                modifier = Modifier
+                    .size(44.dp)
+                    .background(
+                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                        shape = RoundedCornerShape(12.dp)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Description,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary
+                )
+            }
+
+            Column(
+                modifier = Modifier.weight(1f)
+            ) {
+                Text(
+                    text = form.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(
+                    text = "Tippen zum Auswählen",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
             Icon(
-                imageVector = Icons.Default.Add,
-                contentDescription = "Speichern"
+                imageVector = Icons.Default.ArrowForward,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
-            Text(" Speichern")
         }
     }
 }

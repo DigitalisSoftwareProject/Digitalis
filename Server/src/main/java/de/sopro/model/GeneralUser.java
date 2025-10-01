@@ -29,8 +29,8 @@ import jakarta.persistence.DiscriminatorColumn;
 @Entity
 @Getter
 @Setter
-@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
-@DiscriminatorColumn(name = "user_type", discriminatorType = DiscriminatorType.STRING)
+//@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+//@DiscriminatorColumn(name = "user_type", discriminatorType = DiscriminatorType.STRING)
 /*
  * All attributes (including those from the subclasses) are stored in one table.
  * Distinction is made using a discriminator column, which additionally
@@ -82,4 +82,12 @@ public abstract class GeneralUser implements Serializable {
 
     @OneToMany(mappedBy = "generalUser", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<UserNotification> UserNotifications = new ArrayList<>();
+
+    public void setUsername(@NotBlank String username) {
+        this.username = username;
+    }
+
+    public void setPassword(@NotBlank @Size(min = 6) String password) {
+        this.password = password;
+    }
 }

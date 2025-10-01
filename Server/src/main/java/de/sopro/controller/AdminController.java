@@ -49,7 +49,7 @@ public class AdminController {
     }
 
     // Method to create a 2D-List of objects for a table
-    public List<List<String>> tableOfObjects(Status status, String name) {
+    public List<List<String>> tableOfObjects(Status status, String name, List<String> col) {
         Optional<Form> maybeForm = formRepository.findByName(name);
         if (maybeForm.isPresent()) {
             Form form = maybeForm.get();
@@ -66,7 +66,11 @@ public class AdminController {
                         objectattributes.add(dataObject.getUser().getUserId().toString());
                         List<ObjectAttribute> objectAttributeList = dataObject.getObjectAttributes();
                         for (ObjectAttribute objectAttribute : objectAttributeList) {
-                            objectattributes.add(objectAttribute.getAttributevalue());
+                            if(objectAttribute.getAttributevalue() == null){
+                                objectattributes.add("");
+                            } else {
+                                objectattributes.add(objectAttribute.getAttributevalue());
+                            }
                         }
                         objects.add(objectattributes);
                     }
@@ -95,6 +99,7 @@ public class AdminController {
         homepageObjectsList.add(new HomepageObjects("/admin/meldeformulare/import",
                 "Meldeformular importieren"));
         model.addAttribute("items", homepageObjectsList);
+        model.addAttribute("role", "admin");
         return "homepage";
     }
 
@@ -169,7 +174,6 @@ public class AdminController {
     // Shows a table of all objects with their attributes that are released
     @GetMapping("/admin/meldeformulare/veroeffentlichteobjekte/{name}")
     public String releasedObjectOfForm(@PathVariable String name, Model model){
-
         Optional<Form> maybeForm = formRepository.findByName(name);
         if (maybeForm.isPresent()) {
             Form form = maybeForm.get();
@@ -182,7 +186,7 @@ public class AdminController {
             }
             model.addAttribute("attributes", strings);
             // Frontend needs a 2D-List: first rows (all objects), then columns (object attributes)
-            List<List<String>> objects = tableOfObjects(Status.RELEASED, name);
+            List<List<String>> objects = tableOfObjects(Status.RELEASED, name, strings);
             if (objects != null) {
                 model.addAttribute("items", objects);
                 model.addAttribute("action","delete");
@@ -237,6 +241,28 @@ public class AdminController {
     // Get page with all notifications for the admin and objects to accept, deny and release
     @GetMapping("/admin/postfach")
     public String adminNotificationBox(Authentication authentication, Model model) {
+        List<HomepageObjects> websiteObjects = allForms("/admin/postfach/");
+        // show only those forms that contain objects that are still open
+        List<HomepageObjects> newWebsiteObjects = new ArrayList<>();
+        for (HomepageObjects homepageObjects : websiteObjects){
+            Optional<Form> maybeForm = formRepository.findByName(homepageObjects.getName());
+            if (maybeForm.isPresent()){
+                Form form = maybeForm.get();
+                Optional<List<DataObject>> maybeDataObjectList = objectRepository.findByForm(form);
+                if (maybeDataObjectList.isPresent()){
+                    List<DataObject> dataObjectList = maybeDataObjectList.get();
+                    for (DataObject dataObject : dataObjectList){
+                        if (dataObject.getStatus() == Status.OPEN){
+                            newWebsiteObjects.add(homepageObjects);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        model.addAttribute("items", newWebsiteObjects);
+        return "list";
+        /*
         // Alte Implementierung mithilfe von notifications => überlege neue Strategie
         String username = authentication.getName();
         Optional<Admin> maybeAdmin = adminRepository.findByUsername(username);
@@ -255,7 +281,39 @@ public class AdminController {
             model.addAttribute("error", "Es gab Probleme mit dem Admin Token");
             return "error";
         }
+         */
 
+    }
+
+    @GetMapping("/admin/postfach/{name}")
+    public String allOpenObjects(@PathVariable String name, Model model){
+        Optional<Form> maybeForm = formRepository.findByName(name);
+        if (maybeForm.isPresent()) {
+            Form form = maybeForm.get();
+            // Frontend needs an attriute description for the table
+            List<String> strings = new ArrayList<>();
+            strings.add("Objekt-ID"); strings.add("Erstelldatum"); strings.add("User-ID");
+            List<Attribute> attributes = form.getAttributes();
+            for (Attribute attribute : attributes){
+                strings.add(attribute.getName());
+            }
+            model.addAttribute("attributes", strings);
+            // Frontend needs a 2D-List: first rows (all objects), then columns (object attributes)
+            List<List<String>> objects = tableOfObjects(Status.OPEN, name, strings);
+            if (objects != null) {
+                model.addAttribute("items", objects);
+                List<String> actions = new ArrayList<>();
+                actions.add("reject"); actions.add("accept"); actions.add("publish");
+                model.addAttribute("action",actions);
+                return "overview";
+            } else {
+                model.addAttribute("error", "Ein Fehler bei der Suche nach dem Formular oder Objekten ist aufgetreten");
+                return "error";
+            }
+        } else {
+            model.addAttribute("error", "Formular konnte nicht gefunden werden");
+            return "error";
+        }
     }
 
     // Get page for importing a form
@@ -356,15 +414,23 @@ public class AdminController {
      */
 
     // Changes the status of an object
-    @PutMapping("/admin/objekt/status-ändern/{objektID}")
+    @PutMapping(value = "/admin/objekt/status-ändern/{objektID}", consumes = MediaType.APPLICATION_JSON_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseBody
     public ResponseEntity<Void> changeObjectStatus(@PathVariable Long objektID,
-            @RequestParam Status status, Model model) {
+            @RequestBody Status status) {
         try {
             Optional<DataObject> maybeObject = objectRepository.findById(objektID);
             if (maybeObject.isPresent()) {
                 DataObject object = maybeObject.get();
                 object.setStatus(status);
                 objectRepository.save(object);
+                // Create a Notification to the user that the status of his object has changed
+                UserNotification userNotification = new UserNotification();
+                userNotification.setDataObject(object);
+                userNotification.setContent("Status geändert");
+                userNotification.setRead(false);
+                userNotification.setGeneralUser(object.getUser());
+                notificationboxRepository.save(userNotification);
                 return ResponseEntity.status(HttpStatus.SEE_OTHER).location(URI.create("/admin/home")).build();
             } else {
                 return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
@@ -376,16 +442,16 @@ public class AdminController {
 
     // delete Object from Database
     @PutMapping("/admin/objekt/loeschen/{objektID}")
-    public String removeObject(@PathVariable Long objektID, Model model) {
+    public ResponseEntity<Void> removeObject(@PathVariable Long objektID) {
         try {
             objectRepository.deleteByObjectID(objektID);
-            return "redirect:/admin/home";
+            return ResponseEntity.status(HttpStatus.SEE_OTHER).location(URI.create("/admin/home")).build();
         } catch (Exception e) {
-            model.addAttribute("error", e.getMessage());
-            return "error";
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }
     }
 
+    /* Alt
     // Returns the structure of an already saved form
     @GetMapping("/admin/meldeformulare/struktur/{name}")
     public String showForm(@PathVariable String name, Model model) {
@@ -399,7 +465,7 @@ public class AdminController {
          * model.addAttribute("error", "Model konnte nicht gefunden werden");
          * return "error";
          * }
-         */
+
         // example data for the web frontend to test
         List<String> attributeNames = new ArrayList<>();
         attributeNames.add("Erstes Attribut");
@@ -420,6 +486,7 @@ public class AdminController {
         model.addAttribute("items", columns);
         return "overview";
     }
+     */
 
     // Returns the UI to create a user
     @GetMapping("/admin/user-anlegen")

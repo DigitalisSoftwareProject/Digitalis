@@ -29,16 +29,18 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**", "/h2-console/**"))
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**", "/h2-console/**","/admin/meldeformulare/new", "/api/user/meldeformulare/**", "/admin/objekt/status-ändern/**", "/admin/objekt/loeschen/**", "/api/user/objekt/revision/**", "/admin/meldeformulare/import"))
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests((requests) -> requests
                 // API-Endpunkte: Nur POST-Anfragen für Login/Register, Rest ist geschützt
                 .requestMatchers(HttpMethod.POST, "/api/login").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/registrieren").permitAll() // Benennung des API-Endpunkts korrigieren
+                .requestMatchers(HttpMethod.POST, "/api/user/meldeformulare/**").permitAll()
+                    .requestMatchers(HttpMethod.PUT, "/api/user/objekt/revision/**").permitAll()
                 .requestMatchers("/api/**").authenticated()
 
                 // Web-Interface:
-                .requestMatchers("/", "/login", "/register", "/css/**", "/h2-console/**", "/images/**").permitAll()
+                .requestMatchers("/", "/login", "/register", "/css/**", "/h2-console/**", "/images/**", "/admin/objekt/status-ändern/**", "/admin/objekt/loeschen/**", "/admin/meldeformulare/import").permitAll()
                 .requestMatchers("/home").authenticated()
                 .requestMatchers("/admin/**").hasRole("ADMIN")
                 .requestMatchers("/reporter/**").hasRole("REPORTER")

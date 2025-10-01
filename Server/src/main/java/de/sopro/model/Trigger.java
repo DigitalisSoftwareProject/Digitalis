@@ -69,4 +69,20 @@ public class Trigger {
     public void setAttribute(Attribute attribute) {
         this.attribute = attribute;
     }
+
+    public Attribute getAttribute() {
+        return attribute;
+    }
+
+    public @NotNull Conditiontype getConditiontype() {
+        return conditiontype;
+    }
+
+    public @NotNull String getRightCondition() {
+        return rightCondition;
+    }
+
+    public @NotNull Action getAction() {
+        return action;
+    }
 }

@@ -1,7 +1,6 @@
 package de.sopro.model;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 
@@ -10,6 +9,7 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.validation.constraints.NotBlank;
@@ -46,13 +46,29 @@ public class ObjectAttribute {
     @JacksonXmlProperty(localName = "attributetype")
     private AttributeType attributeType;
 
+    // eine Referenz (in Form einer ID) auf ein bereits gespeichertes DataObject
+    // (die ID die wir benutzen gehört diesem Object)
+    // Attribut rückseite fehlt
+    @Column(name = "refernceObjectID")
+    @JacksonXmlProperty(localName = "referenceObjectID")
+    private Long referenceObjectID;
+
     // Default
     public ObjectAttribute() {
 
     }
 
     public @NotBlank String getAttributevalue() {
+
         return attributevalue;
+    }
+
+    public Long getReferenceObjectID() {
+        return referenceObjectID;
+    }
+
+    public void setReferenceObjectID(Long referenceObjectID) {
+        this.referenceObjectID = referenceObjectID;
     }
 
     public void setName(@NotBlank String name) {
@@ -69,5 +85,13 @@ public class ObjectAttribute {
 
     public void setAttributeType(AttributeType attributeType) {
         this.attributeType = attributeType;
+    }
+
+    public @NotBlank String getName() {
+        return name;
+    }
+
+    public AttributeType getAttributeType() {
+        return attributeType;
     }
 }
