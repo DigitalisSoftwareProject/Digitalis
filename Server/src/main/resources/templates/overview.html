@@ -49,7 +49,7 @@
                     <button th:if="${action.contains('publish')}"
                         th:onclick="publishObject(' + ${row[0]} + ')">Veröffentlichen</button>
                     <button th:if="${action.contains('revision')}"
-                        th:onclick="revisionObject(' + ${row[0]} + ')">Revision</button>
+                        th:onclick="revisionObject('${row[0]}')">Revision</button>
                 </td>
             </tr>
         </table>
