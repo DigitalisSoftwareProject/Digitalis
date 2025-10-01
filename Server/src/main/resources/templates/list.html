@@ -18,7 +18,7 @@
 
 
 <body>
-    <header th:replace="fragments :: toolbar"></header>
+    <header th:replace="fragments :: toolbar(${navItems ?: null}, '/list', true)"></header>
     <div class="content">
 
         <!-- Kopfzeile: Titel links, Aktion rechts -->
@@ -60,7 +60,7 @@
 
 
     </div>
-    <script th:src="@{/js/search.js}" defer></script>
+    <script th:src="@{/javascript/search.js}" defer></script>
     <!-- Fallback für lokales Öffnen -->
     <script th:if="${false}" src="../static/javascript/search.js" defer></script>
 </body>
