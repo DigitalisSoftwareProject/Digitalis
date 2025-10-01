@@ -1,4 +1,3 @@
-// filter.js
 document.addEventListener('DOMContentLoaded', () => {
     const inputs = document.querySelectorAll('[data-filter-target]');
     if (!inputs.length) return;
@@ -28,7 +27,6 @@ function initFilter(input) {
         items.forEach(el => {
             const text = norm(el.textContent);
             const show = !q || text.includes(q);
-            // Unterschied: für TR brauchen wir "table-row", für LI reicht ""
             const isRow = el.tagName === 'TR';
             el.style.display = show ? (isRow ? 'table-row' : '') : 'none';
             if (show) visible++;
